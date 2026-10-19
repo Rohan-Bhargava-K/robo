@@ -50,7 +50,6 @@
             signal: '#FF6D1F',
             blueprint: '#0F263D',
             'blueprint-dark': '#091827',
-            cyan: { 400: '#FF6D1F', 500: '#FF6D1F', 950: '#222222' },
             slate: { 850: '#151f32', 950: '#070b14' }
           }
         }
@@ -96,7 +95,9 @@
 
         <!-- Right Side Controls -->
         <div class="flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded-md bg-[#FF6D1F]/10 border border-[#FF6D1F]/30 text-xs font-mono text-[#FF6D1F] font-semibold tracking-wide" title="Currency: Indian Rupee (₹)">₹ INR</span>
+          <span class="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 font-medium tracking-wide flex items-center gap-1.5" title="Currency: Indian Rupee (₹)">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>₹ INR
+          </span>
           <button id="theme-toggle-btn" class="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors" title="Toggle Light/Dark Theme">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5"></circle>
@@ -146,8 +147,8 @@
         <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#FAF3E1_1px,transparent_1px)] [background-size:16px_16px]"></div>
         
         <div class="relative z-10 max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#FF6D1F]/20 border border-[#FF6D1F]/40 text-[#FF8542] text-xs font-mono font-semibold tracking-widest uppercase mb-4">
-            <span class="w-2 h-2 rounded-full bg-[#FF6D1F] animate-pulse"></span>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 border border-white/15 text-slate-200 text-xs font-mono font-semibold tracking-widest uppercase mb-4">
+            <span class="w-2 h-2 rounded-full bg-[#FF6D1F]"></span>
             BENCH-TESTED ROBOTICS ARCHITECTURE
           </div>
           <h1 class="text-3xl sm:text-5xl font-extrabold font-heading tracking-tight leading-tight mb-4 text-white">
@@ -181,7 +182,7 @@
           </div>
           <div class="rounded-lg border border-white/10 bg-white/5 px-3.5 py-3">
             <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">CURRENCY</dt>
-            <dd class="mt-1 font-mono text-sm font-bold text-[#FF8542]">Pure ₹ INR</dd>
+            <dd class="mt-1 font-mono text-sm font-bold text-white">Pure ₹ INR</dd>
           </div>
           <div class="rounded-lg border border-white/10 bg-white/5 px-3.5 py-3">
             <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">BENCH-TESTED</dt>
@@ -319,7 +320,7 @@
       <!-- RoboGuide Learning Teaser Banner -->
       <div class="rounded-2xl border border-zinc-800 bg-[#0F263D]/40 backdrop-blur-sm p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FF6D1F]/15 border border-[#FF6D1F]/30 text-xs font-mono text-[#FF6D1F] font-semibold">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-xs font-mono text-zinc-300 font-semibold">
             04 / LEARN &amp; KNOWLEDGE BASE
           </div>
           <h3 class="text-xl sm:text-2xl font-bold font-heading text-white tracking-tight">
@@ -329,14 +330,14 @@
             Motors, drivers, sensors, and power architecture explained in plain language, plus a 15-term robotics glossary and answers to maker roadblocks.
           </p>
           <div class="flex flex-wrap gap-4 pt-1 text-xs font-mono text-zinc-400">
-            <span class="flex items-center gap-1.5"><strong class="text-[#FF6D1F]">6</strong> Fundamentals</span>
+            <span class="flex items-center gap-1.5"><strong class="text-white">6</strong> Fundamentals</span>
             <span>&bull;</span>
-            <span class="flex items-center gap-1.5"><strong class="text-[#FF6D1F]">15</strong> Glossary Terms</span>
+            <span class="flex items-center gap-1.5"><strong class="text-white">15</strong> Glossary Terms</span>
             <span>&bull;</span>
-            <span class="flex items-center gap-1.5"><strong class="text-[#FF6D1F]">7</strong> FAQ Solutions</span>
+            <span class="flex items-center gap-1.5"><strong class="text-white">7</strong> FAQ Solutions</span>
           </div>
         </div>
-        <button type="button" class="btn btn-primary text-xs whitespace-nowrap shrink-0" onclick="window.app && window.app.switchTab('learn')">
+        <button type="button" class="btn btn-secondary text-xs whitespace-nowrap shrink-0 hover:border-white/40" onclick="window.app && window.app.switchTab('learn')">
           Explore Fundamentals &rarr;
         </button>
       </div>
@@ -602,7 +603,7 @@
         <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
 
         <div class="relative z-10 max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF6D1F]/15 border border-[#FF6D1F]/30 text-xs font-mono text-[#FF6D1F] font-semibold tracking-wider uppercase mb-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-mono text-slate-200 font-semibold tracking-wider uppercase mb-3">
             04 / Robotics Knowledge Base
           </div>
           <h1 class="text-2xl sm:text-4xl font-bold font-heading tracking-tight mb-3 text-white">
@@ -614,13 +615,13 @@
 
           <!-- Quick Navigation Jump Pills -->
           <div class="flex flex-wrap gap-2.5">
-            <a href="#fundamentals-section" class="learn-jump-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-zinc-700/80 text-xs font-mono text-zinc-200 hover:text-white hover:border-[#FF6D1F] transition-all">
+            <a href="#fundamentals-section" class="learn-jump-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-zinc-700/80 text-xs font-mono text-zinc-200 hover:text-white hover:border-zinc-500 transition-all">
               <span>⚡</span> 01 / Fundamentals (6 Topics)
             </a>
-            <a href="#glossary-section" class="learn-jump-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-zinc-700/80 text-xs font-mono text-zinc-200 hover:text-white hover:border-[#FF6D1F] transition-all">
+            <a href="#glossary-section" class="learn-jump-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-zinc-700/80 text-xs font-mono text-zinc-200 hover:text-white hover:border-zinc-500 transition-all">
               <span>📖</span> 02 / Glossary (15 Terms)
             </a>
-            <a href="#faq-section" class="learn-jump-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-zinc-700/80 text-xs font-mono text-zinc-200 hover:text-white hover:border-[#FF6D1F] transition-all">
+            <a href="#faq-section" class="learn-jump-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-zinc-700/80 text-xs font-mono text-zinc-200 hover:text-white hover:border-zinc-500 transition-all">
               <span>❓</span> 03 / Maker FAQ (7 Solutions)
             </a>
           </div>
@@ -630,7 +631,7 @@
       <!-- SECTION 1: FUNDAMENTALS (6 TOPICS) -->
       <div id="fundamentals-section" class="space-y-6 scroll-mt-24">
         <div class="border-b border-zinc-800 pb-4">
-          <div class="inline-flex items-center gap-1.5 text-xs font-mono text-[#FF6D1F] font-semibold tracking-wider uppercase mb-1">
+          <div class="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 font-medium tracking-wider uppercase mb-1">
             01 / Fundamentals
           </div>
           <h2 class="text-xl sm:text-2xl font-bold font-heading text-white tracking-tight">
@@ -656,7 +657,7 @@
       <div id="glossary-section" class="space-y-6 scroll-mt-24 pt-4 border-t border-zinc-800/80">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <div class="inline-flex items-center gap-1.5 text-xs font-mono text-[#FF6D1F] font-semibold tracking-wider uppercase mb-1">
+            <div class="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 font-medium tracking-wider uppercase mb-1">
               02 / Glossary
             </div>
             <h2 class="text-xl sm:text-2xl font-bold font-heading text-white tracking-tight">
@@ -671,7 +672,7 @@
           <div class="w-full md:w-80 shrink-0">
             <label for="glossary-search-input" class="block text-xs font-mono text-zinc-400 mb-1.5 flex items-center justify-between uppercase tracking-wider">
               <span>Search Terms</span>
-              <span id="glossary-count-badge" class="text-[#FF6D1F] font-semibold">15 of 15 terms</span>
+              <span id="glossary-count-badge" class="text-zinc-400 font-mono">15 of 15 terms</span>
             </label>
             <div class="relative">
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none">
@@ -696,7 +697,7 @@
         <div id="glossary-empty-state" class="hidden text-center py-12 px-4 rounded-xl border border-zinc-800 bg-zinc-900/30">
           <p class="text-sm font-semibold text-white mb-1">No glossary terms match your search</p>
           <p class="text-xs text-zinc-400 mb-4">Try typing a shorter keyword like "volt", "motor", or "pin".</p>
-          <button type="button" id="glossary-clear-btn" class="btn btn-primary text-xs">
+          <button type="button" id="glossary-clear-btn" class="btn btn-secondary text-xs">
             Clear Search
           </button>
         </div>
@@ -708,7 +709,7 @@
           <!-- Left Column: FAQ Overview & Diagnostics Bridge -->
           <div class="lg:col-span-5 space-y-4">
             <div>
-              <div class="inline-flex items-center gap-1.5 text-xs font-mono text-[#FF6D1F] font-semibold tracking-wider uppercase mb-1">
+              <div class="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 font-medium tracking-wider uppercase mb-1">
                 03 / Maker FAQ
               </div>
               <h2 class="text-xl sm:text-2xl font-bold font-heading text-white tracking-tight">
@@ -721,7 +722,7 @@
 
             <!-- Pro-Tip Diagnostic Box -->
             <div class="p-5 rounded-xl border border-zinc-800 bg-zinc-900/50 space-y-3">
-              <div class="flex items-center gap-2 text-xs font-mono text-[#FF6D1F] font-bold uppercase tracking-wider">
+              <div class="flex items-center gap-2 text-xs font-mono text-zinc-200 font-bold uppercase tracking-wider">
                 <span>⚡</span> The #1 Rookie Pitfall
               </div>
               <p class="text-xs text-zinc-300 leading-relaxed">
@@ -729,7 +730,7 @@
               </p>
               <div class="pt-2 border-t border-zinc-800/80">
                 <button type="button" 
-                        class="text-xs font-mono text-[#FF6D1F] hover:text-[#FF8C47] transition-colors flex items-center gap-1.5 font-medium"
+                        class="text-xs font-mono text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5 font-medium"
                         onclick="window.app && window.app.switchTab('troubleshoot')">
                   <span>Explore Interactive Diagnostics Tree &rarr;</span>
                 </button>

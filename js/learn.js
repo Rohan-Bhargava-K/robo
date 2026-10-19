@@ -344,9 +344,10 @@ class RoboLearn {
     document.querySelectorAll('.learn-topic-btn').forEach(btn => {
       const isActive = btn.dataset.topic === topicId;
       btn.classList.toggle('active-topic-pill', isActive);
-      btn.classList.toggle('bg-[#FF6D1F]', isActive);
-      btn.classList.toggle('text-white', isActive);
-      btn.classList.toggle('border-[#FF6D1F]', isActive);
+      btn.classList.toggle('bg-white', isActive);
+      btn.classList.toggle('text-zinc-950', isActive);
+      btn.classList.toggle('border-white', isActive);
+      btn.classList.toggle('shadow-sm', isActive);
       btn.classList.toggle('bg-zinc-800/80', !isActive);
       btn.classList.toggle('text-zinc-300', !isActive);
       btn.classList.toggle('border-zinc-700/60', !isActive);
@@ -367,7 +368,7 @@ class RoboLearn {
     pillsContainer.innerHTML = this.fundamentalsData.map((topic, i) => {
       const isActive = topic.id === this.activeTopic;
       const activeClasses = isActive 
-        ? 'active-topic-pill bg-[#FF6D1F] text-white border-[#FF6D1F] shadow-sm' 
+        ? 'active-topic-pill bg-white text-zinc-950 border-white shadow-sm font-semibold' 
         : 'bg-zinc-800/80 text-zinc-300 border-zinc-700/60 hover:bg-zinc-700/80 hover:text-white';
       return `
         <button type="button" 
@@ -387,7 +388,7 @@ class RoboLearn {
           <!-- Topic Header Card -->
           <div class="p-6 rounded-xl bg-zinc-900/60 border border-zinc-800 backdrop-blur-sm">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FF6D1F]/15 border border-[#FF6D1F]/30 text-[#FF6D1F] text-xs font-mono font-semibold">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-zinc-800/80 border border-zinc-700/60 text-zinc-300 text-xs font-mono font-medium">
                 ${topic.icon} ${topic.badge}
               </span>
               <span class="text-[11px] font-mono text-zinc-500">Topic Briefing &bull; 2 min read</span>
@@ -402,8 +403,8 @@ class RoboLearn {
               <div class="p-5 rounded-xl bg-zinc-900/40 border border-zinc-800 hover:border-zinc-700 transition-all flex flex-col justify-between group">
                 <div>
                   <div class="flex items-center justify-between mb-2.5">
-                    <span class="text-xs font-mono text-[#FF6D1F] font-semibold tracking-wider">0${idx + 1} / POINT</span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#FF6D1F] opacity-40 group-hover:opacity-100 transition-opacity"></span>
+                    <span class="text-xs font-mono text-zinc-500 font-semibold tracking-wider group-hover:text-zinc-300 transition-colors">0${idx + 1} / POINT</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-600 group-hover:bg-[#FF6D1F] transition-colors"></span>
                   </div>
                   <h4 class="text-sm font-semibold text-white font-heading mb-1.5">${pt.title}</h4>
                   <p class="text-xs text-zinc-400 leading-relaxed">${pt.text}</p>
@@ -446,7 +447,7 @@ class RoboLearn {
       <div class="glossary-card p-4 rounded-xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700 transition-all flex flex-col justify-between group">
         <div>
           <div class="flex items-center justify-between gap-2 mb-2">
-            <dt class="font-mono text-xs font-bold uppercase tracking-wider text-[#FF6D1F] group-hover:text-[#FF8C47] transition-colors">
+            <dt class="font-mono text-xs font-bold uppercase tracking-wider text-white group-hover:text-[#FF6D1F] transition-colors">
               ${item.term}
             </dt>
             <span class="px-2 py-0.5 rounded bg-zinc-800/80 text-[10px] font-mono text-zinc-400 border border-zinc-700/50">
@@ -476,7 +477,7 @@ class RoboLearn {
 
     container.innerHTML = this.faqData.map((item, idx) => {
       const isOpen = this.openFaqIndexes.has(idx);
-      const chevronRotation = isOpen ? 'rotate-180 text-[#FF6D1F]' : 'rotate-0 text-zinc-400';
+      const chevronRotation = isOpen ? 'rotate-180 text-white' : 'rotate-0 text-zinc-400';
       const answerVisibility = isOpen ? 'block' : 'hidden';
       const borderState = isOpen ? 'border-zinc-700 bg-zinc-900/70' : 'border-zinc-800/80 bg-zinc-900/30';
 
@@ -485,7 +486,7 @@ class RoboLearn {
           <button type="button" 
                   class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
                   data-faq-index="${idx}">
-            <span class="font-heading font-semibold text-sm sm:text-base text-white group-hover:text-[#FF6D1F] transition-colors">
+            <span class="font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
               ${item.question}
             </span>
             <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 ${chevronRotation}">

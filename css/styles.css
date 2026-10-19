@@ -15,9 +15,10 @@
   --text-main: #FAF3E1;        /* Sustainable Linen */
   --text-muted: #d4c9ae;       /* Warm muted text */
   --text-tertiary: #a89880;    /* Subtle warm helper text */
-  --accent-cyan: #FF6D1F;      /* Electric Tangerine (primary accent) */
-  --accent-blue: #FF8C47;      /* Lighter tangerine */
-  --accent-glow: rgba(255, 109, 31, 0.12);
+  --accent-cyan: #38bdf8;      /* Technical sky/cyan for schematics */
+  --accent-blue: #3b82f6;      /* Cool blue */
+  --accent-glow: transparent;
+  --accent-signal: #FF6D1F;    /* Signal Orange (Primary CTA & Brand Accent) */
   --success: #10b981;
   --warning: #f59e0b;
   --danger: #ef4444;
@@ -44,7 +45,7 @@ code, kbd, samp, pre, .font-mono {
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Minimalist ambient lighting (replaces noisy grid) */
+/* Minimalist ambient lighting (technical blueprint vignette) */
 .minimal-ambient-glow {
   position: relative;
 }
@@ -58,7 +59,7 @@ code, kbd, samp, pre, .font-mono {
   width: 100%;
   max-width: 1100px;
   height: 380px;
-  background: radial-gradient(ellipse 600px 240px at 50% 0px, rgba(255, 109, 31, 0.07), transparent 70%);
+  background: radial-gradient(ellipse 600px 240px at 50% 0px, rgba(15, 38, 61, 0.35), transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -84,9 +85,9 @@ code, kbd, samp, pre, .font-mono {
 }
 
 .badge-outline {
-  background: rgba(255, 109, 31, 0.08);
-  border: 1px solid rgba(255, 109, 31, 0.25);
-  color: #FF6D1F;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-muted);
 }
 
 .badge-cyan {
@@ -163,10 +164,21 @@ code, kbd, samp, pre, .font-mono {
 }
 
 .nav-tab-link.active {
-  color: var(--text-main);
-  background: rgba(255, 109, 31, 0.15);
-  border: 1px solid rgba(255, 109, 31, 0.35);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   font-weight: 600;
+}
+
+.nav-tab-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 20%;
+  width: 60%;
+  height: 2px;
+  background: #FF6D1F;
+  border-radius: 1px;
 }
 
 /* Filter Pills */
@@ -188,9 +200,9 @@ code, kbd, samp, pre, .font-mono {
 }
 
 .filter-pill.active {
-  background: rgba(255, 109, 31, 0.15);
-  border-color: rgba(255, 109, 31, 0.4);
-  color: #FF6D1F;
+  background: #FAF3E1;
+  border-color: #FAF3E1;
+  color: #222222;
   font-weight: 600;
 }
 
@@ -206,14 +218,14 @@ code, kbd, samp, pre, .font-mono {
 }
 
 .guide-card:hover {
-  border-color: #FF6D1F;
+  border-color: rgba(255, 255, 255, 0.28);
   background: var(--bg-card-hover);
-  box-shadow: 0 8px 24px -4px rgba(255, 109, 31, 0.12);
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.3);
   transform: translateY(-2px);
 }
 
 .guide-card:hover .guide-card-title {
-  color: #FF6D1F;
+  color: #ffffff;
 }
 
 .guide-card-title {
@@ -552,12 +564,12 @@ html.light-mode {
   --bg-card-hover: #F5E7C6;    /* Cotton hover */
   --border-color: #e0d5bc;
   --border-hover: #c9bda0;
-  --border-focus: #FF6D1F;
+  --border-focus: #222222;
   --text-main: #222222;        /* Black Hole */
   --text-muted: #3a3228;       /* Warm dark muted */
   --text-tertiary: #6b5e50;    /* Warm tertiary */
-  --accent-cyan: #FF6D1F;      /* Electric Tangerine */
-  --accent-blue: #d45a10;      /* Darker tangerine */
+  --accent-cyan: #0284c7;      /* Technical sky */
+  --accent-blue: #2563eb;      /* Cool blue */
   --accent-glow: transparent;
 }
 
@@ -616,7 +628,7 @@ html.light-mode td {
 html.light-mode .text-cyan-400,
 html.light-mode .text-cyan-300,
 html.light-mode .text-cyan-500 {
-  color: #FF6D1F !important;
+  color: #0284c7 !important;
 }
 
 html.light-mode .text-emerald-400,
@@ -812,13 +824,13 @@ html.light-mode .guide-card {
 }
 
 html.light-mode .guide-card:hover {
-  border-color: #FF6D1F !important;
-  box-shadow: 0 8px 24px -4px rgba(255, 109, 31, 0.16);
+  border-color: #c9bda0 !important;
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.08);
   transform: translateY(-2px);
 }
 
 html.light-mode .guide-card:hover .guide-card-title {
-  color: #FF6D1F !important;
+  color: #111111 !important;
 }
 
 html.light-mode .guide-step-card {
@@ -1054,7 +1066,13 @@ html.light-mode .learn-topic-btn:not(.active-topic-pill) {
 html.light-mode .learn-topic-btn:not(.active-topic-pill):hover {
   background: #ede2cd !important;
   color: #111111 !important;
-  border-color: #FF6D1F !important;
+  border-color: #d0c3a8 !important;
+}
+
+html.light-mode .learn-topic-btn.active-topic-pill {
+  background: #222222 !important;
+  color: #FAF3E1 !important;
+  border-color: #222222 !important;
 }
 
 html.light-mode .learn-topic-pane > div,
