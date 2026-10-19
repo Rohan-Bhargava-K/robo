@@ -31,6 +31,12 @@ class RoboForgeApp {
     this.bindEvents();
     this.renderGuides();
     this.updateStats();
+
+    // Route to hash tab if present
+    const initialTab = window.location.hash.replace('#', '');
+    if (['guides', 'planner', 'circuits', 'learn', 'troubleshoot'].includes(initialTab)) {
+      this.switchTab(initialTab);
+    }
   }
 
   loadTheme() {
@@ -282,9 +288,16 @@ class RoboForgeApp {
         if (this.studio) this.studio.closeModal();
       }
     });
+
+    window.addEventListener('hashchange', () => {
+      const tab = window.location.hash.replace('#', '');
+      if (['guides', 'planner', 'circuits', 'learn', 'troubleshoot'].includes(tab)) {
+        this.switchTab(tab, false);
+      }
+    });
   }
 
-  switchTab(tabName) {
+  switchTab(tabName, updateHash = true) {
     document.querySelectorAll('.nav-tab-link').forEach(link => {
       link.classList.toggle('active', link.dataset.tab === tabName);
     });
@@ -292,6 +305,10 @@ class RoboForgeApp {
     document.querySelectorAll('.app-view-section').forEach(section => {
       section.classList.toggle('hidden', section.id !== `view-${tabName}`);
     });
+
+    if (updateHash && window.location.hash !== `#${tabName}`) {
+      history.pushState(null, '', `#${tabName}`);
+    }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }

@@ -29,6 +29,11 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
        crossorigin="anonymous"></script>
 
+  <!-- Google Fonts: Space Grotesk, IBM Plex Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -36,8 +41,16 @@
       darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+            heading: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace']
+          },
           colors: {
-            cyan: { 400: '#00f2fe', 500: '#06b6d4', 950: '#082f49' },
+            signal: '#FF6D1F',
+            blueprint: '#0F263D',
+            'blueprint-dark': '#091827',
+            cyan: { 400: '#FF6D1F', 500: '#FF6D1F', 950: '#222222' },
             slate: { 850: '#151f32', 950: '#070b14' }
           }
         }
@@ -77,7 +90,8 @@
           <a href="#guides" class="nav-tab-link active" data-tab="guides">01 / Guides</a>
           <a href="#planner" class="nav-tab-link" data-tab="planner">02 / Planner</a>
           <a href="#circuits" class="nav-tab-link" data-tab="circuits">03 / Circuits</a>
-          <a href="#troubleshoot" class="nav-tab-link" data-tab="troubleshoot">04 / Diagnostics</a>
+          <a href="#learn" class="nav-tab-link" data-tab="learn">04 / Learn &amp; FAQ</a>
+          <a href="#troubleshoot" class="nav-tab-link" data-tab="troubleshoot">05 / Diagnostics</a>
         </nav>
 
         <!-- Right Side Controls -->
@@ -109,7 +123,8 @@
       <a href="#guides" class="nav-tab-link active whitespace-nowrap" data-tab="guides">01 / Guides</a>
       <a href="#planner" class="nav-tab-link whitespace-nowrap" data-tab="planner">02 / Planner</a>
       <a href="#circuits" class="nav-tab-link whitespace-nowrap" data-tab="circuits">03 / Circuits</a>
-      <a href="#troubleshoot" class="nav-tab-link whitespace-nowrap" data-tab="troubleshoot">04 / Diagnostics</a>
+      <a href="#learn" class="nav-tab-link whitespace-nowrap" data-tab="learn">04 / Learn &amp; FAQ</a>
+      <a href="#troubleshoot" class="nav-tab-link whitespace-nowrap" data-tab="troubleshoot">05 / Diagnostics</a>
     </div>
   </header>
 
@@ -125,50 +140,54 @@
              VIEW 1: GUIDES & TUTORIALS (DEFAULT)
              =============================================================== -->
         <section id="view-guides" class="app-view-section space-y-10">
-      <!-- Hero Banner -->
-      <div class="relative rounded-2xl p-8 sm:p-12 overflow-hidden border border-zinc-800/80 bg-zinc-900/40">
+      <!-- Hero Banner (Blueprint & Signal Aesthetic) -->
+      <div class="relative rounded-2xl p-8 sm:p-12 overflow-hidden border border-zinc-800 bg-[#0F263D] text-white shadow-xl">
+        <!-- Subtle technical grid overlay -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#FAF3E1_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
         <div class="relative z-10 max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#FF6D1F]/10 border border-[#FF6D1F]/30 text-[#FF6D1F] text-xs font-mono font-semibold tracking-wider uppercase mb-5">
-            // OPEN ROBOTICS ENGINEERING SYSTEM &bull; ROBOBUILDS.IN
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#FF6D1F]/20 border border-[#FF6D1F]/40 text-[#FF8542] text-xs font-mono font-semibold tracking-widest uppercase mb-4">
+            <span class="w-2 h-2 rounded-full bg-[#FF6D1F] animate-pulse"></span>
+            BENCH-TESTED ROBOTICS ARCHITECTURE
           </div>
-          <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-4">
-            Zero-Overlap Schematics.<br class="hidden sm:inline" />Tested Robotics Code.
+          <h1 class="text-3xl sm:text-5xl font-extrabold font-heading tracking-tight leading-tight mb-4 text-white">
+            Build real robots, step by step.<br class="hidden sm:inline" />Zero-overlap wiring maps and bench-tested code.
           </h1>
-          <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8 max-w-2xl">
-            Step-by-step verified builds for autonomous rovers, PID line trackers, and robotic arms with bill of materials in ₹ INR.
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8 max-w-2xl">
+            Engineering blueprints, verified pinouts, itemized bill-of-materials in ₹ INR, and tested firmware sketches for Arduino, ESP32, and Raspberry Pi. Written for a bench, not a lab.
           </p>
           <div class="flex flex-wrap items-center gap-3">
-            <a href="#guides-list" class="btn btn-primary text-xs sm:text-sm font-semibold tracking-wide">
-              START BUILDING &darr;
+            <a href="#guides-list" class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#FF6D1F] hover:bg-[#ff8542] px-6 text-sm font-semibold text-white transition-colors duration-150 shadow-md">
+              Browse build guides &darr;
             </a>
-            <button class="btn btn-secondary text-xs sm:text-sm nav-tab-link font-semibold" data-tab="circuits">
-              INTERACTIVE SCHEMATICS &rarr;
+            <button class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/25 px-5 text-sm font-semibold text-white hover:border-white/50 hover:bg-white/10 transition-colors duration-150 nav-tab-link" data-tab="circuits">
+              Interactive Schematics &rarr;
             </button>
-            <button class="btn btn-secondary text-xs sm:text-sm open-studio-btn font-semibold">
-              CREATE GUIDE +
+            <button class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 px-5 text-sm font-semibold text-white/90 hover:text-white hover:border-white/40 hover:bg-white/5 transition-colors duration-150 nav-tab-link" data-tab="learn">
+              Learn Fundamentals &rarr;
             </button>
           </div>
         </div>
 
-        <!-- Minimal 4-Column Feature/Metric Row -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10 pt-8 border-t border-zinc-800/80 font-mono text-xs">
-          <div>
-            <div class="text-zinc-500 text-[11px] mb-1 font-semibold">01 / CIRCUITS</div>
-            <div class="text-white font-medium">6 Verified CADs</div>
+        <!-- 4 Micro-Metric Tiles Inside Hero -->
+        <dl class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mt-9 max-w-3xl">
+          <div class="rounded-lg border border-white/10 bg-white/5 px-3.5 py-3">
+            <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">CIRCUITS CAD</dt>
+            <dd class="mt-1 font-mono text-sm font-bold text-white">6 Verified CADs</dd>
           </div>
-          <div>
-            <div class="text-zinc-500 text-[11px] mb-1 font-semibold">02 / WIRING</div>
-            <div class="text-white font-medium">0 Overlaps</div>
+          <div class="rounded-lg border border-white/10 bg-white/5 px-3.5 py-3">
+            <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">WIRING MAP</dt>
+            <dd class="mt-1 font-mono text-sm font-bold text-white">0 Overlaps</dd>
           </div>
-          <div>
-            <div class="text-zinc-500 text-[11px] mb-1 font-semibold">03 / CURRENCY</div>
-            <div class="text-[#FF6D1F] font-bold">Pure ₹ INR</div>
+          <div class="rounded-lg border border-white/10 bg-white/5 px-3.5 py-3">
+            <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">CURRENCY</dt>
+            <dd class="mt-1 font-mono text-sm font-bold text-[#FF8542]">Pure ₹ INR</dd>
           </div>
-          <div>
-            <div class="text-zinc-500 text-[11px] mb-1 font-semibold">04 / FIRMWARE</div>
-            <div class="text-white font-medium">100% Client-Side</div>
+          <div class="rounded-lg border border-white/10 bg-white/5 px-3.5 py-3">
+            <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">BENCH-TESTED</dt>
+            <dd class="mt-1 font-mono text-sm font-bold text-emerald-400">100% Client-Side</dd>
           </div>
-        </div>
+        </dl>
       </div>
 
       <!-- Quick Guided Pathways (From Zero to Autonomous Bot) -->
@@ -215,28 +234,31 @@
         </div>
       </div>
 
-      <!-- Search & Filters Toolbar -->
+      <!-- Search & Filters Toolbar (Stacked Labels) -->
       <div id="guides-list" class="space-y-4 pt-6 border-t border-zinc-800/80">
-        <!-- Search and Primary Dropdowns Row -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-3 items-center">
+        <!-- Search and Primary Filters Row with Stacked Labels -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
           <!-- Instant Search Input -->
-          <div class="relative sm:col-span-2 xl:col-span-4 min-w-0">
-            <input 
-              type="text" 
-              id="search-guides-input" 
-              class="form-input pl-9 text-xs sm:text-sm w-full" 
-              placeholder="Search guides, components, code..."
-            />
-            <svg class="absolute left-3 top-2.5 text-zinc-500 w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
+          <div class="sm:col-span-2 lg:col-span-5 min-w-0">
+            <label for="search-guides-input" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-400 mb-1.5 font-semibold">Search Library</label>
+            <div class="relative">
+              <input 
+                type="text" 
+                id="search-guides-input" 
+                class="form-input pl-9 text-xs sm:text-sm w-full min-h-[42px]" 
+                placeholder="Search guides, components, code..."
+              />
+              <svg class="absolute left-3 top-3.5 text-zinc-500 w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
           </div>
 
           <!-- Microcontroller Board Filter Dropdown -->
-          <div class="flex items-center gap-2 sm:col-span-1 xl:col-span-3 min-w-0">
-            <label for="filter-board-select" class="text-xs text-zinc-400 font-mono whitespace-nowrap shrink-0">Board:</label>
-            <select id="filter-board-select" class="form-input text-xs w-full min-w-0 truncate">
+          <div class="sm:col-span-1 lg:col-span-3 min-w-0">
+            <label for="filter-board-select" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-400 mb-1.5 font-semibold">Controller Brain</label>
+            <select id="filter-board-select" class="form-input text-xs w-full min-h-[42px] min-w-0 truncate">
               <option value="all">All Microcontrollers</option>
               <option value="arduino-uno">Arduino Uno R3 (ATmega328P)</option>
               <option value="arduino-nano">Arduino Nano V3 (Compact)</option>
@@ -247,23 +269,23 @@
           </div>
 
           <!-- Motor Driver Filter Dropdown -->
-          <div class="flex items-center gap-2 sm:col-span-1 xl:col-span-3 min-w-0">
-            <label for="filter-driver-select" class="text-xs text-zinc-400 font-mono whitespace-nowrap shrink-0">Driver:</label>
-            <select id="filter-driver-select" class="form-input text-xs w-full min-w-0 truncate">
-              <option value="all">All Motor Drivers</option>
-              <option value="relay">5V Relay &amp; Submersible Pump</option>
-              <option value="l298n">L298N Dual H-Bridge (5-35V)</option>
-              <option value="tb6612">TB6612FNG MOSFET (High Eff.)</option>
-              <option value="pca9685">PCA9685 16-Ch I2C (Servos)</option>
-              <option value="l293d">L293D Shield (Arduino Hat)</option>
-              <option value="a4988">A4988 / DRV8825 Stepper</option>
+          <div class="sm:col-span-1 lg:col-span-2 min-w-0">
+            <label for="filter-driver-select" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-400 mb-1.5 font-semibold">Motor Driver</label>
+            <select id="filter-driver-select" class="form-input text-xs w-full min-h-[42px] min-w-0 truncate">
+              <option value="all">All Drivers</option>
+              <option value="relay">5V Relay &amp; Pump</option>
+              <option value="l298n">L298N Dual H-Bridge</option>
+              <option value="tb6612">TB6612FNG MOSFET</option>
+              <option value="pca9685">PCA9685 16-Ch I2C</option>
+              <option value="l293d">L293D Shield</option>
+              <option value="a4988">A4988 Stepper</option>
             </select>
           </div>
 
-          <!-- Difficulty Select Filter & Reset -->
-          <div class="flex items-center gap-2 sm:col-span-2 xl:col-span-2 min-w-0">
-            <label for="filter-level-select" class="text-xs text-zinc-400 font-mono whitespace-nowrap shrink-0">Level:</label>
-            <select id="filter-level-select" class="form-input text-xs w-full min-w-0 truncate">
+          <!-- Difficulty Select Filter -->
+          <div class="sm:col-span-2 lg:col-span-2 min-w-0">
+            <label for="filter-level-select" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-400 mb-1.5 font-semibold">Difficulty</label>
+            <select id="filter-level-select" class="form-input text-xs w-full min-h-[42px] min-w-0 truncate">
               <option value="all">All Levels</option>
               <option value="beginner">Beginner</option>
               <option value="intermediate">Intermediate</option>
@@ -292,6 +314,31 @@
       <!-- Guides Card Grid -->
       <div id="guides-grid-container" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
         <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- RoboGuide Learning Teaser Banner -->
+      <div class="rounded-2xl border border-zinc-800 bg-[#0F263D]/40 backdrop-blur-sm p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FF6D1F]/15 border border-[#FF6D1F]/30 text-xs font-mono text-[#FF6D1F] font-semibold">
+            04 / LEARN &amp; KNOWLEDGE BASE
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold font-heading text-white tracking-tight">
+            Understand the parts before you buy them
+          </h3>
+          <p class="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed">
+            Motors, drivers, sensors, and power architecture explained in plain language, plus a 15-term robotics glossary and answers to maker roadblocks.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-1 text-xs font-mono text-zinc-400">
+            <span class="flex items-center gap-1.5"><strong class="text-[#FF6D1F]">6</strong> Fundamentals</span>
+            <span>&bull;</span>
+            <span class="flex items-center gap-1.5"><strong class="text-[#FF6D1F]">15</strong> Glossary Terms</span>
+            <span>&bull;</span>
+            <span class="flex items-center gap-1.5"><strong class="text-[#FF6D1F]">7</strong> FAQ Solutions</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary text-xs whitespace-nowrap shrink-0" onclick="window.app && window.app.switchTab('learn')">
+          Explore Fundamentals &rarr;
+        </button>
       </div>
     </section>
 
@@ -545,7 +592,164 @@
     </section>
 
     <!-- ===============================================================
-         VIEW 4: TROUBLESHOOTING & DIAGNOSTICS WIZARD
+         VIEW 4: ROBOTICS FUNDAMENTALS, GLOSSARY & MAKER FAQ
+         =============================================================== -->
+    <section id="view-learn" class="app-view-section hidden space-y-12">
+
+      <!-- Hero Header: Deep Blueprint & Signal Aesthetic -->
+      <div class="relative rounded-2xl p-8 sm:p-10 overflow-hidden border border-zinc-800 bg-[#0F263D] text-white shadow-xl">
+        <!-- Subtle technical grid overlay -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF6D1F]/15 border border-[#FF6D1F]/30 text-xs font-mono text-[#FF6D1F] font-semibold tracking-wider uppercase mb-3">
+            04 / Robotics Knowledge Base
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-bold font-heading tracking-tight mb-3 text-white">
+            Robot Fundamentals, In Plain Language
+          </h1>
+          <p class="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed mb-6">
+            Six concise topic briefings explaining the hardware subsystems every robot uses, a 15-term robotics glossary so nothing in a schematic sends you searching elsewhere, and maker-tested answers to the questions makers ask most.
+          </p>
+
+          <!-- Quick Navigation Jump Pills -->
+          <div class="flex flex-wrap gap-2.5">
+            <a href="#fundamentals-section" class="learn-jump-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-zinc-700/80 text-xs font-mono text-zinc-200 hover:text-white hover:border-[#FF6D1F] transition-all">
+              <span>⚡</span> 01 / Fundamentals (6 Topics)
+            </a>
+            <a href="#glossary-section" class="learn-jump-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-zinc-700/80 text-xs font-mono text-zinc-200 hover:text-white hover:border-[#FF6D1F] transition-all">
+              <span>📖</span> 02 / Glossary (15 Terms)
+            </a>
+            <a href="#faq-section" class="learn-jump-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-zinc-700/80 text-xs font-mono text-zinc-200 hover:text-white hover:border-[#FF6D1F] transition-all">
+              <span>❓</span> 03 / Maker FAQ (7 Solutions)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 1: FUNDAMENTALS (6 TOPICS) -->
+      <div id="fundamentals-section" class="space-y-6 scroll-mt-24">
+        <div class="border-b border-zinc-800 pb-4">
+          <div class="inline-flex items-center gap-1.5 text-xs font-mono text-[#FF6D1F] font-semibold tracking-wider uppercase mb-1">
+            01 / Fundamentals
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold font-heading text-white tracking-tight">
+            The Six Hardware Subsystems Worth Understanding First
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-zinc-400 max-w-3xl">
+            Read these before ordering modules or cutting chassis plates. Each topic is a two-minute practical breakdown aimed at hands-on makers, not an academic textbook.
+          </p>
+        </div>
+
+        <!-- Topic Tabs Pills -->
+        <div id="fundamentals-topic-pills" class="flex flex-wrap gap-2">
+          <!-- Populated by js/learn.js -->
+        </div>
+
+        <!-- Topic Panes Container -->
+        <div id="fundamentals-panes-container">
+          <!-- Populated by js/learn.js -->
+        </div>
+      </div>
+
+      <!-- SECTION 2: ROBOTICS GLOSSARY (15 TERMS) -->
+      <div id="glossary-section" class="space-y-6 scroll-mt-24 pt-4 border-t border-zinc-800/80">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-xs font-mono text-[#FF6D1F] font-semibold tracking-wider uppercase mb-1">
+              02 / Glossary
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold font-heading text-white tracking-tight">
+              Every Essential Term The Guides Use
+            </h2>
+            <p class="mt-1 text-xs sm:text-sm text-zinc-400 max-w-2xl">
+              Short, concrete definitions so nothing in a build guide, schematic, or firmware sketch sends you searching elsewhere.
+            </p>
+          </div>
+
+          <!-- Live Glossary Search Bar -->
+          <div class="w-full md:w-80 shrink-0">
+            <label for="glossary-search-input" class="block text-xs font-mono text-zinc-400 mb-1.5 flex items-center justify-between uppercase tracking-wider">
+              <span>Search Terms</span>
+              <span id="glossary-count-badge" class="text-[#FF6D1F] font-semibold">15 of 15 terms</span>
+            </label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+              </span>
+              <input id="glossary-search-input" 
+                     type="search" 
+                     placeholder="Try 'PWM', 'H-Bridge', or 'Voltage Sag'..." 
+                     class="form-input text-xs pl-9 pr-3 py-2 w-full">
+            </div>
+          </div>
+        </div>
+
+        <!-- Glossary Cards Grid -->
+        <dl id="glossary-cards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Populated by js/learn.js -->
+        </dl>
+
+        <!-- Empty State -->
+        <div id="glossary-empty-state" class="hidden text-center py-12 px-4 rounded-xl border border-zinc-800 bg-zinc-900/30">
+          <p class="text-sm font-semibold text-white mb-1">No glossary terms match your search</p>
+          <p class="text-xs text-zinc-400 mb-4">Try typing a shorter keyword like "volt", "motor", or "pin".</p>
+          <button type="button" id="glossary-clear-btn" class="btn btn-primary text-xs">
+            Clear Search
+          </button>
+        </div>
+      </div>
+
+      <!-- SECTION 3: MAKER FAQ -->
+      <div id="faq-section" class="space-y-6 scroll-mt-24 pt-4 border-t border-zinc-800/80">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Column: FAQ Overview & Diagnostics Bridge -->
+          <div class="lg:col-span-5 space-y-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-mono text-[#FF6D1F] font-semibold tracking-wider uppercase mb-1">
+                03 / Maker FAQ
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold font-heading text-white tracking-tight">
+                Questions That Stop First Builds
+              </h2>
+              <p class="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                Practical, field-tested answers to the questions makers run into during assembly, powering, and code upload.
+              </p>
+            </div>
+
+            <!-- Pro-Tip Diagnostic Box -->
+            <div class="p-5 rounded-xl border border-zinc-800 bg-zinc-900/50 space-y-3">
+              <div class="flex items-center gap-2 text-xs font-mono text-[#FF6D1F] font-bold uppercase tracking-wider">
+                <span>⚡</span> The #1 Rookie Pitfall
+              </div>
+              <p class="text-xs text-zinc-300 leading-relaxed">
+                9 out of 10 sudden microcontroller reboots happen because motors and logic share a weak battery rail. Adding a 100µF capacitor and common ground immediately solves the issue.
+              </p>
+              <div class="pt-2 border-t border-zinc-800/80">
+                <button type="button" 
+                        class="text-xs font-mono text-[#FF6D1F] hover:text-[#FF8C47] transition-colors flex items-center gap-1.5 font-medium"
+                        onclick="window.app && window.app.switchTab('troubleshoot')">
+                  <span>Explore Interactive Diagnostics Tree &rarr;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Accordion -->
+          <div class="lg:col-span-7">
+            <div id="faq-accordion-list" class="space-y-3">
+              <!-- Populated by js/learn.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===============================================================
+         VIEW 5: TROUBLESHOOTING & DIAGNOSTICS WIZARD
          =============================================================== -->
     <section id="view-troubleshoot" class="app-view-section hidden space-y-8">
       <div class="p-6 sm:p-8 rounded-2xl bg-zinc-900/40 border border-zinc-800/80">
@@ -885,6 +1089,7 @@
   <script src="js/troubleshooter.js"></script>
   <script src="js/guide-editor.js"></script>
   <script src="js/step-schematics.js"></script>
+  <script src="js/learn.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
