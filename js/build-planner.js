@@ -86,7 +86,8 @@ const COMPONENT_PRICES = {
 
 class RobotBuildPlanner {
   constructor() {
-    this.currency = localStorage.getItem('robobuilds_currency') || 'INR';
+    this.currency = 'INR';
+    localStorage.setItem('robobuilds_currency', 'INR');
     this.config = {
       mcu: 'arduino-uno',
       motors: 'tt-dc',
@@ -182,11 +183,11 @@ class RobotBuildPlanner {
 
   getItemCost(item) {
     if (!item) return 0;
-    return this.currency === 'INR' ? (item.costInr || item.costUsd * 83) : item.costUsd;
+    return item.costInr || Math.round(item.costUsd * 83);
   }
 
   formatCost(val) {
-    return this.currency === 'INR' ? `₹${Math.round(val)}` : `$${val.toFixed(2)}`;
+    return `₹${Math.round(val).toLocaleString('en-IN')}`;
   }
 
   updateCalculations() {
