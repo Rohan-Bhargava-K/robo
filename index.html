@@ -230,9 +230,9 @@
       <!-- Search & Filters Toolbar -->
       <div id="guides-list" class="space-y-4 pt-6 border-t border-zinc-800/80">
         <!-- Search and Primary Dropdowns Row -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-3 items-center">
           <!-- Instant Search Input -->
-          <div class="relative md:col-span-4">
+          <div class="relative sm:col-span-2 xl:col-span-4 min-w-0">
             <input 
               type="text" 
               id="search-guides-input" 
@@ -246,9 +246,9 @@
           </div>
 
           <!-- Microcontroller Board Filter Dropdown -->
-          <div class="flex items-center gap-2 md:col-span-3">
-            <label for="filter-board-select" class="text-xs text-zinc-400 font-mono whitespace-nowrap">Board:</label>
-            <select id="filter-board-select" class="form-input text-xs w-full">
+          <div class="flex items-center gap-2 sm:col-span-1 xl:col-span-3 min-w-0">
+            <label for="filter-board-select" class="text-xs text-zinc-400 font-mono whitespace-nowrap shrink-0">Board:</label>
+            <select id="filter-board-select" class="form-input text-xs w-full min-w-0 truncate">
               <option value="all">All Microcontrollers</option>
               <option value="arduino-uno">Arduino Uno R3 (ATmega328P)</option>
               <option value="arduino-nano">Arduino Nano V3 (Compact)</option>
@@ -259,9 +259,9 @@
           </div>
 
           <!-- Motor Driver Filter Dropdown -->
-          <div class="flex items-center gap-2 md:col-span-3">
-            <label for="filter-driver-select" class="text-xs text-zinc-400 font-mono whitespace-nowrap">Driver:</label>
-            <select id="filter-driver-select" class="form-input text-xs w-full">
+          <div class="flex items-center gap-2 sm:col-span-1 xl:col-span-3 min-w-0">
+            <label for="filter-driver-select" class="text-xs text-zinc-400 font-mono whitespace-nowrap shrink-0">Driver:</label>
+            <select id="filter-driver-select" class="form-input text-xs w-full min-w-0 truncate">
               <option value="all">All Motor Drivers</option>
               <option value="relay">5V Relay &amp; Submersible Pump</option>
               <option value="l298n">L298N Dual H-Bridge (5-35V)</option>
@@ -273,9 +273,9 @@
           </div>
 
           <!-- Difficulty Select Filter & Reset -->
-          <div class="flex items-center gap-2 md:col-span-2">
-            <label for="filter-level-select" class="text-xs text-zinc-400 font-mono whitespace-nowrap">Level:</label>
-            <select id="filter-level-select" class="form-input text-xs w-full">
+          <div class="flex items-center gap-2 sm:col-span-2 xl:col-span-2 min-w-0">
+            <label for="filter-level-select" class="text-xs text-zinc-400 font-mono whitespace-nowrap shrink-0">Level:</label>
+            <select id="filter-level-select" class="form-input text-xs w-full min-w-0 truncate">
               <option value="all">All Levels</option>
               <option value="beginner">Beginner</option>
               <option value="intermediate">Intermediate</option>
@@ -584,20 +584,20 @@
            RIGHT COLUMN: DEDICATED ADVERTISING SIDEBAR
            (Positioned exclusively on the right side, non-intrusive)
            =============================================================== -->
-      <aside id="ad-sidebar" class="w-full lg:w-72 xl:w-80 shrink-0 space-y-6 lg:sticky lg:top-24">
+      <aside id="ad-sidebar" class="w-full lg:w-56 xl:w-64 shrink-0 space-y-4 lg:sticky lg:top-24">
         
         <!-- Google AdSense: Right Rail Unit 1 (Display / Medium Rectangle) -->
-        <div class="ad-slot-wrapper rounded-xl p-3 bg-zinc-900/30 border border-zinc-800/60 overflow-hidden text-center shadow-sm">
-          <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-1.5 flex items-center justify-center gap-2">
+        <div class="ad-slot-wrapper rounded-lg p-2 bg-zinc-900/30 border border-zinc-800/60 overflow-hidden text-center shadow-sm">
+          <div class="text-[9px] font-mono uppercase tracking-wider text-zinc-500 mb-1 flex items-center justify-center gap-1">
             <span>&bull; Advertisement &bull;</span>
           </div>
-          <div class="ad-container min-h-[250px] flex items-center justify-center">
+          <div class="ad-container min-h-[160px] flex items-center justify-center">
             <!-- RoboBuilds Right Rail Display Unit -->
             <ins class="adsbygoogle"
                  style="display:block"
                  data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
                  data-ad-slot="1234567890"
-                 data-ad-format="rectangle, vertical"
+                 data-ad-format="rectangle"
                  data-full-width-responsive="true"></ins>
             <script>
                  (adsbygoogle = window.adsbygoogle || []).push({});
@@ -605,12 +605,12 @@
           </div>
         </div>
 
-        <!-- Google AdSense: Right Rail Unit 2 (Sticky Skyscraper / Half-Page) -->
-        <div class="ad-slot-wrapper rounded-xl p-3 bg-zinc-900/30 border border-zinc-800/60 overflow-hidden text-center shadow-sm">
-          <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-1.5 flex items-center justify-center gap-2">
+        <!-- Google AdSense: Right Rail Unit 2 (Sticky) -->
+        <div class="ad-slot-wrapper rounded-lg p-2 bg-zinc-900/30 border border-zinc-800/60 overflow-hidden text-center shadow-sm">
+          <div class="text-[9px] font-mono uppercase tracking-wider text-zinc-500 mb-1 flex items-center justify-center gap-1">
             <span>&bull; Advertisement &bull;</span>
           </div>
-          <div class="ad-container min-h-[350px] lg:min-h-[500px] flex items-center justify-center">
+          <div class="ad-container min-h-[200px] flex items-center justify-center">
             <!-- RoboBuilds Right Rail Skyscraper Unit -->
             <ins class="adsbygoogle"
                  style="display:block"
