@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoboBuilds (robobuilds.in) — Step-by-Step Robotics Guides, Wiring & Code</title>
+  <meta name="description" content="robobuilds.in is your complete robotics engineering platform. Step-by-step instructions, circuit schematics, interactive BOM calculator in INR/USD, and tested code for Arduino, ESP32, and Raspberry Pi.">
+  <link rel="canonical" href="https://robobuilds.in/">
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://robobuilds.in/">
+  <meta property="og:title" content="RoboBuilds (robobuilds.in) — Learn How to Build Robots">
+  <meta property="og:description" content="Step-by-step guidance for building autonomous rovers, line followers, robotic arms, and IoT machines. Complete with interactive bill-of-materials, wiring schematics, and code.">
+  <meta property="og:site_name" content="RoboBuilds">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:domain" content="robobuilds.in">
+  <meta name="twitter:url" content="https://robobuilds.in/">
+  <meta name="twitter:title" content="RoboBuilds — How to Build a Robot">
+  <meta name="twitter:description" content="Step-by-step robotics guides, interactive BOM calculator, circuit schematics, and tested code.">
+
+  <!-- ===============================================================
+       GOOGLE ADSENSE INTEGRATION
+       Replace 'ca-pub-XXXXXXXXXXXXXXXX' with your AdSense Publisher ID
+       =============================================================== -->
+  <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+       crossorigin="anonymous"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cyan: { 400: '#00f2fe', 500: '#06b6d4', 950: '#082f49' },
+            slate: { 850: '#151f32', 950: '#070b14' }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Theme Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body class="minimal-ambient-glow min-h-screen flex flex-col">
+
+  <!-- =================================================================
+       NAVIGATION BAR
+       ================================================================= -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3">
+          <a href="https://robobuilds.in/" class="flex items-center gap-2.5 group">
+            <div class="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-cyan-400 group-hover:border-cyan-500/50 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="3"></rect>
+                <path d="M7 12h10"></path>
+                <circle cx="7" cy="12" r="1.5" fill="currentColor"></circle>
+                <circle cx="17" cy="12" r="1.5" fill="currentColor"></circle>
+                <path d="M12 2v4"></path>
+              </svg>
+            </div>
+            <div>
+              <span class="text-sm font-semibold tracking-tight text-white flex items-center gap-1">
+                RoboBuilds<span class="text-xs text-zinc-500 font-mono font-medium">.in</span>
+              </span>
+              <span class="block text-[10px] text-zinc-500 font-mono tracking-wider uppercase">Robotics Engineering Platform</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="hidden md:flex items-center space-x-1 font-mono text-xs">
+          <a href="#guides" class="nav-tab-link active" data-tab="guides">Guides</a>
+          <a href="#planner" class="nav-tab-link" data-tab="planner">Build Planner</a>
+          <a href="#circuits" class="nav-tab-link" data-tab="circuits">Circuits</a>
+          <a href="#troubleshoot" class="nav-tab-link" data-tab="troubleshoot">Diagnostics</a>
+        </nav>
+
+        <!-- Right Side Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Currency Toggle (INR / USD) -->
+          <div class="inline-flex rounded-lg bg-zinc-900 p-0.5 border border-zinc-800 text-xs font-mono">
+            <button class="px-2 py-1 rounded-md currency-toggle-btn active text-cyan-400 font-medium" data-currency="INR" title="Switch to Indian Rupee (₹)">₹ INR</button>
+            <button class="px-2 py-1 rounded-md currency-toggle-btn text-zinc-400 hover:text-white" data-currency="USD" title="Switch to US Dollar ($)">$ USD</button>
+          </div>
+
+          <button id="theme-toggle-btn" class="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors" title="Toggle Light/Dark Theme">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          
+          <button class="btn btn-secondary text-xs open-studio-btn">
+            Create Guide +
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Bar -->
+    <div class="md:hidden flex overflow-x-auto px-4 py-2 border-t border-zinc-800 space-x-2 text-xs font-mono">
+      <a href="#guides" class="nav-tab-link active whitespace-nowrap" data-tab="guides">Guides</a>
+      <a href="#planner" class="nav-tab-link whitespace-nowrap" data-tab="planner">Planner</a>
+      <a href="#circuits" class="nav-tab-link whitespace-nowrap" data-tab="circuits">Circuits</a>
+      <a href="#troubleshoot" class="nav-tab-link whitespace-nowrap" data-tab="troubleshoot">Diagnostics</a>
+    </div>
+  </header>
+
+  <!-- =================================================================
+       MAIN CONTENT CONTAINER (LEFT VIEWS + RIGHT AD RAIL)
+       ================================================================= -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col lg:flex-row gap-8 items-start">
+      <!-- Left Column: Primary Application Views -->
+      <div class="flex-1 w-full min-w-0">
+
+        <!-- ===============================================================
+             VIEW 1: GUIDES & TUTORIALS (DEFAULT)
+             =============================================================== -->
+        <section id="view-guides" class="app-view-section space-y-10">
+      <!-- Hero Banner -->
+      <div class="relative rounded-2xl p-8 sm:p-12 overflow-hidden border border-zinc-800/80 bg-zinc-900/40">
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-zinc-800/80 border border-zinc-700/60 text-zinc-300 text-xs font-mono mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+            robobuilds.in &bull; Open Robotics Architecture
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight mb-4">
+            Step-by-step guidance on how to build robots.
+          </h1>
+          <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8 max-w-2xl">
+            Engineering blueprints, zero-overlap wiring pinouts, itemized bill-of-materials in ₹ INR / $ USD, and validated firmware sketches for Arduino, ESP32, and Raspberry Pi.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#guides-list" class="btn btn-primary text-xs sm:text-sm">
+              Explore Guides &darr;
+            </a>
+            <button class="btn btn-secondary text-xs sm:text-sm nav-tab-link" data-tab="planner">
+              Build Planner &rarr;
+            </button>
+            <button class="btn btn-secondary text-xs sm:text-sm open-studio-btn">
+              Create Guide +
+            </button>
+          </div>
+        </div>
+
+        <!-- Minimal 4-Column Feature/Metric Row -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10 pt-8 border-t border-zinc-800/80 font-mono text-xs">
+          <div>
+            <div class="text-zinc-500 text-[11px] mb-1">CIRCUIT ARCHITECTURES</div>
+            <div class="text-white font-medium">Zero-Overlap Blueprints</div>
+          </div>
+          <div>
+            <div class="text-zinc-500 text-[11px] mb-1">HARDWARE BOM</div>
+            <div class="text-white font-medium">Live INR / USD Pricing</div>
+          </div>
+          <div>
+            <div class="text-zinc-500 text-[11px] mb-1">STEP-BY-STEP</div>
+            <div class="text-white font-medium">40 Phased Assemblies</div>
+          </div>
+          <div>
+            <div class="text-zinc-500 text-[11px] mb-1">LOCAL &amp; OFFLINE</div>
+            <div class="text-white font-medium">100% Client-Side</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Guided Pathways (From Zero to Autonomous Bot) -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-semibold text-white tracking-tight">
+            Learning Progression
+          </h2>
+          <span class="text-xs text-zinc-500 font-mono">Suggested beginner to advanced path</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Pathway 1 -->
+          <div class="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700 transition-colors">
+            <div class="text-[11px] font-mono text-zinc-500 font-medium mb-1">01 / NOVICE</div>
+            <h4 class="text-sm font-semibold text-white mb-1">2WD Obstacle Avoider</h4>
+            <p class="text-xs text-zinc-400 mb-3 leading-relaxed">DC motor control, ultrasonic sonar sensing &amp; Arduino setup.</p>
+            <span class="badge badge-outline text-[10px]">Beginner &bull; ~2.5 hrs</span>
+          </div>
+
+          <!-- Pathway 2 -->
+          <div class="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700 transition-colors">
+            <div class="text-[11px] font-mono text-zinc-500 font-medium mb-1">02 / MAKER</div>
+            <h4 class="text-sm font-semibold text-white mb-1">PID Fast Line Follower</h4>
+            <p class="text-xs text-zinc-400 mb-3 leading-relaxed">Closed-loop feedback algorithms, IR arrays &amp; TB6612 MOSFET.</p>
+            <span class="badge badge-outline text-[10px]">Intermediate &bull; ~3.5 hrs</span>
+          </div>
+
+          <!-- Pathway 3 -->
+          <div class="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700 transition-colors">
+            <div class="text-[11px] font-mono text-zinc-500 font-medium mb-1">03 / ENGINEER</div>
+            <h4 class="text-sm font-semibold text-white mb-1">4-DOF Articulated Arm</h4>
+            <p class="text-xs text-zinc-400 mb-3 leading-relaxed">Servo kinematics, PCA9685 I2C driver &amp; dual joysticks.</p>
+            <span class="badge badge-outline text-[10px]">Intermediate &bull; ~4 hrs</span>
+          </div>
+
+          <!-- Pathway 4 -->
+          <div class="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700 transition-colors">
+            <div class="text-[11px] font-mono text-zinc-500 font-medium mb-1">04 / IOT</div>
+            <h4 class="text-sm font-semibold text-white mb-1">ESP32 WiFi Rover</h4>
+            <p class="text-xs text-zinc-400 mb-3 leading-relaxed">Embedded WebSockets, soft-AP &amp; browser virtual joystick.</p>
+            <span class="badge badge-outline text-[10px]">Advanced &bull; ~3 hrs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filters Toolbar -->
+      <div id="guides-list" class="space-y-4 pt-6 border-t border-zinc-800/80">
+        <!-- Search and Primary Dropdowns Row -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <!-- Instant Search Input -->
+          <div class="relative md:col-span-4">
+            <input 
+              type="text" 
+              id="search-guides-input" 
+              class="form-input pl-9 text-xs sm:text-sm w-full" 
+              placeholder="Search guides, components, code..."
+            />
+            <svg class="absolute left-3 top-2.5 text-zinc-500 w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+
+          <!-- Microcontroller Board Filter Dropdown -->
+          <div class="flex items-center gap-2 md:col-span-3">
+            <label for="filter-board-select" class="text-xs text-zinc-400 font-mono whitespace-nowrap">Board:</label>
+            <select id="filter-board-select" class="form-input text-xs w-full">
+              <option value="all">All Microcontrollers</option>
+              <option value="arduino-uno">Arduino Uno R3 (ATmega328P)</option>
+              <option value="arduino-nano">Arduino Nano V3 (Compact)</option>
+              <option value="esp32">ESP32 Dev Module (WiFi/BLE)</option>
+              <option value="pi-pico">Raspberry Pi Pico (RP2040)</option>
+              <option value="pi-4">Raspberry Pi 4 / SBC (Linux)</option>
+            </select>
+          </div>
+
+          <!-- Motor Driver Filter Dropdown -->
+          <div class="flex items-center gap-2 md:col-span-3">
+            <label for="filter-driver-select" class="text-xs text-zinc-400 font-mono whitespace-nowrap">Driver:</label>
+            <select id="filter-driver-select" class="form-input text-xs w-full">
+              <option value="all">All Motor Drivers</option>
+              <option value="relay">5V Relay &amp; Submersible Pump</option>
+              <option value="l298n">L298N Dual H-Bridge (5-35V)</option>
+              <option value="tb6612">TB6612FNG MOSFET (High Eff.)</option>
+              <option value="pca9685">PCA9685 16-Ch I2C (Servos)</option>
+              <option value="l293d">L293D Shield (Arduino Hat)</option>
+              <option value="a4988">A4988 / DRV8825 Stepper</option>
+            </select>
+          </div>
+
+          <!-- Difficulty Select Filter & Reset -->
+          <div class="flex items-center gap-2 md:col-span-2">
+            <label for="filter-level-select" class="text-xs text-zinc-400 font-mono whitespace-nowrap">Level:</label>
+            <select id="filter-level-select" class="form-input text-xs w-full">
+              <option value="all">All Levels</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Pills & Result Counter -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="filter-pill active" data-category="all">All</button>
+            <button class="filter-pill" data-category="autonomous-rovers">Autonomous Rovers</button>
+            <button class="filter-pill" data-category="line-trackers">Line Trackers</button>
+            <button class="filter-pill" data-category="robotic-arms">Robotic Arms</button>
+            <button class="filter-pill" data-category="iot-&-wireless">IoT &amp; Wireless</button>
+            <button class="filter-pill" data-category="electronics-&-theory">Electronics 101</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="guides-count-label" class="text-xs font-mono text-zinc-500">Showing 5 guides</span>
+            <button id="reset-filters-btn" class="text-xs font-mono text-cyan-400 hover:text-cyan-300 underline hidden">Reset Filters</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guides Card Grid -->
+      <div id="guides-grid-container" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         VIEW 2: INTERACTIVE BUILD PLANNER & BOM GENERATOR
+         =============================================================== -->
+    <section id="view-planner" class="app-view-section hidden space-y-8">
+      <!-- Planner Banner -->
+      <div class="p-6 sm:p-8 rounded-2xl bg-slate-900/80 border border-slate-800">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-mono mb-2">
+            🛠️ Hardware Configurator &bull; robobuilds.in
+          </div>
+          <h2 class="text-2xl font-black text-white tracking-tight mb-2">Interactive Robot Build Planner</h2>
+          <p class="text-sm text-slate-300">
+            Select your robot architecture below. RoboBuilds automatically validates electrical compatibility, computes runtime, generates an itemized Bill of Materials (in ₹ INR or $ USD), and outputs starter code.
+          </p>
+        </div>
+
+        <!-- Quick 1-Click Presets -->
+        <div class="mt-4 pt-4 border-t border-zinc-800/80 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-mono text-zinc-500">Preset:</span>
+          <button class="btn btn-secondary text-xs preset-btn" data-preset="obstacle-rover">2WD Obstacle Rover</button>
+          <button class="btn btn-secondary text-xs preset-btn" data-preset="line-follower">PID Line Follower</button>
+          <button class="btn btn-secondary text-xs preset-btn" data-preset="robotic-arm">4-DOF Robotic Arm</button>
+          <button class="btn btn-secondary text-xs preset-btn" data-preset="wifi-rover">ESP32 WiFi Rover</button>
+        </div>
+      </div>
+
+      <!-- Configurator Grid: Form (Left) & Output Summary (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Configuration Form (7 Cols) -->
+        <div class="lg:col-span-7 space-y-5 p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/80">
+          <h3 class="text-sm font-semibold text-white">
+            Robot Specifications
+          </h3>
+
+          <!-- Brain / MCU -->
+          <div>
+            <label class="block text-xs font-mono text-cyan-400 mb-1">1. CONTROLLER BRAIN (MCU)</label>
+            <select id="planner-mcu" class="form-input text-xs">
+              <option value="arduino-uno">Arduino Uno R3 (5V Logic, Beginner Standard, 16MHz)</option>
+              <option value="arduino-nano">Arduino Nano V3 (5V Logic, Compact Breadboard Friendly)</option>
+              <option value="esp32">ESP32 DevKit V1 (3.3V Logic, Dual-Core 240MHz, WiFi + Bluetooth)</option>
+              <option value="pi-pico">Raspberry Pi Pico RP2040 (3.3V Logic, Dual Cortex-M0+)</option>
+              <option value="pi-4">Raspberry Pi 4 Model B 4GB (Linux, Python, Computer Vision)</option>
+            </select>
+          </div>
+
+          <!-- Motors & Actuators -->
+          <div>
+            <label class="block text-xs font-mono text-cyan-400 mb-1">2. MOTORS & ACTUATION</label>
+            <select id="planner-motors" class="form-input text-xs">
+              <option value="tt-dc">2x Yellow TT DC Gearmotors + Wheels (1:48, 200RPM)</option>
+              <option value="n20-metal">2x N20 Micro Metal Gearmotors (6V, 600RPM High Speed)</option>
+              <option value="servos-mg996r">4x Servos (2x MG996R High-Torque + 2x SG90 Micro)</option>
+              <option value="stepper-28byj">2x 28BYJ-48 Stepper Motors with ULN2003 Drivers</option>
+            </select>
+          </div>
+
+          <!-- Motor Driver -->
+          <div>
+            <label class="block text-xs font-mono text-cyan-400 mb-1">3. MOTOR DRIVER / H-BRIDGE</label>
+            <select id="planner-driver" class="form-input text-xs">
+              <option value="l298n">L298N Dual H-Bridge Module (Classic BJT, Heavy Heatsink, 2V drop)</option>
+              <option value="tb6612">TB6612FNG Dual MOSFET Driver (Efficient, Cool, 3.3V/5V Logic)</option>
+              <option value="pca9685">PCA9685 16-Channel 12-Bit I2C PWM Driver (Dedicated Servos)</option>
+              <option value="l293d-shield">L293D Arduino Motor Shield (Plugs on top of Uno)</option>
+            </select>
+          </div>
+
+          <!-- Power Source -->
+          <div>
+            <label class="block text-xs font-mono text-cyan-400 mb-1">4. BATTERY & POWER SUPPLY</label>
+            <select id="planner-power" class="form-input text-xs">
+              <option value="18650-2s">2x 18650 Li-ion 3.7V in Series (7.4V, 2600mAh - RECOMMENDED)</option>
+              <option value="lipo-2s">2S 7.4V 1000mAh 25C LiPo Battery (High Surge Current)</option>
+              <option value="dc-power-5v4a">5V 4A Regulated AC Wall Adapter (Static / Desktop Arm)</option>
+              <option value="aa-4x">4x AA Rechargeable NiMH Cells in Holder (4.8V)</option>
+              <option value="9v-alkaline">9V Rectangular Alkaline Block Battery (TEST COMPATIBILITY)</option>
+            </select>
+          </div>
+
+          <!-- Chassis -->
+          <div>
+            <label class="block text-xs font-mono text-cyan-400 mb-1">5. CHASSIS & FRAME</label>
+            <select id="planner-chassis" class="form-input text-xs">
+              <option value="2wd-smart-car">2WD Laser-cut Acrylic Smart Car Kit with Caster</option>
+              <option value="carbon-line-frame">Lightweight Carbon Fiber Competition Frame</option>
+              <option value="acrylic-arm-kit">4-DOF Laser-cut Robotic Arm Mechanical Frame</option>
+              <option value="cardboard-diy">DIY Upcycled Cardboard / 3D Printed Custom Frame</option>
+            </select>
+          </div>
+
+          <!-- Sensors & Addons -->
+          <div>
+            <label class="block text-xs font-mono text-cyan-400 mb-2">6. SENSORS & ACCESSORIES (SELECT ALL THAT APPLY)</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2 p-2 rounded bg-slate-800/60 border border-slate-700/60 cursor-pointer">
+                <input type="checkbox" value="hc-sr04" class="planner-sensor-cb" checked />
+                <span>HC-SR04 Ultrasonic Sonar</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded bg-slate-800/60 border border-slate-700/60 cursor-pointer">
+                <input type="checkbox" value="sg90-servo" class="planner-sensor-cb" checked />
+                <span>SG90 Micro Pan Servo</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded bg-slate-800/60 border border-slate-700/60 cursor-pointer">
+                <input type="checkbox" value="tcrt5000-5ch" class="planner-sensor-cb" />
+                <span>5-Ch TCRT5000 IR Line Sensor</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded bg-slate-800/60 border border-slate-700/60 cursor-pointer">
+                <input type="checkbox" value="dual-joystick" class="planner-sensor-cb" />
+                <span>2x Dual-Axis Analog Joysticks</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded bg-slate-800/60 border border-slate-700/60 cursor-pointer">
+                <input type="checkbox" value="buck-converter" class="planner-sensor-cb" />
+                <span>LM2596 DC-DC Buck Regulator</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded bg-slate-800/60 border border-slate-700/60 cursor-pointer">
+                <input type="checkbox" value="mpu6050" class="planner-sensor-cb" />
+                <span>MPU6050 6-Axis Gyro / Accelerometer</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculated Live Metrics & BOM Output (5 Cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Metrics Cards -->
+          <div class="grid grid-cols-2 gap-3 font-mono">
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+              <span class="text-[11px] text-slate-400 block mb-1">TOTAL ESTIMATED COST</span>
+              <span id="calc-total-cost" class="text-2xl font-black text-cyan-400">₹0</span>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+              <span class="text-[11px] text-slate-400 block mb-1">EST. RUNTIME (LOAD)</span>
+              <span id="calc-battery-runtime" class="text-xl font-black text-emerald-400">0.0 Hrs</span>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+              <span class="text-[11px] text-slate-400 block mb-1">ALL-UP WEIGHT</span>
+              <span id="calc-total-weight" class="text-xl font-bold text-white">0 g</span>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+              <span class="text-[11px] text-slate-400 block mb-1">TOTAL PARTS</span>
+              <span id="calc-components-count" class="text-xl font-bold text-white">0 Items</span>
+            </div>
+          </div>
+
+          <!-- Compatibility Warnings -->
+          <div id="planner-warnings-box" class="space-y-2">
+            <!-- Rendered by build-planner.js -->
+          </div>
+
+          <!-- Bill of Materials Table -->
+          <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-mono font-bold text-cyan-400 tracking-wider">GENERATED BILL OF MATERIALS (BOM)</h4>
+              <button id="export-bom-btn" class="text-xs text-slate-300 hover:text-white font-mono underline">
+                💾 Export .txt
+              </button>
+            </div>
+            <div class="max-h-56 overflow-y-auto">
+              <table class="w-full text-xs">
+                <tbody id="planner-bom-tbody" class="divide-y divide-slate-800">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Auto-Generated Starter Code -->
+          <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-mono font-bold text-cyan-400 tracking-wider">AUTO-GENERATED FIRMWARE CODE</h4>
+              <button id="copy-starter-code-btn" class="btn btn-secondary text-xs">
+                📋 Copy Code
+              </button>
+            </div>
+            <pre class="p-3 rounded-lg bg-slate-950 font-mono text-[11px] text-cyan-200 max-h-56 overflow-y-auto leading-relaxed select-all"><code id="planner-generated-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         VIEW 3: INTERACTIVE CIRCUITS & PINOUT EXPLORER
+         =============================================================== -->
+    <section id="view-circuits" class="app-view-section hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/80">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-zinc-800/80 border border-zinc-700/60 text-zinc-300 text-xs font-mono mb-2">
+            Circuit Architecture &amp; Pinout Matrix
+          </div>
+          <h2 id="circuit-title" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Interactive Circuit Diagram</h2>
+          <p id="circuit-desc" class="text-xs sm:text-sm text-zinc-400 mt-1 max-w-2xl">
+            Hover over wires or pins to highlight connections and inspect electrical properties.
+          </p>
+        </div>
+
+        <div>
+          <label for="circuit-select" class="block text-xs font-mono text-zinc-400 mb-1">Architecture:</label>
+          <select id="circuit-select" class="form-input text-xs font-mono">
+            <option value="arduino-smart-irrigation" selected>Cirkit Designer: Arduino Uno Smart Plant Irrigation System</option>
+            <option value="arduino-l298n">Arduino Uno + L298N Dual H-Bridge Rover</option>
+            <option value="esp32-tb6612">ESP32 + TB6612FNG MOSFET Driver</option>
+            <option value="arduino-pca9685">Arduino Uno + PCA9685 16-Ch Servo Bus</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Circuit Visualizer Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- SVG Interactive Canvas (8 Cols) -->
+        <div class="lg:col-span-8 p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/80">
+          <div id="circuit-svg-container" class="relative">
+            <!-- Rendered by circuit-viewer.js -->
+          </div>
+        </div>
+
+        <!-- Wiring Pinout Table & Truth Table (4 Cols) -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800/80">
+            <h4 class="text-xs font-mono font-bold text-zinc-400 tracking-wider mb-3">WIRING MATRIX (HOVER TO HIGHLIGHT)</h4>
+            <div id="circuit-wires-list" class="space-y-2 max-h-[380px] overflow-y-auto pr-1">
+              <!-- Rendered by circuit-viewer.js -->
+            </div>
+          </div>
+
+          <!-- Motor Driver Truth Table Card -->
+          <div class="p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800/80">
+            <h4 class="text-xs font-mono font-bold text-zinc-400 tracking-wider mb-2">H-BRIDGE DIRECTION TRUTH TABLE</h4>
+            <table class="w-full text-xs font-mono text-left">
+              <thead>
+                <tr class="text-zinc-500 border-b border-zinc-800">
+                  <th class="py-1">IN1</th>
+                  <th class="py-1">IN2</th>
+                  <th class="py-1">ENA</th>
+                  <th class="py-1">Behavior</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-800 text-zinc-300">
+                <tr><td class="text-emerald-400">HIGH</td><td class="text-red-400">LOW</td><td>PWM</td><td>Forward</td></tr>
+                <tr><td class="text-red-400">LOW</td><td class="text-emerald-400">HIGH</td><td>PWM</td><td>Reverse</td></tr>
+                <tr><td class="text-red-400">LOW</td><td class="text-red-400">LOW</td><td>X</td><td>Coast / Float</td></tr>
+                <tr><td class="text-emerald-400">HIGH</td><td class="text-emerald-400">HIGH</td><td>X</td><td>Fast Brake</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         VIEW 4: TROUBLESHOOTING & DIAGNOSTICS WIZARD
+         =============================================================== -->
+    <section id="view-troubleshoot" class="app-view-section hidden space-y-8">
+      <div class="p-6 sm:p-8 rounded-2xl bg-zinc-900/40 border border-zinc-800/80">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-zinc-800/80 border border-zinc-700/60 text-zinc-300 text-xs font-mono mb-2">
+            Robotics Diagnostics Tree
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">Robotics Debugging &amp; Diagnostics</h2>
+          <p class="text-xs sm:text-sm text-zinc-400">
+            Over 85% of robotics issues stem from wiring polarity, insufficient battery current, or ungrounded circuits. Select any symptom below to see the root cause and immediate fix.
+          </p>
+        </div>
+      </div>
+
+      <div id="troubleshoot-topics-list" class="space-y-4 max-w-4xl mx-auto">
+        <!-- Rendered by troubleshooter.js -->
+      </div>
+    </section>
+
+      </div>
+      <!-- END LEFT COLUMN: PRIMARY APPLICATION VIEWS -->
+
+      <!-- ===============================================================
+           RIGHT COLUMN: DEDICATED ADVERTISING SIDEBAR
+           (Positioned exclusively on the right side, non-intrusive)
+           =============================================================== -->
+      <aside id="ad-sidebar" class="w-full lg:w-72 xl:w-80 shrink-0 space-y-6 lg:sticky lg:top-24">
+        
+        <!-- Google AdSense: Right Rail Unit 1 (Display / Medium Rectangle) -->
+        <div class="ad-slot-wrapper rounded-xl p-3 bg-zinc-900/30 border border-zinc-800/60 overflow-hidden text-center shadow-sm">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-1.5 flex items-center justify-center gap-2">
+            <span>&bull; Advertisement &bull;</span>
+          </div>
+          <div class="ad-container min-h-[250px] flex items-center justify-center">
+            <!-- RoboBuilds Right Rail Display Unit -->
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                 data-ad-slot="1234567890"
+                 data-ad-format="rectangle, vertical"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+          </div>
+        </div>
+
+        <!-- Google AdSense: Right Rail Unit 2 (Sticky Skyscraper / Half-Page) -->
+        <div class="ad-slot-wrapper rounded-xl p-3 bg-zinc-900/30 border border-zinc-800/60 overflow-hidden text-center shadow-sm">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-1.5 flex items-center justify-center gap-2">
+            <span>&bull; Advertisement &bull;</span>
+          </div>
+          <div class="ad-container min-h-[350px] lg:min-h-[500px] flex items-center justify-center">
+            <!-- RoboBuilds Right Rail Skyscraper Unit -->
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                 data-ad-slot="2345678901"
+                 data-ad-format="vertical"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+    <!-- END FLEX CONTAINER -->
+  </main>
+
+  <!-- =================================================================
+       MODAL 1: FULL STEP-BY-STEP GUIDE DETAIL VIEW
+       ================================================================= -->
+  <div id="guide-detail-modal" class="modal-overlay hidden">
+    <div class="modal-content-container relative p-6 sm:p-8">
+      <!-- Close Button -->
+      <button id="close-guide-modal-btn" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center font-bold text-sm transition-colors z-20">
+        &times;
+      </button>
+
+      <!-- Modal Content Wrapper -->
+      <div id="guide-modal-content">
+        <!-- Injected dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL 3: FULLSCREEN HARDWARE SCHEMATIC & PIN INSPECTOR LIGHTBOX
+       ================================================================= -->
+  <div id="schematic-inspector-modal" class="modal-overlay hidden z-[150]">
+    <div class="modal-content-container max-w-5xl relative p-5 sm:p-7 bg-slate-950 border border-cyan-500/40">
+      <button id="close-inspector-btn" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center font-bold text-sm transition-colors z-20">
+        &times;
+      </button>
+
+      <!-- Inspector Header with Zoom Controls -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-800 mb-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs font-mono mb-1">
+            Hardware Pinout Inspector &bull; robobuilds.in
+          </div>
+          <h3 id="inspector-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">Step Hardware Wiring Blueprint</h3>
+          <p id="inspector-subtitle" class="text-xs text-zinc-400">Authentic physical board layout with live wire isolation and pin inspection.</p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 font-mono text-xs">
+          <span class="text-zinc-500 text-[11px]">ZOOM:</span>
+          <button id="inspector-zoom-out-btn" class="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold">−</button>
+          <span id="inspector-zoom-level" class="text-cyan-400 font-bold px-1">100%</span>
+          <button id="inspector-zoom-in-btn" class="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold">+</button>
+          <button id="inspector-zoom-reset-btn" class="px-2 py-1 rounded-md bg-zinc-900 border border-zinc-800 hover:text-white text-zinc-400">Reset</button>
+        </div>
+      </div>
+
+      <!-- Main Canvas & Wire Stepper Area -->
+      <div class="space-y-4">
+        <!-- SVG Canvas Wrapper with Pan/Zoom -->
+        <div id="inspector-canvas-wrapper" class="overflow-auto max-h-[55vh] rounded-xl border border-zinc-800 bg-[#09090b] p-2 relative">
+          <div id="inspector-svg-container" class="transition-transform duration-200 origin-top-left">
+            <!-- Dynamic SVG injected here -->
+          </div>
+        </div>
+
+        <!-- Wire Isolation Pills & Hindi/English Guide -->
+        <div class="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="text-xs font-mono text-zinc-300 font-medium">
+              Click wire to isolate on diagram:
+            </span>
+            <span class="text-[11px] font-mono text-zinc-500" id="inspector-wire-count">0 Connections</span>
+          </div>
+
+          <div id="inspector-wire-pills" class="flex flex-wrap gap-2 text-xs font-mono">
+            <!-- Wire buttons injected dynamically -->
+          </div>
+
+          <div id="inspector-wire-instruction" class="p-3 rounded-lg bg-zinc-950 border border-zinc-800 text-xs font-sans text-zinc-300 leading-relaxed">
+            <strong class="text-cyan-400 font-mono block mb-1">Wiring Instructions:</strong>
+            <span id="inspector-instruction-text">Click any wire above to highlight its path on the physical board diagram.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL 2: GUIDE AUTHORING STUDIO (CREATE & PUBLISH GUIDANCE)
+       ================================================================= -->
+  <div id="studio-modal" class="modal-overlay hidden">
+    <div class="modal-content-container relative p-6 sm:p-8">
+      <button id="close-studio-btn" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white flex items-center justify-center font-bold text-sm transition-colors z-20">
+        &times;
+      </button>
+
+      <!-- Studio Header -->
+      <div class="pb-4 border-b border-zinc-800 mb-6">
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs font-mono mb-1">
+          Guide Authoring Studio &bull; robobuilds.in
+        </div>
+        <h2 class="text-2xl font-bold text-white tracking-tight">Create &amp; Publish Robotics Guidance</h2>
+        <p class="text-xs text-zinc-400 mt-1">Share robot build tutorials, hardware checklists, and firmware code with learners worldwide.</p>
+      </div>
+
+      <!-- Studio Form -->
+      <form id="guide-studio-form" class="space-y-6">
+        <input type="hidden" id="studio-guide-id" value="">
+
+        <!-- Basic Info -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-mono text-zinc-400 mb-1">GUIDE TITLE *</label>
+            <input type="text" id="studio-title" class="form-input text-xs" placeholder="e.g. Build an ESP32 Bluetooth RC Car with Headlights" required />
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1">CATEGORY</label>
+            <select id="studio-category" class="form-input text-xs">
+              <option value="Autonomous Rovers">Autonomous Rovers</option>
+              <option value="Line Trackers">Line Trackers</option>
+              <option value="Robotic Arms">Robotic Arms</option>
+              <option value="IoT & Wireless">IoT & Wireless</option>
+              <option value="Electronics & Theory">Electronics & Theory</option>
+              <option value="Bipeds & Walkers">Bipeds & Walkers</option>
+              <option value="AI & Vision">AI & Vision</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1">DIFFICULTY LEVEL</label>
+            <select id="studio-level" class="form-input text-xs">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1">MICROCONTROLLER BOARD</label>
+            <select id="studio-board" class="form-input text-xs">
+              <option value="Arduino Uno">Arduino Uno R3</option>
+              <option value="Arduino Nano">Arduino Nano V3</option>
+              <option value="ESP32">ESP32 Dev Module</option>
+              <option value="Raspberry Pi Pico">Raspberry Pi Pico</option>
+              <option value="Raspberry Pi 4">Raspberry Pi 4</option>
+              <option value="All Boards (Reference)">All Boards / Universal</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1">MOTOR DRIVER / ACTUATOR</label>
+            <select id="studio-driver" class="form-input text-xs">
+              <option value="L298N">L298N Dual H-Bridge</option>
+              <option value="TB6612FNG">TB6612FNG Dual MOSFET</option>
+              <option value="PCA9685">PCA9685 16-Ch I2C PWM</option>
+              <option value="L293D">L293D Motor Shield</option>
+              <option value="A4988">A4988 Stepper Driver</option>
+              <option value="All Drivers (Comparison)">All Drivers / Universal</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1">ESTIMATED TIME</label>
+            <input type="text" id="studio-time" class="form-input text-xs" placeholder="e.g. 2 - 3 Hours" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1">ESTIMATED BUDGET</label>
+            <input type="text" id="studio-budget" class="form-input text-xs" placeholder="e.g. ₹1,500 / $25" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-mono text-zinc-400 mb-1">SHORT DESCRIPTION (FOR CARD)</label>
+            <input type="text" id="studio-short-desc" class="form-input text-xs" placeholder="Brief 1-2 sentence hook explaining what readers will build..." />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-mono text-zinc-400 mb-1">DETAILED OVERVIEW &amp; SUMMARY</label>
+            <textarea id="studio-summary" class="form-input text-xs" rows="3" placeholder="Provide background theory, mechanical design rationale, and project goals..."></textarea>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-mono text-zinc-400 mb-1">TAGS (COMMA SEPARATED)</label>
+            <input type="text" id="studio-tags" class="form-input text-xs" placeholder="Arduino, ESP32, Servos, Motor Driver, C++" />
+          </div>
+        </div>
+
+        <!-- Component List Builder -->
+        <div class="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-mono font-bold text-zinc-300">HARDWARE BILL OF MATERIALS (COMPONENTS)</h4>
+            <button type="button" id="studio-add-comp-btn" class="btn btn-secondary text-xs">
+              + Add Component
+            </button>
+          </div>
+          <div id="studio-components-container" class="space-y-2">
+            <!-- Component rows injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Step-by-Step Instructions Builder -->
+        <div class="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-mono font-bold text-zinc-300">STEP-BY-STEP BUILD INSTRUCTIONS</h4>
+            <button type="button" id="studio-add-step-btn" class="btn btn-secondary text-xs">
+              + Add Step
+            </button>
+          </div>
+          <div id="studio-steps-container" class="space-y-3">
+            <!-- Step rows injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Code Snippet / Firmware Editor -->
+        <div class="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h4 class="text-xs font-mono font-bold text-zinc-300">FIRMWARE CODE (ARDUINO / C++ / PYTHON)</h4>
+            <div class="flex items-center gap-1">
+              <span class="text-[10px] text-zinc-500 font-mono">Starter:</span>
+              <button type="button" class="btn btn-secondary text-[10px] py-1 px-2 code-template-btn" data-lang="arduino">Arduino C++</button>
+              <button type="button" class="btn btn-secondary text-[10px] py-1 px-2 code-template-btn" data-lang="esp32">ESP32</button>
+              <button type="button" class="btn btn-secondary text-[10px] py-1 px-2 code-template-btn" data-lang="python">Python</button>
+            </div>
+          </div>
+          <textarea id="studio-code" class="form-input font-mono text-xs text-zinc-200 bg-zinc-950" rows="10" placeholder="// Paste or write firmware sketch code here..."></textarea>
+        </div>
+
+        <!-- Studio Actions Footer -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-zinc-800">
+          <div class="flex items-center gap-2">
+            <button type="button" id="studio-export-json-btn" class="btn btn-secondary text-xs">
+              Export JSON
+            </button>
+            <button type="button" id="studio-export-md-btn" class="btn btn-secondary text-xs">
+              Export Markdown
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn btn-secondary text-xs" onclick="document.getElementById('studio-modal').classList.add('hidden')">
+              Cancel
+            </button>
+            <button type="submit" id="studio-publish-btn" class="btn btn-primary text-xs font-medium">
+              Publish Guide
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       FOOTER
+       ================================================================= -->
+  <footer class="border-t border-zinc-800/80 bg-zinc-950 py-8 text-xs text-zinc-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-white tracking-tight">ROBOBUILDS<span class="text-zinc-500">.IN</span></span>
+        <span>&mdash; Open Robotics Architecture Platform</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-mono">
+        <a href="https://robobuilds.in/" class="text-cyan-400 hover:underline">robobuilds.in</a>
+        <span>&bull;</span>
+        <span>Active Guides: <strong id="stat-total-guides" class="text-zinc-200">6</strong></span>
+        <span>&bull;</span>
+        <span>100% Client-Side &bull; Zero Server Latency</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Scripts -->
+  <script src="js/guides-data.js"></script>
+  <script src="js/build-planner.js"></script>
+  <script src="js/circuit-viewer.js"></script>
+  <script src="js/troubleshooter.js"></script>
+  <script src="js/guide-editor.js"></script>
+  <script src="js/step-schematics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

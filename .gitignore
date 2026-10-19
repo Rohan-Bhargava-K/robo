@@ -1,0 +1,18 @@
+# Python dev tools
+*.py
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# SVG test outputs
+*.svg
+
+# Shell scripts
+run.sh
+
+# Logs
+*.log
