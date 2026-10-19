@@ -60,35 +60,29 @@
         <!-- Brand Logo -->
         <div class="flex items-center gap-3">
           <a href="https://robobuilds.in/" class="flex items-center gap-2.5 group">
-            <div class="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-cyan-400 group-hover:border-cyan-500/50 transition-colors">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="6" width="20" height="12" rx="3"></rect>
-                <path d="M7 12h10"></path>
-                <circle cx="7" cy="12" r="1.5" fill="currentColor"></circle>
-                <circle cx="17" cy="12" r="1.5" fill="currentColor"></circle>
-                <path d="M12 2v4"></path>
-              </svg>
+            <div class="w-8 h-8 rounded-lg bg-[#FF6D1F] flex items-center justify-center font-bold text-white text-xs font-mono tracking-wider shadow-sm transition-transform group-hover:scale-105">
+              RB
             </div>
             <div>
-              <span class="text-sm font-semibold tracking-tight text-white flex items-center gap-1">
-                RoboBuilds<span class="text-xs text-zinc-500 font-mono font-medium">.in</span>
+              <span class="text-sm font-bold tracking-tight text-white flex items-center gap-1 font-mono">
+                ROBOBUILDS<span class="text-xs text-[#FF6D1F] font-mono font-bold">.IN</span>
               </span>
-              <span class="block text-[10px] text-zinc-500 font-mono tracking-wider uppercase">Robotics Engineering Platform</span>
+              <span class="block text-[10px] text-zinc-500 font-mono tracking-wider uppercase font-semibold">Open Robotics Platform</span>
             </div>
           </a>
         </div>
 
         <!-- Navigation Tabs -->
         <nav class="hidden md:flex items-center space-x-1 font-mono text-xs">
-          <a href="#guides" class="nav-tab-link active" data-tab="guides">Guides</a>
-          <a href="#planner" class="nav-tab-link" data-tab="planner">Build Planner</a>
-          <a href="#circuits" class="nav-tab-link" data-tab="circuits">Circuits</a>
-          <a href="#troubleshoot" class="nav-tab-link" data-tab="troubleshoot">Diagnostics</a>
+          <a href="#guides" class="nav-tab-link active" data-tab="guides">01 / Guides</a>
+          <a href="#planner" class="nav-tab-link" data-tab="planner">02 / Planner</a>
+          <a href="#circuits" class="nav-tab-link" data-tab="circuits">03 / Circuits</a>
+          <a href="#troubleshoot" class="nav-tab-link" data-tab="troubleshoot">04 / Diagnostics</a>
         </nav>
 
         <!-- Right Side Controls -->
         <div class="flex items-center gap-2">
-          <span class="px-2 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-xs font-mono text-cyan-400 font-medium tracking-wide" title="Currency: Indian Rupee (₹)">₹ INR</span>
+          <span class="px-2.5 py-1 rounded-md bg-[#FF6D1F]/10 border border-[#FF6D1F]/30 text-xs font-mono text-[#FF6D1F] font-semibold tracking-wide" title="Currency: Indian Rupee (₹)">₹ INR</span>
           <button id="theme-toggle-btn" class="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors" title="Toggle Light/Dark Theme">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5"></circle>
@@ -112,10 +106,10 @@
 
     <!-- Mobile Navigation Bar -->
     <div class="md:hidden flex overflow-x-auto px-4 py-2 border-t border-zinc-800 space-x-2 text-xs font-mono">
-      <a href="#guides" class="nav-tab-link active whitespace-nowrap" data-tab="guides">Guides</a>
-      <a href="#planner" class="nav-tab-link whitespace-nowrap" data-tab="planner">Planner</a>
-      <a href="#circuits" class="nav-tab-link whitespace-nowrap" data-tab="circuits">Circuits</a>
-      <a href="#troubleshoot" class="nav-tab-link whitespace-nowrap" data-tab="troubleshoot">Diagnostics</a>
+      <a href="#guides" class="nav-tab-link active whitespace-nowrap" data-tab="guides">01 / Guides</a>
+      <a href="#planner" class="nav-tab-link whitespace-nowrap" data-tab="planner">02 / Planner</a>
+      <a href="#circuits" class="nav-tab-link whitespace-nowrap" data-tab="circuits">03 / Circuits</a>
+      <a href="#troubleshoot" class="nav-tab-link whitespace-nowrap" data-tab="troubleshoot">04 / Diagnostics</a>
     </div>
   </header>
 
@@ -134,25 +128,24 @@
       <!-- Hero Banner -->
       <div class="relative rounded-2xl p-8 sm:p-12 overflow-hidden border border-zinc-800/80 bg-zinc-900/40">
         <div class="relative z-10 max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-zinc-800/80 border border-zinc-700/60 text-zinc-300 text-xs font-mono mb-5">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-            robobuilds.in &bull; Open Robotics Architecture
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#FF6D1F]/10 border border-[#FF6D1F]/30 text-[#FF6D1F] text-xs font-mono font-semibold tracking-wider uppercase mb-5">
+            // OPEN ROBOTICS ENGINEERING SYSTEM &bull; ROBOBUILDS.IN
           </div>
-          <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight mb-4">
-            Step-by-step guidance on how to build robots.
+          <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-4">
+            Zero-Overlap Schematics.<br class="hidden sm:inline" />Tested Robotics Code.
           </h1>
           <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8 max-w-2xl">
-            Engineering blueprints, zero-overlap wiring pinouts, itemized bill-of-materials in ₹ INR, and validated firmware sketches for Arduino, ESP32, and Raspberry Pi.
+            Step-by-step verified builds for autonomous rovers, PID line trackers, and robotic arms with bill of materials in ₹ INR.
           </p>
           <div class="flex flex-wrap items-center gap-3">
-            <a href="#guides-list" class="btn btn-primary text-xs sm:text-sm">
-              Explore Guides &darr;
+            <a href="#guides-list" class="btn btn-primary text-xs sm:text-sm font-semibold tracking-wide">
+              START BUILDING &darr;
             </a>
-            <button class="btn btn-secondary text-xs sm:text-sm nav-tab-link" data-tab="planner">
-              Build Planner &rarr;
+            <button class="btn btn-secondary text-xs sm:text-sm nav-tab-link font-semibold" data-tab="circuits">
+              INTERACTIVE SCHEMATICS &rarr;
             </button>
-            <button class="btn btn-secondary text-xs sm:text-sm open-studio-btn">
-              Create Guide +
+            <button class="btn btn-secondary text-xs sm:text-sm open-studio-btn font-semibold">
+              CREATE GUIDE +
             </button>
           </div>
         </div>
@@ -160,19 +153,19 @@
         <!-- Minimal 4-Column Feature/Metric Row -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10 pt-8 border-t border-zinc-800/80 font-mono text-xs">
           <div>
-            <div class="text-zinc-500 text-[11px] mb-1">CIRCUIT ARCHITECTURES</div>
-            <div class="text-white font-medium">Zero-Overlap Blueprints</div>
+            <div class="text-zinc-500 text-[11px] mb-1 font-semibold">01 / CIRCUITS</div>
+            <div class="text-white font-medium">6 Verified CADs</div>
           </div>
           <div>
-            <div class="text-zinc-500 text-[11px] mb-1">HARDWARE BOM</div>
-            <div class="text-white font-medium">Live ₹ INR Pricing</div>
+            <div class="text-zinc-500 text-[11px] mb-1 font-semibold">02 / WIRING</div>
+            <div class="text-white font-medium">0 Overlaps</div>
           </div>
           <div>
-            <div class="text-zinc-500 text-[11px] mb-1">STEP-BY-STEP</div>
-            <div class="text-white font-medium">40 Phased Assemblies</div>
+            <div class="text-zinc-500 text-[11px] mb-1 font-semibold">03 / CURRENCY</div>
+            <div class="text-[#FF6D1F] font-bold">Pure ₹ INR</div>
           </div>
           <div>
-            <div class="text-zinc-500 text-[11px] mb-1">LOCAL &amp; OFFLINE</div>
+            <div class="text-zinc-500 text-[11px] mb-1 font-semibold">04 / FIRMWARE</div>
             <div class="text-white font-medium">100% Client-Side</div>
           </div>
         </div>

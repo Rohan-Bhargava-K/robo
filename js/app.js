@@ -455,18 +455,18 @@ class RoboForgeApp {
                   <span class="${percentDone === 100 ? 'text-emerald-400 font-medium' : 'text-zinc-400'}">${percentDone}% Done</span>
                 </div>
                 <div class="w-full bg-zinc-800 rounded-full h-1 overflow-hidden">
-                  <div class="bg-cyan-500 h-1 rounded-full transition-all duration-300" style="width: ${percentDone}%"></div>
+                  <div class="bg-[#FF6D1F] h-1 rounded-full transition-all duration-300" style="width: ${percentDone}%"></div>
                 </div>
               </div>
 
-              <div class="grid grid-cols-2 gap-2 py-2.5 border-y border-zinc-800/80 text-xs text-zinc-400 mb-4 font-mono">
-                <div><span class="text-zinc-500">Time &bull;</span> <span class="text-zinc-200">${guide.time}</span></div>
-                <div><span class="text-zinc-500">Cost &bull;</span> <span class="text-zinc-200">${guide.budget}</span></div>
+              <div class="grid grid-cols-2 gap-2 py-2.5 border-y border-zinc-800/80 text-xs mb-4 font-mono">
+                <div><span class="text-zinc-500 block text-[10px]">EST. TIME</span> <span class="font-medium text-white">${guide.time}</span></div>
+                <div><span class="text-zinc-500 block text-[10px]">EST. BUDGET</span> <span class="font-bold text-[#FF6D1F] text-sm">${guide.budget}</span></div>
               </div>
 
               <div class="flex items-center gap-2">
-                <button class="btn btn-secondary hover:border-cyan-500/50 flex-1 text-xs font-medium view-guide-btn" data-id="${guide.id}">
-                  View Blueprint &amp; Guide &rarr;
+                <button class="btn btn-secondary hover:border-[#FF6D1F]/60 flex-1 text-xs font-semibold view-guide-btn" data-id="${guide.id}">
+                  Inspect Blueprint &rarr;
                 </button>
               </div>
             </div>

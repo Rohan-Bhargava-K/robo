@@ -75,15 +75,15 @@ body {
 }
 
 .badge-outline {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-color);
-  color: var(--text-muted);
+  background: rgba(255, 109, 31, 0.08);
+  border: 1px solid rgba(255, 109, 31, 0.25);
+  color: #FF6D1F;
 }
 
 .badge-cyan {
-  background: rgba(6, 182, 212, 0.1);
-  border: 1px solid rgba(6, 182, 212, 0.25);
-  color: #38bdf8;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: #34d399;
 }
 
 .badge-warning {
@@ -154,8 +154,9 @@ body {
 }
 
 .nav-tab-link.active {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  background: rgba(255, 109, 31, 0.15);
+  border: 1px solid rgba(255, 109, 31, 0.35);
   font-weight: 600;
 }
 
@@ -178,9 +179,9 @@ body {
 }
 
 .filter-pill.active {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  background: rgba(255, 109, 31, 0.15);
+  border-color: rgba(255, 109, 31, 0.4);
+  color: #FF6D1F;
   font-weight: 600;
 }
 
@@ -189,16 +190,21 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 12px;
-  transition: all 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   position: relative;
   overflow: hidden;
 }
 
 .guide-card:hover {
-  border-color: var(--border-hover);
+  border-color: #FF6D1F;
   background: var(--bg-card-hover);
+  box-shadow: 0 8px 24px -4px rgba(255, 109, 31, 0.12);
   transform: translateY(-2px);
+}
+
+.guide-card:hover .guide-card-title {
+  color: #FF6D1F;
 }
 
 .guide-card-title {
@@ -788,24 +794,28 @@ html.light-mode .badge-danger {
   color: #b91c1c !important;
 }
 
-/* Cards in light mode: Clean white with subtle elevation */
+/* Cards in light mode: Warm cotton with crisp borders */
 html.light-mode .guide-card {
-  background: #ffffff !important;
-  border: 1px solid #e4e4e7 !important;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-  transition: all 0.2s ease;
+  background: #F5E7C6 !important;
+  border: 1px solid #e0d5bc !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.03);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html.light-mode .guide-card:hover {
-  border-color: #d4d4d8 !important;
-  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.08);
-  transform: translateY(-1px);
+  border-color: #FF6D1F !important;
+  box-shadow: 0 8px 24px -4px rgba(255, 109, 31, 0.16);
+  transform: translateY(-2px);
+}
+
+html.light-mode .guide-card:hover .guide-card-title {
+  color: #FF6D1F !important;
 }
 
 html.light-mode .guide-step-card {
-  background: #ffffff !important;
-  border: 1px solid #e4e4e7 !important;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  background: #F5E7C6 !important;
+  border: 1px solid #e0d5bc !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
 }
 
 html.light-mode .guide-step-card .w-9.h-9 {
