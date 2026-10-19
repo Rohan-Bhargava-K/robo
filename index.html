@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RoboBuilds (robobuilds.in) — Step-by-Step Robotics Guides, Wiring & Code</title>
-  <meta name="description" content="robobuilds.in is your complete robotics engineering platform. Step-by-step instructions, circuit schematics, interactive BOM calculator in INR/USD, and tested code for Arduino, ESP32, and Raspberry Pi.">
+  <meta name="description" content="robobuilds.in is your complete robotics engineering platform. Step-by-step instructions, circuit schematics, interactive BOM calculator, and tested code for Arduino, ESP32, and Raspberry Pi.">
   <link rel="canonical" href="https://robobuilds.in/">
 
   <!-- Open Graph / Facebook / WhatsApp -->
@@ -88,12 +88,6 @@
 
         <!-- Right Side Controls -->
         <div class="flex items-center gap-2">
-          <!-- Currency Toggle (INR / USD) -->
-          <div class="inline-flex rounded-lg bg-zinc-900 p-0.5 border border-zinc-800 text-xs font-mono">
-            <button class="px-2 py-1 rounded-md currency-toggle-btn active text-cyan-400 font-medium" data-currency="INR" title="Switch to Indian Rupee (₹)">₹ INR</button>
-            <button class="px-2 py-1 rounded-md currency-toggle-btn text-zinc-400 hover:text-white" data-currency="USD" title="Switch to US Dollar ($)">$ USD</button>
-          </div>
-
           <button id="theme-toggle-btn" class="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors" title="Toggle Light/Dark Theme">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5"></circle>
@@ -147,7 +141,7 @@
             Step-by-step guidance on how to build robots.
           </h1>
           <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8 max-w-2xl">
-            Engineering blueprints, zero-overlap wiring pinouts, itemized bill-of-materials in ₹ INR / $ USD, and validated firmware sketches for Arduino, ESP32, and Raspberry Pi.
+            Engineering blueprints, zero-overlap wiring pinouts, itemized bill-of-materials, and validated firmware sketches for Arduino, ESP32, and Raspberry Pi.
           </p>
           <div class="flex flex-wrap items-center gap-3">
             <a href="#guides-list" class="btn btn-primary text-xs sm:text-sm">
@@ -170,7 +164,7 @@
           </div>
           <div>
             <div class="text-zinc-500 text-[11px] mb-1">HARDWARE BOM</div>
-            <div class="text-white font-medium">Live INR / USD Pricing</div>
+            <div class="text-white font-medium">Itemized BOM Calculator</div>
           </div>
           <div>
             <div class="text-zinc-500 text-[11px] mb-1">STEP-BY-STEP</div>
@@ -319,7 +313,7 @@
           </div>
           <h2 class="text-2xl font-black text-white tracking-tight mb-2">Interactive Robot Build Planner</h2>
           <p class="text-sm text-slate-300">
-            Select your robot architecture below. RoboBuilds automatically validates electrical compatibility, computes runtime, generates an itemized Bill of Materials (in ₹ INR or $ USD), and outputs starter code.
+            Select your robot architecture below. RoboBuilds automatically validates electrical compatibility, computes runtime, generates an itemized Bill of Materials, and outputs starter code.
           </p>
         </div>
 
@@ -788,7 +782,7 @@
 
           <div>
             <label class="block text-xs font-mono text-zinc-400 mb-1">ESTIMATED BUDGET</label>
-            <input type="text" id="studio-budget" class="form-input text-xs" placeholder="e.g. ₹1,500 / $25" />
+            <input type="text" id="studio-budget" class="form-input text-xs" placeholder="e.g. Low / Medium / High" />
           </div>
 
           <div class="sm:col-span-2">
