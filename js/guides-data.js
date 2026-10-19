@@ -10,7 +10,7 @@ window.DEFAULT_ROBOTICS_GUIDES = [
   "category": "IoT & Wireless",
   "level": "Beginner",
   "time": "2-3 Hours",
-  "budget": "\u20b91,450 / $18",
+  "budget": "\u20b91,450",
   "icon": "sprout",
   "rating": 4.98,
   "board": "arduino-uno",
@@ -188,7 +188,7 @@ window.DEFAULT_ROBOTICS_GUIDES = [
     "category": "Autonomous Rovers",
     "level": "Beginner",
     "time": "2-3 Hours",
-    "budget": "\u20b91,850 / $25",
+    "budget": "\u20b91,850",
     "icon": "bot",
     "rating": 4.95,
     "tags": [
@@ -437,7 +437,7 @@ window.DEFAULT_ROBOTICS_GUIDES = [
     "category": "Line Trackers",
     "level": "Intermediate",
     "time": "3-4 Hours",
-    "budget": "\u20b92,400 / $35",
+    "budget": "\u20b92,400",
     "icon": "zap",
     "rating": 4.95,
     "tags": [
@@ -665,7 +665,7 @@ window.DEFAULT_ROBOTICS_GUIDES = [
     "category": "Robotic Arms",
     "level": "Intermediate",
     "time": "4-5 Hours",
-    "budget": "\u20b93,800 / $50",
+    "budget": "\u20b93,800",
     "icon": "cpu",
     "rating": 4.88,
     "tags": [
@@ -1066,7 +1066,7 @@ window.DEFAULT_ROBOTICS_GUIDES = [
     "category": "IoT & Wireless",
     "level": "Intermediate",
     "time": "3 Hours",
-    "budget": "\u20b92,600 / $35",
+    "budget": "\u20b92,600",
     "icon": "wifi",
     "rating": 4.92,
     "tags": [
