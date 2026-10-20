@@ -357,8 +357,9 @@ class RoboForgeApp {
     return this.guides.filter(g => {
       // 1. Category Filter
       if (this.activeFilterCategory !== 'all') {
-        const matchCat = (g.category || '').toLowerCase().replace(/[^a-z0-9]/g, '-');
-        if (!matchCat.includes(this.activeFilterCategory)) return false;
+        const cleanCat = (g.category || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const cleanFilter = (this.activeFilterCategory || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (!cleanCat.includes(cleanFilter) && !cleanFilter.includes(cleanCat)) return false;
       }
 
       // 2. Difficulty Level Filter
