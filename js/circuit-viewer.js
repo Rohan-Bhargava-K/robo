@@ -2534,16 +2534,36 @@ class CircuitViewer {
     if (!container) return;
     const paths = container.querySelectorAll('.circuit-interactive-wire');
     paths.forEach(g => {
+      const corePath = g.querySelectorAll('path')[1] || g.querySelector('path');
+      const glowPath = g.querySelectorAll('path')[0];
       if (!wireId) {
         g.style.opacity = '1';
         g.style.filter = 'none';
+        g.classList.remove('is-wire-active');
+        if (corePath) corePath.style.strokeWidth = '2.6px';
+        if (glowPath) {
+          glowPath.style.strokeWidth = '6.6px';
+          glowPath.style.strokeOpacity = '0.25';
+        }
       } else if (g.dataset.wire === wireId) {
         g.style.opacity = '1';
-        g.style.filter = 'drop-shadow(0 0 10px #38bdf8)';
+        g.style.filter = 'drop-shadow(0 0 12px #38bdf8) drop-shadow(0 0 24px #38bdf8)';
+        g.classList.add('is-wire-active');
+        if (corePath) corePath.style.strokeWidth = '4.6px';
+        if (glowPath) {
+          glowPath.style.strokeWidth = '16px';
+          glowPath.style.strokeOpacity = '0.75';
+        }
         if (g.parentNode) g.parentNode.appendChild(g); // bring to front
       } else {
         g.style.opacity = '0.15';
         g.style.filter = 'none';
+        g.classList.remove('is-wire-active');
+        if (corePath) corePath.style.strokeWidth = '2.6px';
+        if (glowPath) {
+          glowPath.style.strokeWidth = '6.6px';
+          glowPath.style.strokeOpacity = '0.25';
+        }
       }
     });
   }
@@ -2558,21 +2578,49 @@ class CircuitViewer {
       // Two-way interactive: clicking or hovering wire directly on the canvas
       container.querySelectorAll('.circuit-interactive-wire').forEach(wireG => {
         wireG.style.cursor = 'pointer';
+        wireG.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wid = wireG.dataset.wire;
+          const target = (this.activeWireId === wid) ? null : wid;
+          this.activeWireId = target;
+          this.highlightWire(target);
+          document.querySelectorAll('.circuit-wire-item').forEach(card => {
+            const isMatch = card.dataset.wire === target;
+            card.classList.toggle('ring-2', isMatch);
+            card.classList.toggle('ring-cyan-400', isMatch);
+            card.classList.toggle('bg-cyan-950/40', isMatch);
+            if (isMatch) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        });
+
         wireG.addEventListener('mouseenter', () => {
+          if (this.activeWireId) return;
           const wid = wireG.dataset.wire;
           this.highlightWire(wid);
-          // Highlight corresponding card
           document.querySelectorAll('.circuit-wire-item').forEach(card => {
             card.classList.toggle('ring-1', card.dataset.wire === wid);
             card.classList.toggle('ring-cyan-400', card.dataset.wire === wid);
           });
         });
+
         wireG.addEventListener('mouseleave', () => {
+          if (this.activeWireId) return;
           this.highlightWire(null);
           document.querySelectorAll('.circuit-wire-item').forEach(card => {
             card.classList.remove('ring-1', 'ring-cyan-400');
           });
         });
+      });
+
+      // Background click resets
+      container.addEventListener('click', (e) => {
+        if (!e.target.closest('.circuit-interactive-wire')) {
+          this.activeWireId = null;
+          this.highlightWire(null);
+          document.querySelectorAll('.circuit-wire-item').forEach(card => {
+            card.classList.remove('ring-2', 'ring-1', 'ring-cyan-400', 'bg-cyan-950/40');
+          });
+        }
       });
     }
   }

@@ -798,13 +798,21 @@ class RoboForgeApp {
 
                       <div class="schematic-body p-4 sm:p-5 space-y-4" id="schematic-body-${idx}">
                         <!-- Vectorized SVG Diagram Container -->
-                        <div class="schematic-svg-container cursor-pointer rounded-xl overflow-hidden border border-zinc-800 bg-[#09090b] p-1.5 relative group hover:border-zinc-700 transition-colors" data-guide="${guide.id}" data-step="${s.stepNumber}" title="Click to launch Fullscreen Pin Inspector &amp; Wire Isolation">
-                          <div class="absolute top-3 right-3 opacity-80 group-hover:opacity-100 transition-opacity z-10 pointer-events-none">
-                            <span class="bg-zinc-900/90 text-zinc-300 text-[10px] font-mono px-2 py-1 rounded border border-zinc-700 shadow flex items-center gap-1">
-                              Click to Zoom &amp; Isolate Wires
+                        <div class="schematic-svg-container rounded-xl overflow-hidden border border-zinc-800 bg-[#09090b] p-1.5 relative group hover:border-zinc-700 transition-colors" data-guide="${guide.id}" data-step="${s.stepNumber}" data-step-idx="${idx}">
+                          <div class="absolute top-3 right-3 opacity-80 group-hover:opacity-100 transition-opacity z-10 flex items-center gap-2">
+                            <span class="bg-zinc-900/90 text-zinc-300 text-[10px] font-mono px-2 py-1 rounded border border-zinc-700 shadow flex items-center gap-1 pointer-events-none">
+                              Click any wire to highlight
                             </span>
+                            <button type="button" class="inspect-step-schematic-btn px-2 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-cyan-300 text-[10px] font-mono border border-cyan-500/40 shadow transition-colors flex items-center gap-1" data-guide="${guide.id}" data-step="${s.stepNumber}" title="Open Fullscreen Hardware Inspector">
+                              ⛶ Fullscreen
+                            </button>
                           </div>
-                          ${stepSchematic.svg}
+                          <!-- Interactive Active Wire Indicator Banner -->
+                          <div class="active-wire-callout-banner hidden px-4 py-2.5 bg-zinc-900/95 border-b border-cyan-500/40 text-xs font-mono flex items-center justify-between gap-3 text-cyan-200" id="active-wire-banner-${idx}">
+                          </div>
+                          <div class="svg-viewport-wrapper">
+                            ${stepSchematic.svg}
+                          </div>
                         </div>
 
                         <!-- Wire-by-Wire Connection Table -->
@@ -1172,26 +1180,49 @@ class RoboForgeApp {
         e.stopPropagation();
         const gId = btn.dataset.guide;
         const stepNum = parseInt(btn.dataset.step, 10);
-        this.openSchematicInspector(gId, stepNum);
+        const card = btn.closest('.guide-step-card');
+        const stepIdx = card ? parseInt(card.dataset.index, 10) : 0;
+        const activeWire = (this.currentActiveWireByStep && this.currentActiveWireByStep[stepIdx] !== undefined)
+          ? this.currentActiveWireByStep[stepIdx]
+          : -1;
+        this.openSchematicInspector(gId, stepNum, activeWire);
       });
     });
 
+    // Wire-by-wire interactive clicking directly on the inline step SVG
     container.querySelectorAll('.schematic-svg-container').forEach(svgBox => {
+      const gId = svgBox.dataset.guide;
+      const stepNum = parseInt(svgBox.dataset.step, 10);
+      const card = svgBox.closest('.guide-step-card');
+      const stepIdx = card ? parseInt(card.dataset.index, 10) : (parseInt(svgBox.dataset.stepIdx, 10) || 0);
+
+      const wires = svgBox.querySelectorAll('.circuit-interactive-wire');
+      wires.forEach((wireG, wIdx) => {
+        wireG.style.cursor = 'pointer';
+        wireG.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.highlightInlineStepWire(gId, stepNum, stepIdx, wIdx);
+        });
+      });
+
+      // Background click on the schematic resets/clears active wire highlight
       svgBox.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const gId = svgBox.dataset.guide;
-        const stepNum = parseInt(svgBox.dataset.step, 10);
-        this.openSchematicInspector(gId, stepNum);
+        if (!e.target.closest('.circuit-interactive-wire') && !e.target.closest('button')) {
+          this.clearInlineStepWireHighlight(stepIdx);
+        }
       });
     });
 
+    // Interactive connection directory table rows
     container.querySelectorAll('.schematic-table-row').forEach(row => {
       row.addEventListener('click', (e) => {
         e.stopPropagation();
         const gId = row.dataset.guide;
         const stepNum = parseInt(row.dataset.step, 10);
+        const card = row.closest('.guide-step-card');
+        const stepIdx = card ? parseInt(card.dataset.index, 10) : 0;
         const wireIdx = parseInt(row.dataset.wireIdx, 10);
-        this.openSchematicInspector(gId, stepNum, wireIdx);
+        this.highlightInlineStepWire(gId, stepNum, stepIdx, wireIdx);
       });
     });
 
@@ -1360,6 +1391,133 @@ class RoboForgeApp {
       .replace(/'/g, '&#039;');
   }
 
+  highlightInlineStepWire(guideId, stepNumber, stepIdx, wireIdx) {
+    const schematicWrapper = document.getElementById(`step-schematic-${stepIdx}`);
+    if (!schematicWrapper) return;
+
+    const schematic = window.StepSchematicsManager ? window.StepSchematicsManager.getSchematic(guideId, stepNumber) : null;
+    if (!schematic || !schematic.connections) return;
+
+    if (!this.currentActiveWireByStep) this.currentActiveWireByStep = {};
+
+    // Toggle off if clicking the already selected wire
+    if (this.currentActiveWireByStep[stepIdx] === wireIdx) {
+      this.clearInlineStepWireHighlight(stepIdx);
+      return;
+    }
+
+    this.currentActiveWireByStep[stepIdx] = wireIdx;
+
+    const conn = schematic.connections[wireIdx];
+    if (!conn) return;
+
+    const svgWires = schematicWrapper.querySelectorAll('.circuit-interactive-wire');
+    const tableRows = schematicWrapper.querySelectorAll('.schematic-table-row');
+    const banner = document.getElementById(`active-wire-banner-${stepIdx}`);
+
+    svgWires.forEach((w, idx) => {
+      const corePath = w.querySelector('.wire-core-path') || (w.querySelectorAll('path').length > 1 ? w.querySelectorAll('path')[w.querySelectorAll('path').length - 1] : w.querySelector('path'));
+      const glowPath = w.querySelector('.wire-glow-path') || w.querySelector('path');
+      const wireColor = conn.color || w.dataset.color || '#06b6d4';
+
+      if (idx === wireIdx) {
+        w.style.opacity = '1';
+        w.style.setProperty('--wire-glow-color', wireColor);
+        w.style.filter = `drop-shadow(0 0 10px ${wireColor}) drop-shadow(0 0 22px ${wireColor})`;
+        w.classList.add('is-wire-active');
+        w.classList.remove('is-wire-dimmed');
+        if (corePath) corePath.style.strokeWidth = '4.6px';
+        if (glowPath) {
+          glowPath.style.strokeWidth = '14px';
+          glowPath.style.strokeOpacity = '0.75';
+        }
+        if (w.parentNode) w.parentNode.appendChild(w); // bring to front
+      } else {
+        w.style.opacity = '0.15';
+        w.style.filter = 'none';
+        w.classList.remove('is-wire-active');
+        w.classList.add('is-wire-dimmed');
+        if (corePath) corePath.style.strokeWidth = '2.6px';
+        if (glowPath) {
+          glowPath.style.strokeWidth = '6.5px';
+          glowPath.style.strokeOpacity = '0.22';
+        }
+      }
+    });
+
+    tableRows.forEach((row, idx) => {
+      if (idx === wireIdx) {
+        row.classList.add('active-wire-row');
+        row.classList.remove('dimmed-wire-row');
+        row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        row.classList.remove('active-wire-row');
+        row.classList.add('dimmed-wire-row');
+      }
+    });
+
+    if (banner) {
+      banner.classList.remove('hidden');
+      banner.innerHTML = `
+        <div class="flex items-center gap-2 overflow-hidden flex-1">
+          <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm ring-1 ring-white/40" style="background-color: ${conn.color};"></span>
+          <div class="truncate">
+            <span class="font-bold text-white text-xs">${this.escapeHtml(conn.from)}</span>
+            <span class="text-zinc-500 mx-1">&rarr;</span>
+            <span class="font-bold text-emerald-300 text-xs">${this.escapeHtml(conn.to)}</span>
+            <span class="text-zinc-400 text-[11px] font-sans ml-2 hidden sm:inline">&bull; ${this.escapeHtml(conn.note)}</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="reset-active-wire-btn text-[11px] font-mono text-zinc-300 hover:text-white px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-500 transition-colors flex items-center gap-1 shadow-sm">
+            <span>✕</span> Show All Wires
+          </button>
+        </div>
+      `;
+      const resetBtn = banner.querySelector('.reset-active-wire-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.clearInlineStepWireHighlight(stepIdx);
+        });
+      }
+    }
+  }
+
+  clearInlineStepWireHighlight(stepIdx) {
+    const schematicWrapper = document.getElementById(`step-schematic-${stepIdx}`);
+    if (!schematicWrapper) return;
+
+    if (this.currentActiveWireByStep) {
+      delete this.currentActiveWireByStep[stepIdx];
+    }
+
+    const svgWires = schematicWrapper.querySelectorAll('.circuit-interactive-wire');
+    const tableRows = schematicWrapper.querySelectorAll('.schematic-table-row');
+    const banner = document.getElementById(`active-wire-banner-${stepIdx}`);
+
+    svgWires.forEach((w) => {
+      w.style.opacity = '1';
+      w.style.filter = '';
+      w.classList.remove('is-wire-active', 'is-wire-dimmed');
+      const corePath = w.querySelector('.wire-core-path') || (w.querySelectorAll('path').length > 1 ? w.querySelectorAll('path')[w.querySelectorAll('path').length - 1] : w.querySelector('path'));
+      const glowPath = w.querySelector('.wire-glow-path') || w.querySelector('path');
+      if (corePath) corePath.style.strokeWidth = '2.6px';
+      if (glowPath) {
+        glowPath.style.strokeWidth = '6.5px';
+        glowPath.style.strokeOpacity = '0.22';
+      }
+    });
+
+    tableRows.forEach((row) => {
+      row.classList.remove('active-wire-row', 'dimmed-wire-row');
+    });
+
+    if (banner) {
+      banner.classList.add('hidden');
+    }
+  }
+
   openSchematicInspector(guideId, stepNumber, targetWireIdx) {
     const modal = document.getElementById('schematic-inspector-modal');
     if (!modal) return;
@@ -1415,25 +1573,37 @@ class RoboForgeApp {
 
         pillsContainer.innerHTML = pillsHtml;
 
-        // Wire click handler inside pills
+        // Wire click handler inside pills with toggle behavior
         pillsContainer.querySelectorAll('.inspector-wire-pill').forEach(btn => {
           btn.addEventListener('click', (e) => {
             const idx = parseInt(btn.dataset.wireIdx, 10);
-            this.isolateInspectorWire(idx, connections, svgContainer, pillsContainer, instructionText);
+            const target = (this.inspectorSelectedWire === idx) ? -1 : idx;
+            this.inspectorSelectedWire = target;
+            this.isolateInspectorWire(target, connections, svgContainer, pillsContainer, instructionText);
           });
         });
       }
     }
 
-    // Interactive clicks on the SVG wires themselves!
+    // Interactive clicks on the SVG wires themselves inside modal!
     if (svgContainer) {
       const svgWires = svgContainer.querySelectorAll('.circuit-interactive-wire');
       svgWires.forEach((wireG, wIdx) => {
         wireG.style.cursor = 'pointer';
         wireG.addEventListener('click', (e) => {
           e.stopPropagation();
-          this.isolateInspectorWire(wIdx, connections, svgContainer, pillsContainer, instructionText);
+          const target = (this.inspectorSelectedWire === wIdx) ? -1 : wIdx;
+          this.inspectorSelectedWire = target;
+          this.isolateInspectorWire(target, connections, svgContainer, pillsContainer, instructionText);
         });
+      });
+
+      // Background click in modal resets to show all wires
+      svgContainer.addEventListener('click', (e) => {
+        if (!e.target.closest('.circuit-interactive-wire')) {
+          this.inspectorSelectedWire = -1;
+          this.isolateInspectorWire(-1, connections, svgContainer, pillsContainer, instructionText);
+        }
       });
     }
 
@@ -1469,6 +1639,14 @@ class RoboForgeApp {
       svgWires.forEach(w => {
         w.style.opacity = '1';
         w.style.filter = '';
+        w.classList.remove('is-wire-active', 'is-wire-dimmed');
+        const corePath = w.querySelector('.wire-core-path') || (w.querySelectorAll('path').length > 1 ? w.querySelectorAll('path')[w.querySelectorAll('path').length - 1] : w.querySelector('path'));
+        const glowPath = w.querySelector('.wire-glow-path') || w.querySelector('path');
+        if (corePath) corePath.style.strokeWidth = '2.6px';
+        if (glowPath) {
+          glowPath.style.strokeWidth = '6.5px';
+          glowPath.style.strokeOpacity = '0.22';
+        }
       });
       if (instructionText) {
         instructionText.innerHTML = `Showing all ${connections.length} circuit connections. Click an individual wire to inspect pinout.<br><span class="text-cyan-300 text-xs block mt-1">सभी कनेक्शन दिखाए जा रहे हैं। पिन डिटेल्स देखने के लिए किसी भी वायर पर क्लिक करें।</span>`;
@@ -1478,14 +1656,33 @@ class RoboForgeApp {
 
     // Isolate selected wire
     const conn = connections[wireIdx];
+    const wireColor = conn.color || '#06b6d4';
     svgWires.forEach((w, idx) => {
+      const corePath = w.querySelector('.wire-core-path') || (w.querySelectorAll('path').length > 1 ? w.querySelectorAll('path')[w.querySelectorAll('path').length - 1] : w.querySelector('path'));
+      const glowPath = w.querySelector('.wire-glow-path') || w.querySelector('path');
+
       if (idx === wireIdx) {
         w.style.opacity = '1';
-        w.style.filter = 'drop-shadow(0 0 8px ' + (conn.color || '#06b6d4') + ')';
+        w.style.setProperty('--wire-glow-color', wireColor);
+        w.style.filter = `drop-shadow(0 0 12px ${wireColor}) drop-shadow(0 0 24px ${wireColor})`;
+        w.classList.add('is-wire-active');
+        w.classList.remove('is-wire-dimmed');
+        if (corePath) corePath.style.strokeWidth = '4.8px';
+        if (glowPath) {
+          glowPath.style.strokeWidth = '16px';
+          glowPath.style.strokeOpacity = '0.75';
+        }
         if (w.parentNode) w.parentNode.appendChild(w); // bring to front
       } else {
         w.style.opacity = '0.15';
         w.style.filter = '';
+        w.classList.remove('is-wire-active');
+        w.classList.add('is-wire-dimmed');
+        if (corePath) corePath.style.strokeWidth = '2.6px';
+        if (glowPath) {
+          glowPath.style.strokeWidth = '6.5px';
+          glowPath.style.strokeOpacity = '0.22';
+        }
       }
     });
 

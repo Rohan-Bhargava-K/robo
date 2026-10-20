@@ -297,11 +297,49 @@ code, kbd, samp, pre, .font-mono {
 
 .circuit-interactive-wire {
   cursor: pointer;
-  transition: opacity 0.15s ease, filter 0.15s ease;
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), filter 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: all;
+}
+
+.circuit-interactive-wire .wire-hit-box {
+  pointer-events: stroke;
 }
 
 .circuit-interactive-wire:hover {
-  filter: drop-shadow(0 0 6px currentColor);
+  filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px currentColor);
+}
+
+.circuit-interactive-wire.is-wire-active {
+  opacity: 1 !important;
+  animation: wireActivePulse 2s infinite alternate ease-in-out;
+}
+
+.circuit-interactive-wire.is-wire-dimmed {
+  opacity: 0.15 !important;
+  filter: none !important;
+}
+
+@keyframes wireActivePulse {
+  0% {
+    filter: drop-shadow(0 0 8px var(--wire-glow-color, #06b6d4)) drop-shadow(0 0 16px var(--wire-glow-color, #06b6d4));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px var(--wire-glow-color, #06b6d4)) drop-shadow(0 0 28px var(--wire-glow-color, #06b6d4));
+  }
+  100% {
+    filter: drop-shadow(0 0 8px var(--wire-glow-color, #06b6d4)) drop-shadow(0 0 16px var(--wire-glow-color, #06b6d4));
+  }
+}
+
+.schematic-table-row.active-wire-row {
+  background: rgba(6, 182, 212, 0.18) !important;
+  border-left: 3px solid #22d3ee !important;
+  box-shadow: inset 0 0 14px rgba(6, 182, 212, 0.25);
+  opacity: 1 !important;
+}
+
+.schematic-table-row.dimmed-wire-row {
+  opacity: 0.35 !important;
 }
 
 /* Circuit Explorer Styles */
