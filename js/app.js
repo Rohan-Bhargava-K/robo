@@ -800,7 +800,7 @@ class RoboForgeApp {
                         <!-- Vectorized SVG Diagram Container -->
                         <div class="schematic-svg-container rounded-xl overflow-hidden border border-zinc-800 bg-[#09090b] p-1.5 relative group hover:border-zinc-700 transition-colors" data-guide="${guide.id}" data-step="${s.stepNumber}" data-step-idx="${idx}">
                           <div class="absolute top-3 right-3 opacity-80 group-hover:opacity-100 transition-opacity z-10 flex items-center gap-2">
-                            <span class="bg-zinc-900/90 text-zinc-300 text-[10px] font-mono px-2 py-1 rounded border border-zinc-700 shadow flex items-center gap-1 pointer-events-none">
+                            <span class="schematic-hint-badge text-[10px] font-mono px-2.5 py-1 rounded shadow-sm flex items-center gap-1 pointer-events-none font-medium">
                               Click any wire to highlight
                             </span>
                             <button type="button" class="inspect-step-schematic-btn px-2 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-cyan-300 text-[10px] font-mono border border-cyan-500/40 shadow transition-colors flex items-center gap-1" data-guide="${guide.id}" data-step="${s.stepNumber}" title="Open Fullscreen Hardware Inspector">
@@ -1297,7 +1297,7 @@ class RoboForgeApp {
 
   updateStats() {
     const totalEl = document.getElementById('stat-total-guides');
-    if (totalEl) totalEl.textContent = this.guides ? this.guides.length : 6;
+    if (totalEl) totalEl.textContent = this.guides ? this.guides.length : 41;
   }
 
   closeGuideModal() {

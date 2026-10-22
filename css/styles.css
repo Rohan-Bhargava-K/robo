@@ -410,11 +410,9 @@ select.form-input {
   -webkit-appearance: none !important;
   -moz-appearance: none !important;
   background-color: var(--bg-secondary) !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23d4c9ae'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E") !important;
-  background-repeat: no-repeat !important;
-  background-position: right 0.75rem center !important;
-  background-size: 14px 14px !important;
+  background-image: none !important;
   padding-right: 2.25rem !important;
+  padding-left: 0.75rem !important;
   text-overflow: ellipsis;
 }
 
@@ -610,6 +608,22 @@ html.light-mode .code-tag {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+/* Schematic interactive overlay pill in both dark and light modes */
+.schematic-hint-badge {
+  background: rgba(15, 23, 42, 0.92) !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+html.light-mode .schematic-hint-badge {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1px solid #CBD5E1 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
 }
 
 /* ==================================================================
@@ -1005,11 +1019,9 @@ html.light-mode select.form-input {
   background-color: #FFFFFF !important;
   border: 1px solid #CBD5E1 !important;
   color: #0F172A !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%230F172A'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E") !important;
-  background-repeat: no-repeat !important;
-  background-position: right 0.75rem center !important;
-  background-size: 14px 14px !important;
+  background-image: none !important;
   padding-right: 2.25rem !important;
+  padding-left: 0.75rem !important;
 }
 
 html.light-mode .form-input:focus {

@@ -58,7 +58,7 @@
   </script>
 
   <!-- Custom Theme Styles -->
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=2.3">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
 </head>
 <body class="minimal-ambient-glow min-h-screen flex flex-col">
@@ -259,39 +259,60 @@
           <!-- Microcontroller Board Filter Dropdown -->
           <div class="sm:col-span-1 lg:col-span-3 min-w-0">
             <label for="filter-board-select" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-400 mb-1.5 font-semibold">Controller Brain</label>
-            <select id="filter-board-select" class="form-input text-xs w-full min-h-[42px] min-w-0 truncate">
-              <option value="all">All Microcontrollers</option>
-              <option value="arduino-uno">Arduino Uno R3 (ATmega328P)</option>
-              <option value="arduino-nano">Arduino Nano V3 (Compact)</option>
-              <option value="esp32">ESP32 Dev Module (WiFi/BLE)</option>
-              <option value="pi-pico">Raspberry Pi Pico (RP2040)</option>
-              <option value="pi-4">Raspberry Pi 4 / SBC (Linux)</option>
-            </select>
+            <div class="relative w-full">
+              <select id="filter-board-select" class="form-input text-xs w-full min-h-[42px] min-w-0 pr-9 cursor-pointer appearance-none truncate">
+                <option value="all">All Microcontrollers</option>
+                <option value="arduino-uno">Arduino Uno R3 (ATmega328P)</option>
+                <option value="arduino-nano">Arduino Nano V3 (Compact)</option>
+                <option value="esp32">ESP32 Dev Module (WiFi/BLE)</option>
+                <option value="pi-pico">Raspberry Pi Pico (RP2040)</option>
+                <option value="pi-4">Raspberry Pi 4 / SBC (Linux)</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-400">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
           </div>
 
           <!-- Motor Driver Filter Dropdown -->
           <div class="sm:col-span-1 lg:col-span-2 min-w-0">
             <label for="filter-driver-select" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-400 mb-1.5 font-semibold">Motor Driver</label>
-            <select id="filter-driver-select" class="form-input text-xs w-full min-h-[42px] min-w-0 truncate">
-              <option value="all">All Drivers</option>
-              <option value="relay">5V Relay &amp; Pump</option>
-              <option value="l298n">L298N Dual H-Bridge</option>
-              <option value="tb6612">TB6612FNG MOSFET</option>
-              <option value="pca9685">PCA9685 16-Ch I2C</option>
-              <option value="l293d">L293D Shield</option>
-              <option value="a4988">A4988 Stepper</option>
-            </select>
+            <div class="relative w-full">
+              <select id="filter-driver-select" class="form-input text-xs w-full min-h-[42px] min-w-0 pr-9 cursor-pointer appearance-none truncate">
+                <option value="all">All Drivers</option>
+                <option value="relay">5V Relay &amp; Pump</option>
+                <option value="l298n">L298N Dual H-Bridge</option>
+                <option value="tb6612">TB6612FNG MOSFET</option>
+                <option value="pca9685">PCA9685 16-Ch I2C</option>
+                <option value="l293d">L293D Shield</option>
+                <option value="a4988">A4988 Stepper</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-400">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
           </div>
 
           <!-- Difficulty Select Filter -->
           <div class="sm:col-span-2 lg:col-span-2 min-w-0">
             <label for="filter-level-select" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-400 mb-1.5 font-semibold">Difficulty</label>
-            <select id="filter-level-select" class="form-input text-xs w-full min-h-[42px] min-w-0 truncate">
-              <option value="all">All Levels</option>
-              <option value="beginner">Beginner</option>
-              <option value="intermediate">Intermediate</option>
-              <option value="advanced">Advanced</option>
-            </select>
+            <div class="relative w-full">
+              <select id="filter-level-select" class="form-input text-xs w-full min-h-[42px] min-w-0 pr-9 cursor-pointer appearance-none truncate">
+                <option value="all">All Levels</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-400">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -307,7 +328,7 @@
             <button class="filter-pill" data-category="fun-&-utility">Fun &amp; Utility</button>
           </div>
           <div class="flex items-center gap-2">
-            <span id="guides-count-label" class="text-xs font-mono text-zinc-500">Showing 5 guides</span>
+            <span id="guides-count-label" class="text-xs font-mono text-zinc-500">Showing 41 guides</span>
             <button id="reset-filters-btn" class="text-xs font-mono text-cyan-400 hover:text-cyan-300 underline hidden">Reset Filters</button>
           </div>
         </div>
@@ -1077,7 +1098,7 @@
       <div class="flex items-center gap-4 text-xs font-mono">
         <a href="https://robobuilds.in/" class="text-cyan-400 hover:underline">robobuilds.in</a>
         <span>&bull;</span>
-        <span>Active Guides: <strong id="stat-total-guides" class="text-zinc-200">6</strong></span>
+        <span>Active Guides: <strong id="stat-total-guides" class="text-zinc-200">41</strong></span>
         <span>&bull;</span>
         <span>100% Client-Side &bull; Zero Server Latency</span>
       </div>
@@ -1085,13 +1106,13 @@
   </footer>
 
   <!-- Application Scripts -->
-  <script src="js/guides-data.js"></script>
-  <script src="js/build-planner.js"></script>
-  <script src="js/circuit-viewer.js"></script>
-  <script src="js/troubleshooter.js"></script>
-  <script src="js/guide-editor.js"></script>
-  <script src="js/step-schematics.js"></script>
-  <script src="js/learn.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/guides-data.js?v=2.3"></script>
+  <script src="js/build-planner.js?v=2.3"></script>
+  <script src="js/circuit-viewer.js?v=2.3"></script>
+  <script src="js/troubleshooter.js?v=2.3"></script>
+  <script src="js/guide-editor.js?v=2.3"></script>
+  <script src="js/step-schematics.js?v=2.3"></script>
+  <script src="js/learn.js?v=2.3"></script>
+  <script src="js/app.js?v=2.3"></script>
 </body>
 </html>
