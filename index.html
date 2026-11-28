@@ -3,31 +3,921 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RoboBuilds (robobuilds.in) — Step-by-Step Robotics Guides, Wiring & Code</title>
-  <meta name="description" content="robobuilds.in is your complete robotics engineering platform. Step-by-step instructions, circuit schematics, interactive BOM calculator, and tested code for Arduino, ESP32, and Raspberry Pi.">
+  <title>RoboBuilds (robobuilds.in) — 41 Step-by-Step Robotics Guides, Wiring &amp; Code</title>
+  <meta name="description" content="robobuilds.in is the open robotics architecture platform with 41 verified DIY guides, Cirkit Designer schematics, BOM cost calculator in ₹ INR, and tested Arduino &amp; ESP32 firmware.">
+  <meta name="keywords" content="robotics guides, arduino projects, obstacle avoiding robot, line follower robot, esp32 teleoperation, l298n wiring diagram, tb6612fng, cirkit designer, robotics india, diy electronics, step by step robotics">
+  <meta name="author" content="RoboBuilds.in">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="geo.region" content="IN">
+  <meta name="geo.placename" content="India">
+  <meta name="target" content="all">
+  <meta name="rating" content="general">
   <link rel="canonical" href="https://robobuilds.in/">
 
-  <!-- Open Graph / Facebook / WhatsApp -->
+  <!-- Discovery & AI Crawl Directives -->
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="RoboBuilds Technical Overview for LLMs">
+
+  <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://robobuilds.in/">
-  <meta property="og:title" content="RoboBuilds (robobuilds.in) — Learn How to Build Robots">
-  <meta property="og:description" content="Step-by-step guidance for building autonomous rovers, line followers, robotic arms, and IoT machines. Complete with interactive bill-of-materials, wiring schematics, and code.">
+  <meta property="og:title" content="RoboBuilds (robobuilds.in) — 41 Step-by-Step Robotics Guides, Wiring &amp; Code">
+  <meta property="og:description" content="41 bench-tested robotics projects with interactive Manhattan schematics, bill-of-materials in ₹ INR, and tested firmware for Arduino, ESP32, and Raspberry Pi.">
   <meta property="og:site_name" content="RoboBuilds">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://robobuilds.in/assets/og-image.png">
+  <meta property="og:image:secure_url" content="https://robobuilds.in/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RoboBuilds — 41 Step-by-Step Robotics Guides, Wiring Schematics and Arduino Code">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:domain" content="robobuilds.in">
   <meta name="twitter:url" content="https://robobuilds.in/">
-  <meta name="twitter:title" content="RoboBuilds — How to Build a Robot">
-  <meta name="twitter:description" content="Step-by-step robotics guides, interactive BOM calculator, circuit schematics, and tested code.">
+  <meta name="twitter:title" content="RoboBuilds (robobuilds.in) — 41 Step-by-Step Robotics Guides">
+  <meta name="twitter:description" content="41 bench-tested robotics projects with interactive schematics, bill-of-materials in ₹ INR, and tested firmware.">
+  <meta name="twitter:image" content="https://robobuilds.in/assets/og-image.png">
+  <meta name="twitter:image:alt" content="RoboBuilds — 41 Step-by-Step Robotics Guides">
 
-  <!-- ===============================================================
-       GOOGLE ADSENSE INTEGRATION
-       Replace 'ca-pub-XXXXXXXXXXXXXXXX' with your AdSense Publisher ID
-       =============================================================== -->
+  <!-- JSON-LD Structured Knowledge Graph (SEO, GEO, AEO) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://robobuilds.in/#website",
+      "url": "https://robobuilds.in/",
+      "name": "RoboBuilds",
+      "alternateName": [
+        "RoboBuilds.in",
+        "RoboBuilds India",
+        "RoboBuilds Robotics Platform"
+      ],
+      "description": "Free open-access robotics platform with 41 interactive step-by-step DIY guides, Cirkit Designer schematics, BOM cost calculator, and verified Arduino code.",
+      "inLanguage": "en",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://robobuilds.in/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "EducationalOrganization",
+      "@id": "https://robobuilds.in/#organization",
+      "name": "RoboBuilds",
+      "url": "https://robobuilds.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://robobuilds.in/assets/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "description": "Open-access engineering education portal dedicated to teaching robotics, embedded electronics, and autonomous hardware design.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        "IN",
+        "US",
+        "GB",
+        "CA",
+        "AU",
+        "Worldwide"
+      ],
+      "knowsAbout": [
+        "Robotics Engineering",
+        "Arduino Uno & Nano",
+        "ESP32 IoT Teleoperation",
+        "Motor Drivers (L298N, TB6612FNG, PCA9685)",
+        "PID Line Following",
+        "Obstacle Avoidance Robotics",
+        "Hardware Wiring Schematics",
+        "STEM Curriculum Design"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://robobuilds.in/#webpage",
+      "url": "https://robobuilds.in/",
+      "name": "RoboBuilds (robobuilds.in) \u2014 41 Step-by-Step Robotics Guides, Wiring & Code",
+      "isPartOf": {
+        "@id": "https://robobuilds.in/#website"
+      },
+      "about": {
+        "@id": "https://robobuilds.in/#organization"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://robobuilds.in/assets/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "#hero-headline",
+          "#hero-subheadline",
+          ".faq-question",
+          ".faq-answer-text"
+        ]
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://robobuilds.in/#curriculum-catalog",
+      "name": "RoboBuilds 41-Project Complete Robotics Curriculum",
+      "description": "Full progressive robotics syllabus from beginner obstacle-avoiding cars to advanced autonomous mapping rovers and 4-DOF arms.",
+      "numberOfItems": 41,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build an Obstacle-Avoiding Car (HC-SR04 + L298N + 2 Motors)",
+            "description": "Autonomous collision avoidance using Arduino Uno, HC-SR04 ultrasonic rangefinder on an SG90 pan-servo, L298N dual H-bridge driver, and differential 2WD steering.",
+            "url": "https://robobuilds.in/?guide=obstacle-avoiding-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "1850"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Line-Following Robot (2 IR Sensors + L298N + 2 Motors)",
+            "description": "Classic high-reliability line tracer using Arduino Uno, dual TCRT5000 infrared reflectance sensors, L298N motor driver, and differential PWM steering.",
+            "url": "https://robobuilds.in/?guide=line-following-robot-2-ir",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "1450"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Smartphone Bluetooth-Controlled Car (HC-05 + Phone App)",
+            "description": "Wireless smartphone teleoperation with Arduino Uno, HC-05 2.4GHz RF module, level-shifted UART, and universal Android/iOS RC joystick app control.",
+            "url": "https://robobuilds.in/?guide=bluetooth-controlled-car-hc05",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "1850"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Light-Following Robot (LDRs + Motors)",
+            "description": "Bio-inspired phototrop rover using Arduino Uno, dual LDR photoresistor divider eyes with shadow hoods, and L298N driver to chase flashlight beams.",
+            "url": "https://robobuilds.in/?guide=light-following-robot-ldr",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "1350"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Servo-Based Head & Sonar Radar Scanner (Servo + Ultrasonic)",
+            "description": "Sweeping 180-degree sonar detection turret using an SG90 micro-servo, HC-SR04 ultrasonic rangefinder, and Arduino Uno with real-time polar radar visualization.",
+            "url": "https://robobuilds.in/?guide=servo-ultrasonic-radar-scanner",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "1150"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Wall-Following Robot (Side Ultrasonic Sonar + L298N)",
+            "description": "Autonomous perimeter and corridor navigator using Arduino Uno, side-looking ultrasonic rangefinder, L298N driver, and proportional steering correction.",
+            "url": "https://robobuilds.in/?guide=wall-following-robot-ultrasonic",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "1750"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Tactile Bump-and-Turn Robot (Limit Microswitches + L298N)",
+            "description": "Fail-safe mechanical obstacle explorer using Arduino Uno, dual front micro-switch tactile bumper whiskers, and L298N motor driver to navigate by physical touch.",
+            "url": "https://robobuilds.in/?guide=bump-and-turn-robot-microswitch",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "1350"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a 4-6 DOF Robotic Arm (Dual Joysticks / Pots + SG90/MG996R Servos)",
+            "description": "Construct a multi-axis manipulator with base rotation, shoulder, elbow, and gripper claw. Includes record-and-repeat automation.",
+            "url": "https://robobuilds.in/?guide=robotic-arm-4dof",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "3800"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Gesture-Controlled Robot (MPU6050 Accelerometer + nRF24L01 + L298N)",
+            "description": "Control a robotic car wirelessly via intuitive hand tilts using an MPU6050 6-axis IMU glove transmitter, nRF24L01+ 2.4GHz RF link, and Arduino differential rover.",
+            "url": "https://robobuilds.in/?guide=gesture-controlled-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "2650"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Voice-Controlled Robot (Bluetooth HC-05 + Voice-Command App + L298N)",
+            "description": "Command an autonomous mobile rover using spoken natural language directives converted to Bluetooth serial commands by a smartphone speech recognition engine.",
+            "url": "https://robobuilds.in/?guide=voice-controlled-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "1850"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Smartphone-Controlled Robot Arm (Bluetooth HC-05 + 4-DOF Servos + PCA9685)",
+            "description": "Wireless articulated robotic arm manipulator commanded via smartphone touch sliders using an HC-05 Bluetooth module, PCA9685 I2C 16-channel PWM driver, and metal-gear servos.",
+            "url": "https://robobuilds.in/?guide=smartphone-controlled-robot-arm",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "3200"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build an Edge-Avoiding Tabletop Robot (Dual Downward IR Sensors + L298N)",
+            "description": "Autonomous fail-safe ground rover that explores elevated tables and desks without falling over cliff edges using downward-looking infrared reflectance sensors.",
+            "url": "https://robobuilds.in/?guide=edge-avoiding-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "1500"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Mini Sumo Combat Robot (Ultrasonic Opponent Radar + Line Edge IR + High-Torque N20s)",
+            "description": "Competitive mini sumo ring battle bot featuring high-torque metal-gear micro motors, front ultrasonic opponent tracking radar, and dual border-detection IR line sensors.",
+            "url": "https://robobuilds.in/?guide=sumo-robot-combat",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "2950"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build an Autonomous Maze-Solving Robot (Triple Sonar Array + Left-Hand Wall Follower)",
+            "description": "Navigate unknown labyrinth corridors and dead ends autonomously using three directional ultrasonic distance sensors and the classical Left-Hand Wall follower algorithm.",
+            "url": "https://robobuilds.in/?guide=maze-solving-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "2400"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build an Autonomous Fire-Fighting Robot (Flame Sensor Array + Submersible Pump + Water Nozzle)",
+            "description": "Autonomous emergency responder rover that navigates rooms, tracks open flames using a 3-channel optical flame sensor array, and pumps water through a servo-aimed extinguisher nozzle.",
+            "url": "https://robobuilds.in/?guide=fire-fighting-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "2750"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Spider Quadruped Walking Robot (8-12 SG90 Servos + PCA9685 I2C + Inverse Kinematics)",
+            "description": "Multi-legged biomimetic walking spider/quadruped robot driven by 8 to 12 SG90 micro servos, PCA9685 16-channel PWM driver, and trigonometric gait coordination.",
+            "url": "https://robobuilds.in/?guide=quadruped-spider-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "3850"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build an Automated Pick-and-Place Workcell (4-DOF Manipulator + IR Part Proximity + Sequence Memory)",
+            "description": "Simulated industrial automation robotic workcell featuring an articulated servo manipulator, IR payload detection sensor, and repeatable teach-and-repeat coordinate sequencing.",
+            "url": "https://robobuilds.in/?guide=pick-and-place-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "3400"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build an Autonomous Metal-Detector Rover (Inductive Proximity Sensor + Audio Alarm + L298N)",
+            "description": "Ground-sweeping autonomous robotic rover carrying an inductive proximity sensor and frequency-shift coil detector that alarms and marks buried metal objects.",
+            "url": "https://robobuilds.in/?guide=metal-detector-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "2350"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build an Autonomous Surface-Cleaning Robot (Counter-Rotating Sweeper + Mini DC Vacuum + Debris Bin)",
+            "description": "Autonomous indoor floor cleaner combining twin counter-rotating sweeper roller brushes, a high-RPM centrifugal intake impeller vacuum, and collision avoidance.",
+            "url": "https://robobuilds.in/?guide=garbage-cleaning-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "2850"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Wireless All-Terrain Tracked Tank (Track Chassis + nRF24L01 RF Remote + L298N)",
+            "description": "Heavy-duty continuous rubber-track tank rover driven by high-torque gearboxes and teleoperated via a custom 2.4GHz nRF24L01 dual-joystick handheld transmitter.",
+            "url": "https://robobuilds.in/?guide=wireless-controlled-tank",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "3600"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a 2-Axis Camera Pan-Tilt Tracking Turret (Dual Servos + Joystick / Serial Tracking)",
+            "description": "Precision 2-axis azimuth/elevation pan-tilt camera tracking mechanism powered by twin micro servos, Arduino Uno, analog joystick, and PC vision tracking.",
+            "url": "https://robobuilds.in/?guide=camera-pan-tilt-tracker",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "1650"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Dual-Axis Sun-Tracking Solar Robot (Quad LDR Baffle + Dual Micro Servos)",
+            "description": "Autonomous dual-axis heliostat robot that dynamically tracks the sun's trajectory using four light-dependent resistors and micro servos to boost solar energy capture by 40%.",
+            "url": "https://robobuilds.in/?guide=solar-tracking-robot-panel",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "1750"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Two-Wheeled Self-Balancing Robot (MPU6050 IMU + Kalman/Complementary Filter + PID + Encoders)",
+            "description": "Dynamically stabilized inverted pendulum two-wheeled mobile robot balancing upright using MPU6050 6-axis IMU, complementary tilt filtering, and 100Hz PID loop control.",
+            "url": "https://robobuilds.in/?guide=self-balancing-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "4200"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a High-Speed PID Line-Follower Robot (5-8 IR Sensor Array + Differential Drive)",
+            "description": "Master closed-loop feedback algorithms. Build a lightning-fast line follower using an IR reflectance array and PID mathematics.",
+            "url": "https://robobuilds.in/?guide=pid-line-follower-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "2400"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a 2D Autonomous SLAM Mapping Robot (Rotating Ultrasonic/LiDAR + Wheel Encoders + Serial Telemetry)",
+            "description": "2D indoor Simultaneous Localization and Mapping (SLAM) mobile robot generating occupancy grid maps using rotating distance telemetry and dead-reckoning odometry.",
+            "url": "https://robobuilds.in/?guide=autonomous-mapping-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "5400"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Stair & Obstacle Climbing Robot (Tri-Star Wheel Cluster + High-Torque Planetary Motors)",
+            "description": "Extreme terrain traversal rover utilizing rotating tri-star planetary wheel clusters capable of climbing vertical stairs, curbs, and large boulder obstacles.",
+            "url": "https://robobuilds.in/?guide=stair-climbing-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "4800"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Precision Odometry Dead-Reckoning Robot (Dual Optical Encoders + Hardware ISR + Pose Estimation)",
+            "description": "High-precision dead-reckoning autonomous mobile robot tracking exact Cartesian coordinates (X, Y) and heading (Theta) using high-resolution wheel encoders and trigonometric kinematic equations.",
+            "url": "https://robobuilds.in/?guide=robot-odometry-encoder",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "3100"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a High-Speed Delta / SCARA Robot (3x NEMA 17 Steppers + A4988 Drivers + Inverse Kinematics)",
+            "description": "Industrial parallel kinematic Delta/SCARA pick-and-place robot running inverse kinematics trigonometry on three NEMA 17 stepper motors and magnetic end-effector.",
+            "url": "https://robobuilds.in/?guide=delta-scara-robot-arm",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "6200"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a 2-Axis CoreXY CNC Drawing Plotter Robot (Twin NEMA 17 Steppers + Pen Servo + G-Code Interpreter)",
+            "description": "High-precision 2-axis CNC drawing robot and vector art plotter utilizing CoreXY H-bot belt kinematics, dual NEMA 17 steppers, pen-lift micro servo, and G-code parser.",
+            "url": "https://robobuilds.in/?guide=drawing-plotter-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "4500"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Bipedal Humanoid Walking Robot (6x High-Torque MG996R Servos + MPU6050 Dynamic Balance)",
+            "description": "Two-legged dynamic humanoid bipedal walking robot featuring 6 metal-gear MG996R servos, MPU6050 gyro balance stabilization, and Zero-Moment Point (ZMP) trajectory gait sequencing.",
+            "url": "https://robobuilds.in/?guide=bipedal-walking-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "5800"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 31,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Wall-Climbing & Pipe-Inspection Robot (High-Thrust Negative Vacuum EDF Suction + Geared Drive)",
+            "description": "Vertical surface crawler that adheres to smooth glass, walls, and inside industrial pipes using an electric ducted fan (EDF) negative vacuum suction pressure vortex.",
+            "url": "https://robobuilds.in/?guide=wall-climbing-pipe-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "5200"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 32,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build an Outdoor GPS Waypoint Autonomous Rover (u-blox NEO-6M GPS + HMC5883L Compass + Great-Circle Math)",
+            "description": "Outdoor autonomous field rover navigating to pre-programmed latitude/longitude geographic waypoints using u-blox NEO-6M satellite telemetry, digital magnetometer, and Haversine formula.",
+            "url": "https://robobuilds.in/?guide=gps-waypoint-navigation-rover",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "3950"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 33,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Mobile Manipulator Rover (4WD Heavy Chassis + 4-DOF Arm + Dual Power Distribution Buses)",
+            "description": "Heavy-duty combined mobile manipulation system featuring a 4-wheel drive rover chassis, an articulated 4-DOF servo robotic arm, and isolated dual-battery power architecture.",
+            "url": "https://robobuilds.in/?guide=mobile-manipulator-robot-arm",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "5600"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 34,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build an Interactive Pet-Feeder & Toy-Launcher Robot (Scheduled Portion Dispenser + Flywheel Launcher)",
+            "description": "Autonomous pet care companion featuring an RTC-scheduled auger kibble dispenser, acoustic dinner chime, and high-RPM twin flywheel ball-tossing mechanism.",
+            "url": "https://robobuilds.in/?guide=smart-pet-feeder-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "2650"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 35,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Dual-Pontoon Water-Surface Cleaner Boat (Twin Waterproof Thrusters + Debris Skimmer Hopper)",
+            "description": "Aquatic surface skimming catamaran robot powered by twin waterproof DC thruster propellers, conveyor debris basket, and solar recharge assist.",
+            "url": "https://robobuilds.in/?guide=water-surface-cleaner-boat",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "3400"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 36,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build an Autonomous Smart Dustbin Robot (Hands-Free Sonar Lid + Summon Navigation Base)",
+            "description": "Hygienic smart waste bin featuring an HC-SR04 ultrasonic automatic opening lid servo and an omnidirectional motorized mobile base that navigates to the user on summon.",
+            "url": "https://robobuilds.in/?guide=smart-dustbin-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "1850"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 37,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build a Human-Following Delivery Trolley Robot (Dual Ultrasonic Person Tracking + High-Payload 4WD)",
+            "description": "Heavy-payload personal cargo and grocery trolley that locks onto and follows a walking person at a safe 60cm distance using dual front ultrasonic ping sensors.",
+            "url": "https://robobuilds.in/?guide=delivery-trolley-follower-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "3900"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 38,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build an Expressive Desk Companion Robot (0.96\" OLED Dynamic Eyes + 2-DOF Head Servos + Mic Interaction)",
+            "description": "Animated desktop animatronic buddy featuring 128x64 graphical OLED expressive dynamic eyes, 2-axis head tilt/nod servos, microphone sound detection, and capacitive touch pet sensor.",
+            "url": "https://robobuilds.in/?guide=desk-companion-robot",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "1650"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 39,
+          "item": {
+            "@type": "HowTo",
+            "name": "WiFi Teleoperated Robot with ESP32 & Browser Touchscreen Joystick",
+            "description": "Control your robot from your smartphone or laptop over local WiFi with a zero-install virtual joystick web interface.",
+            "url": "https://robobuilds.in/?guide=esp32-wifi-web-teleop-rover",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "2600"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 40,
+          "item": {
+            "@type": "HowTo",
+            "name": "Build an Automated Smart Plant Irrigation & Soil Hydration Station",
+            "description": "Precision hydroponics with Arduino Uno, Cirkit Designer breadboard wiring, Capacitive Soil Moisture Sensor v2.0, DHT11, 0.96\" I2C OLED, KY-040 rotary knob & 5V isolated submersible pump.",
+            "url": "https://robobuilds.in/?guide=arduino-smart-plant-irrigation",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "1450"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 41,
+          "item": {
+            "@type": "HowTo",
+            "name": "Robotics Electronics 101: Brains, Drivers, Batteries & Grounding",
+            "description": "The definitive theoretical and practical guide on choosing microcontrollers, motor drivers, and battery packs without frying electronics.",
+            "url": "https://robobuilds.in/?guide=robotics-electronics-power-101",
+            "totalTime": "PT2H",
+            "estimatedCost": {
+              "@type": "MonetaryAmount",
+              "currency": "INR",
+              "value": "0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://robobuilds.in/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you build an obstacle avoiding robot with Arduino Uno?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To build an obstacle-avoiding robot, mount two yellow TT DC gearmotors to a 2WD acrylic chassis with an L298N or TB6612FNG motor driver. Place an HC-SR04 ultrasonic sensor on an SG90 micro-servo at the front. The Arduino sends a 10\u00b5s pulse to the HC-SR04 Trig pin and calculates distance using pulseIn on the Echo pin. If distance < 25 cm, the robot stops, scans left and right with the servo, compares clearance, and turns toward the open path."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which motor driver is better for Arduino robots: L298N or TB6612FNG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The TB6612FNG is significantly superior to the legacy L298N. TB6612FNG uses high-efficiency MOSFETs with low internal resistance (0.5\u03a9) and virtually zero voltage drop, keeping it cool without a heatsink while supporting 3.3V logic natively. The L298N uses dated bipolar transistors with a 2V-2.5V forward voltage drop, generating heavy heat and wasting battery energy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why should you never power DC motors with a 9V rectangular block battery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard 9V PP3 alkaline batteries have high internal resistance (1.5\u03a9-2.5\u03a9) and cannot deliver more than 150-200mA of continuous current. DC gearmotors require 500mA-1200mA each during startup and stall. Drawing motor current instantly collapses the 9V battery terminal voltage below 4.5V, causing the Arduino to undergo an immediate brownout reset. Always use two 18650 Li-ion cells (7.4V nominal) instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the star common ground rule in robotics?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The star common ground rule requires that all ground connections from the battery pack, microcontroller (Arduino/ESP32), motor driver, and sensor arrays converge at a single shared physical ground node (0V reference). Without a common ground, logic control signals lack a voltage reference, causing floating signals, erratic motor triggers, and communication failures."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does a PID line follower robot work compared to a 2-sensor line follower?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 2-sensor line follower uses simple bang-bang binary logic (turn left or turn right), leading to slow, jerky movement and oscillation. A PID line follower uses an array of 5 to 8 infrared sensors (such as the TCRT5000 array) to compute continuous positional error relative to the track centerline, applying Proportional, Integral, and Derivative math to adjust left and right motor PWM speeds smoothly at high velocity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many servos can you control with a PCA9685 driver and Arduino?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A single PCA9685 breakout board controls up to 16 servos simultaneously using only two I2C microcontroller pins (SDA and SCL / A4 and A5 on Arduino Uno). The PCA9685 features an onboard 25MHz clock and 12-bit hardware PWM generators, allowing the microcontroller to send a single position angle command without wasting CPU cycles manually pulsing servo lines."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you prevent an Arduino from resetting when motors start spinning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Arduino resets during motor start are caused by brownout voltage dips and inductive brush noise. To fix this: 1) Power motors from a dedicated battery pack (2x 18650 cells) separate from Arduino logic, 2) Connect a 470\u00b5F-1000\u00b5F electrolytic capacitor across the logic power rail, 3) Solder a 0.1\u00b5F ceramic capacitor across motor terminals to suppress high-frequency EMI noise, and 4) Ensure star common grounding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best battery configuration for DIY Arduino and ESP32 robots?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The gold standard battery setup is a 2S 18650 Li-ion pack (7.4V nominal, 8.4V fully charged, 2500-3000mAh capacity). The 7.4V rail feeds the motor driver (L298N or TB6612FNG) directly for maximum motor torque, while an efficient step-down buck converter (LM2596 or MP1584) regulates the 7.4V down to a stable 5.0V to power the Arduino Uno or ESP32 logic rail without thermal throttling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost to build my first robot in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A standard line follower or obstacle-avoiding rover typically costs between \u20b91,800 and \u20b93,500 using an Arduino-compatible board, TT gear motors, an L298N or TB6612FNG driver, and sensors. Buying an all-in-one 2WD/4WD acrylic chassis kit online is often more economical than sourcing individual brackets and includes wheel rims, battery holders, and hardware screws."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to know how to code before starting robotics?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You only need to be able to read and modify existing sketches, not write code from a blank canvas. Every RoboBuilds guide provides verified, fully-commented Arduino and ESP32 code. You will learn by adjusting pin definitions, motor speed values, and sensor threshold integers\u2014which is plenty to complete all beginner and intermediate builds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which microcontroller board should I start with for robotics?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An Arduino Uno or Arduino Nano is the friendliest starting point: it operates on robust 5V logic, easily survives accidental short circuits, and has millions of tested library examples. Once comfortable, step up to the ESP32 (30-pin) for built-in Wi-Fi and Bluetooth BLE telemetry, keeping in mind that ESP32 runs on 3.3V logic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a soldering iron to build these projects?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not for beginner projects. A solderless half-size breadboard and pre-crimped male-to-male and male-to-female jumper wires will easily complete the Line Follower, Obstacle Avoidance Rover, and Bluetooth RC Car. Soldering only becomes beneficial when building competition-grade mini-sumo bots or compact quadrupeds where vibration-proof connections are essential."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much time does each build realistically take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A first line follower typically takes 2 to 3 hours from unboxing to tracking its first track. A 4WD obstacle rover takes a single relaxed afternoon (around 3 to 4 hours). Advanced builds like the 2-Wheel Self-Balancing Inverted Pendulum Robot require 2 to 3 separate working sessions because PID calibration and center-of-gravity tuning take longer than mechanical assembly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I upgrade or extend a completed build later?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Absolutely\u2014modularity is the core philosophy of robotics. You can start with an obstacle rover, then splice in optical wheel encoders for exact odometry, add an OLED screen for real-time battery voltage readouts, or drop in an ESP32 camera module for real-time First-Person View (FPV) streaming over home Wi-Fi."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Google AdSense Integration -->
   <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
-       crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 
   <!-- Google Fonts: Space Grotesk, IBM Plex Sans, IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,55 +954,63 @@
 <body class="minimal-ambient-glow min-h-screen flex flex-col">
 
   <!-- =================================================================
-       NAVIGATION BAR
+       NAVIGATION BAR (PURE WHITE & COBALT BLUE STUDIO)
        ================================================================= -->
   <header class="sticky top-0 z-50 glass-nav">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
-        <!-- Brand Logo -->
+        <!-- Brand Logo & Zero-G Lab Tag -->
         <div class="flex items-center gap-3">
           <a href="https://robobuilds.in/" class="flex items-center gap-2.5 group">
-            <div class="w-8 h-8 rounded-lg bg-[#FF6D1F] flex items-center justify-center font-bold text-white text-xs font-mono tracking-wider shadow-sm transition-transform group-hover:scale-105">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white text-xs font-mono tracking-wider shadow-sm transition-transform group-hover:scale-105">
               RB
             </div>
             <div>
-              <span class="text-sm font-bold tracking-tight text-white flex items-center gap-1 font-mono">
-                ROBOBUILDS<span class="text-xs text-[#FF6D1F] font-mono font-bold">.IN</span>
+              <span class="text-sm font-bold tracking-tight text-slate-900 flex items-center gap-1 font-mono">
+                ROBOBUILDS<span class="text-xs text-blue-600 font-mono font-bold">.IN</span>
               </span>
-              <span class="block text-[10px] text-zinc-500 font-mono tracking-wider uppercase font-semibold">Open Robotics Platform</span>
+              <span class="block text-[10px] text-slate-400 font-mono tracking-wider uppercase font-semibold">Zero-G Robotics Lab</span>
             </div>
           </a>
+          <span class="hidden sm:inline-flex zero-g-badge text-[10px] py-0.5 px-2">
+            <span class="telemetry-dot"></span> 0.0G LAB
+          </span>
         </div>
 
         <!-- Navigation Tabs -->
         <nav class="hidden md:flex items-center space-x-1 font-mono text-xs">
           <a href="#guides" class="nav-tab-link active" data-tab="guides">01 / Guides</a>
-          <a href="#planner" class="nav-tab-link" data-tab="planner">02 / Planner</a>
+          <a href="#configurator" class="nav-tab-link" data-tab="planner">02 / Configurator</a>
           <a href="#circuits" class="nav-tab-link" data-tab="circuits">03 / Circuits</a>
           <a href="#learn" class="nav-tab-link" data-tab="learn">04 / Learn &amp; FAQ</a>
           <a href="#troubleshoot" class="nav-tab-link" data-tab="troubleshoot">05 / Diagnostics</a>
         </nav>
 
-        <!-- Right Side Controls -->
-        <div class="flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 font-medium tracking-wide flex items-center gap-1.5" title="Currency: Indian Rupee (₹)">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>₹ INR
-          </span>
-          <button id="theme-toggle-btn" class="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors" title="Toggle Light/Dark Theme">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        <!-- Right Side Controls: Currency Toggle, Search Trigger, Profile -->
+        <div class="flex items-center gap-2.5">
+          <!-- ₹ INR / $ USD Currency Toggle -->
+          <div class="currency-pill-toggle" title="Switch Currency (₹ INR / $ USD)">
+            <button class="currency-pill-btn active" data-currency="INR">₹ INR</button>
+            <button class="currency-pill-btn" data-currency="USD">$ USD</button>
+          </div>
+
+          <!-- Quick Search Trigger Shortcut -->
+          <button id="nav-search-trigger" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-mono text-slate-600 transition-colors" title="Quick Search (⌘K)">
+            <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
+            <span class="text-[10px] text-slate-400 border border-slate-300 rounded px-1 py-0.2 bg-white">⌘K</span>
           </button>
-          
-          <button class="btn btn-secondary text-xs open-studio-btn">
+
+          <!-- User Profile Chip -->
+          <div class="maker-profile-chip" title="Maker Profile: Level 3 Pilot">
+            <span class="telemetry-dot dot-emerald"></span>
+            <span>Mkr // Rohan <strong class="text-blue-600 font-mono">[LVL 3]</strong></span>
+          </div>
+
+          <!-- Studio Modal Trigger -->
+          <button class="btn btn-primary text-xs open-studio-btn hidden lg:inline-flex">
             Create Guide +
           </button>
         </div>
@@ -120,9 +1018,9 @@
     </div>
 
     <!-- Mobile Navigation Bar -->
-    <div class="md:hidden flex overflow-x-auto px-4 py-2 border-t border-zinc-800 space-x-2 text-xs font-mono">
+    <div class="md:hidden flex overflow-x-auto px-4 py-2 border-t border-slate-200 bg-white space-x-2 text-xs font-mono">
       <a href="#guides" class="nav-tab-link active whitespace-nowrap" data-tab="guides">01 / Guides</a>
-      <a href="#planner" class="nav-tab-link whitespace-nowrap" data-tab="planner">02 / Planner</a>
+      <a href="#configurator" class="nav-tab-link whitespace-nowrap" data-tab="planner">02 / Configurator</a>
       <a href="#circuits" class="nav-tab-link whitespace-nowrap" data-tab="circuits">03 / Circuits</a>
       <a href="#learn" class="nav-tab-link whitespace-nowrap" data-tab="learn">04 / Learn &amp; FAQ</a>
       <a href="#troubleshoot" class="nav-tab-link whitespace-nowrap" data-tab="troubleshoot">05 / Diagnostics</a>
@@ -130,7 +1028,7 @@
   </header>
 
   <!-- =================================================================
-       MAIN CONTENT CONTAINER (LEFT VIEWS + RIGHT AD RAIL)
+       MAIN CONTENT CONTAINER
        ================================================================= -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="flex flex-col lg:flex-row gap-8 items-start">
@@ -138,209 +1036,726 @@
       <div class="flex-1 w-full min-w-0">
 
         <!-- ===============================================================
-             VIEW 1: GUIDES & TUTORIALS (DEFAULT)
+             VIEW 1: GUIDES & DIRECTORY (DEFAULT STUDIO VIEW)
              =============================================================== -->
-        <section id="view-guides" class="app-view-section space-y-10">
-      <!-- Hero Banner (Blueprint & Signal Aesthetic) -->
-      <div class="relative rounded-2xl p-8 sm:p-12 overflow-hidden border border-zinc-800 bg-[#0F263D] text-white shadow-xl">
-        <!-- Subtle technical grid overlay -->
-        <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#FAF3E1_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        
-        <div class="relative z-10 max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 border border-white/15 text-slate-200 text-xs font-mono font-semibold tracking-widest uppercase mb-4">
-            <span class="w-2 h-2 rounded-full bg-[#FF6D1F]"></span>
-            BENCH-TESTED ROBOTICS ARCHITECTURE
+        <section id="view-guides" class="app-view-section space-y-12">
+          
+          <!-- HERO SECTION: ZERO-G COBALT & PURE WHITE STUDIO -->
+          <div class="relative rounded-3xl p-8 sm:p-12 overflow-hidden border border-slate-200 bg-white shadow-xl">
+            <!-- Subtle Zero-G Ambient Radial Background -->
+            <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(#2563EB0D_1px,transparent_1px)] [background-size:20px_20px] opacity-70"></div>
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-100/60 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-3xl">
+              <!-- Zero-G Telemetry Badge -->
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-mono font-semibold tracking-wider uppercase mb-5">
+                <span class="telemetry-dot"></span>
+                <span>ANTI-GRAVITY ROBOTICS ENGINEERING LAB</span>
+              </div>
+
+              <!-- Required Headline -->
+              <h1 id="hero-headline" class="text-3xl sm:text-5xl font-black font-heading tracking-tight leading-tight mb-4 text-slate-900">
+                Build real robots, <span class="text-blue-600">step by step.</span>
+              </h1>
+
+              <p id="hero-subheadline" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
+                Bench-tested robotics blueprints, zero-overlap wiring maps, itemized bill-of-materials with instant ₹ INR &amp; $ USD conversion, and validated firmware sketches for Arduino, ESP32, and Raspberry Pi.
+              </p>
+
+              <!-- Universal Search Bar -->
+              <div class="mb-5 max-w-2xl">
+                <div class="relative flex items-center">
+                  <div class="absolute left-3.5 text-blue-600 pointer-events-none">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                  </div>
+                  <input 
+                    type="text" 
+                    id="hero-search-input" 
+                    class="form-input pl-11 pr-24 py-3.5 text-sm sm:text-base w-full rounded-xl border-slate-300 shadow-sm focus:border-blue-600 focus:ring-4 focus:ring-blue-100" 
+                    placeholder="Search guides, boards (Arduino, ESP32), or motor drivers (L298N, TB6612)..."
+                  />
+                  <div class="absolute right-3 flex items-center gap-1.5">
+                    <button id="hero-search-clear-btn" class="hidden text-xs text-slate-400 hover:text-slate-600 font-mono py-1 px-1.5 rounded">✕</button>
+                    <span class="text-[11px] font-mono text-slate-400 bg-slate-100 border border-slate-200 rounded px-1.5 py-0.5">ESC</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Filter Chips -->
+              <div class="flex flex-wrap items-center gap-2 mb-8">
+                <span class="text-xs font-mono text-slate-500 font-semibold mr-1">Quick Filters:</span>
+                <button class="quick-filter-chip" data-chip="arduino">
+                  <span>⚡</span> Arduino
+                </button>
+                <button class="quick-filter-chip" data-chip="esp32">
+                  <span>📡</span> ESP32
+                </button>
+                <button class="quick-filter-chip" data-chip="robotic-arm">
+                  <span>🦾</span> Robotic Arm
+                </button>
+                <button class="quick-filter-chip" data-chip="autonomous">
+                  <span>🚗</span> Autonomous
+                </button>
+                <button class="quick-filter-chip" data-chip="all">
+                  <span>↺</span> Reset All
+                </button>
+              </div>
+
+              <!-- Zero-G Telemetry Badges Row -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
+                <div class="telemetry-hud-badge">
+                  <div class="text-[10px] text-slate-400 font-mono uppercase tracking-wider">LAB TELEMETRY</div>
+                  <div class="mt-0.5 font-bold text-slate-900 font-mono flex items-center gap-1">
+                    <span class="telemetry-dot dot-emerald"></span>SYS_OK 100%
+                  </div>
+                </div>
+                <div class="telemetry-hud-badge">
+                  <div class="text-[10px] text-slate-400 font-mono uppercase tracking-wider">VERIFIED GUIDES</div>
+                  <div class="mt-0.5 font-bold text-blue-600 font-mono">41 Flight-Ready</div>
+                </div>
+                <div class="telemetry-hud-badge">
+                  <div class="text-[10px] text-slate-400 font-mono uppercase tracking-wider">WIRING SCHEMATICS</div>
+                  <div class="mt-0.5 font-bold text-slate-900 font-mono">0 Overlaps CAD</div>
+                </div>
+                <div class="telemetry-hud-badge">
+                  <div class="text-[10px] text-slate-400 font-mono uppercase tracking-wider">LATENCY</div>
+                  <div class="mt-0.5 font-bold text-emerald-600 font-mono">&lt; 1ms Client-Side</div>
+                </div>
+              </div>
+            </div>
           </div>
-          <h1 class="text-3xl sm:text-5xl font-extrabold font-heading tracking-tight leading-tight mb-4 text-white">
-            Build real robots, step by step.<br class="hidden sm:inline" />Zero-overlap wiring maps and bench-tested code.
-          </h1>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8 max-w-2xl">
-            Engineering blueprints, verified pinouts, itemized bill-of-materials in ₹ INR, and tested firmware sketches for Arduino, ESP32, and Raspberry Pi. Written for a bench, not a lab.
-          </p>
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="#guides-list" class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#FF6D1F] hover:bg-[#ff8542] px-6 text-sm font-semibold text-white transition-colors duration-150 shadow-md">
-              Browse build guides &darr;
-            </a>
-            <button class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/25 px-5 text-sm font-semibold text-white hover:border-white/50 hover:bg-white/10 transition-colors duration-150 nav-tab-link" data-tab="circuits">
-              Interactive Schematics &rarr;
+
+          <!-- =============================================================
+               DIFFICULTY-DRIVEN PROJECT DIRECTORY
+               Filterable by: All, Easy, Medium, Hard (No linear roadmap)
+               ============================================================= -->
+          <div id="project-directory-section" class="space-y-6 scroll-mt-20">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+              <div>
+                <div class="inline-flex items-center gap-1.5 text-xs font-mono text-blue-600 font-semibold tracking-wider uppercase mb-1">
+                  01 / Difficulty-Driven Directory
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold font-heading text-slate-900 tracking-tight">
+                  Robotics Project Directory
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Select your engineering challenge level or explore all 41 bench-tested projects.
+                </p>
+              </div>
+
+              <!-- Difficulty Filter Pills (All, Easy, Medium, Hard) -->
+              <div class="flex flex-wrap items-center gap-2">
+                <button class="difficulty-tab-btn active" data-difficulty="all">
+                  <span>⚡</span> All Projects (<span id="diff-count-all">41</span>)
+                </button>
+                <button class="difficulty-tab-btn" data-difficulty="easy">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Easy
+                </button>
+                <button class="difficulty-tab-btn" data-difficulty="medium">
+                  <span class="w-2 h-2 rounded-full bg-amber-500"></span> Medium
+                </button>
+                <button class="difficulty-tab-btn" data-difficulty="hard">
+                  <span class="w-2 h-2 rounded-full bg-red-500"></span> Hard
+                </button>
+              </div>
+            </div>
+
+            <!-- FEATURED HIGHLIGHT CARDS (2WD Rover, PID Line Follower, 4-DOF Arm, ESP32 WiFi Rover) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              
+              <!-- Card 1: 2WD Obstacle Rover (Easy) -->
+              <div class="guide-card floating-card p-5 flex flex-col justify-between" data-id="obstacle-avoiding-robot">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="badge badge-outline text-[11px]">Autonomous</span>
+                    <span class="badge badge-cyan text-[11px]">Easy (Beginner)</span>
+                  </div>
+                  <h3 class="guide-card-title text-base mb-1.5">2WD Obstacle Rover</h3>
+                  <p class="guide-card-desc text-xs mb-3 text-slate-500">
+                    Autonomous collision avoidance using HC-SR04 sonar on SG90 servo, differential 2WD steering, and L298N driver.
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-[10px]">
+                    <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">#ArduinoUno</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">#HC-SR04</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">#L298N</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">#2WD</span>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-slate-100">
+                  <div class="flex items-center justify-between text-xs font-mono mb-3">
+                    <span class="text-slate-400">BUILD TIME: <strong class="text-slate-800">2-3 Hours</strong></span>
+                    <span class="text-blue-600 font-bold text-sm card-price-tag" data-inr="1850">₹1,850</span>
+                  </div>
+                  <button class="btn btn-secondary w-full text-xs font-semibold view-guide-btn" data-id="obstacle-avoiding-robot">
+                    Inspect Blueprint &rarr;
+                  </button>
+                </div>
+              </div>
+
+              <!-- Card 2: PID Line Follower (Medium) -->
+              <div class="guide-card floating-card-alt p-5 flex flex-col justify-between" data-id="pid-line-follower-robot">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="badge badge-outline text-[11px]">Line Trackers</span>
+                    <span class="badge badge-warning text-[11px]">Medium</span>
+                  </div>
+                  <h3 class="guide-card-title text-base mb-1.5">PID Line Follower</h3>
+                  <p class="guide-card-desc text-xs mb-3 text-slate-500">
+                    High-speed closed-loop trajectory tracking using 5-IR sensor array, TB6612FNG MOSFET driver, and tuned PID feedback loop.
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-[10px]">
+                    <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">#ArduinoNano</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">#TCRT5000</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">#TB6612FNG</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">#PID</span>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-slate-100">
+                  <div class="flex items-center justify-between text-xs font-mono mb-3">
+                    <span class="text-slate-400">BUILD TIME: <strong class="text-slate-800">~3.5 Hours</strong></span>
+                    <span class="text-blue-600 font-bold text-sm card-price-tag" data-inr="1950">₹1,950</span>
+                  </div>
+                  <button class="btn btn-secondary w-full text-xs font-semibold view-guide-btn" data-id="pid-line-follower-robot">
+                    Inspect Blueprint &rarr;
+                  </button>
+                </div>
+              </div>
+
+              <!-- Card 3: 4-DOF Articulated Robotic Arm (Medium) -->
+              <div class="guide-card floating-card p-5 flex flex-col justify-between" data-id="robotic-arm-4dof">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="badge badge-outline text-[11px]">Robotic Arms</span>
+                    <span class="badge badge-warning text-[11px]">Medium</span>
+                  </div>
+                  <h3 class="guide-card-title text-base mb-1.5">4-DOF Articulated Arm</h3>
+                  <p class="guide-card-desc text-xs mb-3 text-slate-500">
+                    Articulated multi-axis robotic arm with base rotation, shoulder, elbow, claw gripper, and PCA9685 16-ch I2C servo bus.
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-[10px]">
+                    <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">#ArduinoUno</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">#MG996R</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">#PCA9685</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">#Kinematics</span>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-slate-100">
+                  <div class="flex items-center justify-between text-xs font-mono mb-3">
+                    <span class="text-slate-400">BUILD TIME: <strong class="text-slate-800">~4 Hours</strong></span>
+                    <span class="text-blue-600 font-bold text-sm card-price-tag" data-inr="3800">₹3,800</span>
+                  </div>
+                  <button class="btn btn-secondary w-full text-xs font-semibold view-guide-btn" data-id="robotic-arm-4dof">
+                    Inspect Blueprint &rarr;
+                  </button>
+                </div>
+              </div>
+
+              <!-- Card 4: ESP32 Teleoperated WiFi Rover (Hard) -->
+              <div class="guide-card floating-card-alt p-5 flex flex-col justify-between" data-id="esp32-wifi-web-teleop-rover">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="badge badge-outline text-[11px]">IoT &amp; Wireless</span>
+                    <span class="badge badge-danger text-[11px]">Hard (Advanced)</span>
+                  </div>
+                  <h3 class="guide-card-title text-base mb-1.5">ESP32 Teleoperated WiFi Rover</h3>
+                  <p class="guide-card-desc text-xs mb-3 text-slate-500">
+                    Zero-latency teleoperation over soft-AP WebSockets, embedded responsive HTML5 virtual joystick interface, and TB6612 MOSFETs.
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-[10px]">
+                    <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">#ESP32</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">#WebSockets</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">#TB6612FNG</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">#Soft-AP</span>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-slate-100">
+                  <div class="flex items-center justify-between text-xs font-mono mb-3">
+                    <span class="text-slate-400">BUILD TIME: <strong class="text-slate-800">~4.5 Hours</strong></span>
+                    <span class="text-blue-600 font-bold text-sm card-price-tag" data-inr="2650">₹2,650</span>
+                  </div>
+                  <button class="btn btn-secondary w-full text-xs font-semibold view-guide-btn" data-id="esp32-wifi-web-teleop-rover">
+                    Inspect Blueprint &rarr;
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Complete Library Category Filter Bar & Count -->
+            <div id="guides-list" class="pt-6 border-t border-slate-200">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-mono text-slate-400 font-semibold mr-1">Category:</span>
+                  <button class="filter-pill active" data-category="all">All (41)</button>
+                  <button class="filter-pill" data-category="autonomous-rovers">Autonomous Rovers</button>
+                  <button class="filter-pill" data-category="line-trackers">Line Trackers</button>
+                  <button class="filter-pill" data-category="robotic-arms">Robotic Arms</button>
+                  <button class="filter-pill" data-category="iot-&-wireless">IoT &amp; Wireless</button>
+                  <button class="filter-pill" data-category="electronics-&-theory">Electronics 101</button>
+                  <button class="filter-pill" data-category="fun-&-utility">Fun &amp; Utility</button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="guides-count-label" class="text-xs font-mono text-slate-500 font-medium">Showing 41 guides</span>
+                  <button id="reset-filters-btn" class="text-xs font-mono text-blue-600 hover:text-blue-700 underline hidden">Reset Filters</button>
+                </div>
+              </div>
+
+              <!-- Filterable Guides Grid -->
+              <div id="guides-grid-container" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- =============================================================
+               INTERACTIVE HARDWARE CONFIGURATOR
+               Step Tabs (1. Brain, 2. Driver, 3. Battery) + Telemetry HUD
+               ============================================================= -->
+          <div id="configurator-interactive-section" class="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-xl space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-mono font-semibold uppercase mb-2">
+                  <span class="telemetry-dot"></span>
+                  <span>ZERO-G HARDWARE CONFIGURATOR</span>
+                </div>
+                <h3 class="text-2xl font-bold font-heading text-slate-900 tracking-tight">
+                  Interactive Robot Assembly Configurator
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl">
+                  Configure your controller brain, motor driver, and power rail. Watch live telemetry compute electrical safety, load runtime, gross weight, and BOM budget in real-time.
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="config-download-bom-btn" class="btn btn-secondary text-xs">
+                  <span>💾</span> Download BOM (.txt)
+                </button>
+                <button id="config-view-circuit-btn" class="btn btn-primary text-xs">
+                  <span>⚡</span> View Circuit Diagram &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Step Tabs: 1. Brain, 2. Driver, 3. Battery -->
+            <div class="flex flex-wrap gap-2.5">
+              <button class="config-step-tab active" data-step="brain">
+                <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] flex items-center justify-center font-bold">1</span>
+                <span>Controller Brain</span>
+              </button>
+              <button class="config-step-tab" data-step="driver">
+                <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 text-[11px] flex items-center justify-center font-bold">2</span>
+                <span>Motor Driver</span>
+              </button>
+              <button class="config-step-tab" data-step="battery">
+                <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 text-[11px] flex items-center justify-center font-bold">3</span>
+                <span>Battery &amp; Power</span>
+              </button>
+            </div>
+
+            <!-- Step Content Panels & Options -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              
+              <!-- Left 7 Cols: Interactive Options for Active Step -->
+              <div class="lg:col-span-7">
+                
+                <!-- Panel 1: Brain (MCU) -->
+                <div id="step-panel-brain" class="step-panel space-y-3">
+                  <div class="text-xs font-mono text-slate-400 uppercase tracking-wider font-semibold mb-2">
+                    Select Microcontroller Core:
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="config-option-card selected" data-group="mcu" data-value="arduino-uno">
+                      <div class="flex items-center justify-between mb-1">
+                        <strong class="text-sm text-slate-900">Arduino Uno R3</strong>
+                        <span class="badge badge-cyan text-[10px]">5V Logic</span>
+                      </div>
+                      <p class="text-xs text-slate-500 mb-2">ATmega328P 16MHz, 14 GPIO pins. Industry-standard beginner starter.</p>
+                      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>Mass: ~30g</span>
+                        <strong class="text-blue-600 config-card-cost" data-inr="450">₹450</strong>
+                      </div>
+                    </div>
+
+                    <div class="config-option-card" data-group="mcu" data-value="arduino-nano">
+                      <div class="flex items-center justify-between mb-1">
+                        <strong class="text-sm text-slate-900">Arduino Nano V3</strong>
+                        <span class="badge badge-cyan text-[10px]">5V Logic</span>
+                      </div>
+                      <p class="text-xs text-slate-500 mb-2">Compact breadboard-friendly form factor. Ideal for high-speed line racers.</p>
+                      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>Mass: ~10g</span>
+                        <strong class="text-blue-600 config-card-cost" data-inr="250">₹250</strong>
+                      </div>
+                    </div>
+
+                    <div class="config-option-card" data-group="mcu" data-value="esp32">
+                      <div class="flex items-center justify-between mb-1">
+                        <strong class="text-sm text-slate-900">ESP32 DevKit V1</strong>
+                        <span class="badge badge-warning text-[10px]">3.3V Logic</span>
+                      </div>
+                      <p class="text-xs text-slate-500 mb-2">Dual-Core 240MHz, onboard 2.4GHz WiFi &amp; BLE. Native browser teleoperation.</p>
+                      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>Mass: ~15g</span>
+                        <strong class="text-blue-600 config-card-cost" data-inr="380">₹380</strong>
+                      </div>
+                    </div>
+
+                    <div class="config-option-card" data-group="mcu" data-value="pi-pico">
+                      <div class="flex items-center justify-between mb-1">
+                        <strong class="text-sm text-slate-900">Raspberry Pi Pico</strong>
+                        <span class="badge badge-warning text-[10px]">3.3V Logic</span>
+                      </div>
+                      <p class="text-xs text-slate-500 mb-2">RP2040 Dual Cortex-M0+ with programmable I/O (PIO) state machines.</p>
+                      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>Mass: ~8g</span>
+                        <strong class="text-blue-600 config-card-cost" data-inr="320">₹320</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 2: Driver (H-Bridge) -->
+                <div id="step-panel-driver" class="step-panel hidden space-y-3">
+                  <div class="text-xs font-mono text-slate-400 uppercase tracking-wider font-semibold mb-2">
+                    Select Motor &amp; Actuator Driver:
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="config-option-card selected" data-group="driver" data-value="tb6612">
+                      <div class="flex items-center justify-between mb-1">
+                        <strong class="text-sm text-slate-900">TB6612FNG MOSFET</strong>
+                        <span class="badge badge-cyan text-[10px]">High Efficiency</span>
+                      </div>
+                      <p class="text-xs text-slate-500 mb-2">Cool dual MOSFET driver, 1.2A continuous, 3.3V/5V logic, zero voltage sag.</p>
+                      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>Mass: ~8g</span>
+                        <strong class="text-blue-600 config-card-cost" data-inr="240">₹240</strong>
+                      </div>
+                    </div>
+
+                    <div class="config-option-card" data-group="driver" data-value="l298n">
+                      <div class="flex items-center justify-between mb-1">
+                        <strong class="text-sm text-slate-900">L298N Dual H-Bridge</strong>
+                        <span class="badge badge-outline text-[10px]">Heavy Heatsink</span>
+                      </div>
+                      <p class="text-xs text-slate-500 mb-2">Classic 2.0A BJT dual H-bridge with 5V onboard regulator. 2V forward drop.</p>
+                      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>Mass: ~45g</span>
+                        <strong class="text-blue-600 config-card-cost" data-inr="180">₹180</strong>
+                      </div>
+                    </div>
+
+                    <div class="config-option-card" data-group="driver" data-value="pca9685">
+                      <div class="flex items-center justify-between mb-1">
+                        <strong class="text-sm text-slate-900">PCA9685 16-Ch I2C</strong>
+                        <span class="badge badge-cyan text-[10px]">Dedicated Servo</span>
+                      </div>
+                      <p class="text-xs text-slate-500 mb-2">12-bit hardware PWM generator for driving up to 16 servos over I2C bus.</p>
+                      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>Mass: ~15g</span>
+                        <strong class="text-blue-600 config-card-cost" data-inr="290">₹290</strong>
+                      </div>
+                    </div>
+
+                    <div class="config-option-card" data-group="driver" data-value="l293d-shield">
+                      <div class="flex items-center justify-between mb-1">
+                        <strong class="text-sm text-slate-900">L293D Motor Shield</strong>
+                        <span class="badge badge-outline text-[10px]">Direct Uno Plug</span>
+                      </div>
+                      <p class="text-xs text-slate-500 mb-2">Stackable shield for Arduino Uno. Controls 4 DC motors or 2 steppers.</p>
+                      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>Mass: ~40g</span>
+                        <strong class="text-blue-600 config-card-cost" data-inr="220">₹220</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 3: Battery & Power -->
+                <div id="step-panel-battery" class="step-panel hidden space-y-3">
+                  <div class="text-xs font-mono text-slate-400 uppercase tracking-wider font-semibold mb-2">
+                    Select Power Supply Architecture:
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="config-option-card selected" data-group="power" data-value="18650-2s">
+                      <div class="flex items-center justify-between mb-1">
+                        <strong class="text-sm text-slate-900">2x 18650 Li-ion Cells</strong>
+                        <span class="badge badge-cyan text-[10px]">Recommended</span>
+                      </div>
+                      <p class="text-xs text-slate-500 mb-2">7.4V nominal, 2600mAh capacity. High discharge rate, immune to brownouts.</p>
+                      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>Mass: ~110g</span>
+                        <strong class="text-blue-600 config-card-cost" data-inr="420">₹420</strong>
+                      </div>
+                    </div>
+
+                    <div class="config-option-card" data-group="power" data-value="lipo-2s">
+                      <div class="flex items-center justify-between mb-1">
+                        <strong class="text-sm text-slate-900">2S 7.4V 1000mAh LiPo</strong>
+                        <span class="badge badge-warning text-[10px]">High Surge (25C)</span>
+                      </div>
+                      <p class="text-xs text-slate-500 mb-2">Ultra-lightweight high-current battery pack for racing line followers.</p>
+                      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>Mass: ~65g</span>
+                        <strong class="text-blue-600 config-card-cost" data-inr="750">₹750</strong>
+                      </div>
+                    </div>
+
+                    <div class="config-option-card" data-group="power" data-value="dc-power-5v4a">
+                      <div class="flex items-center justify-between mb-1">
+                        <strong class="text-sm text-slate-900">5V 4A Wall Adapter</strong>
+                        <span class="badge badge-outline text-[10px]">Bench / Arm</span>
+                      </div>
+                      <p class="text-xs text-slate-500 mb-2">AC mains adapter for stationary desktop robotic arms and testing benches.</p>
+                      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>Mass: ~180g</span>
+                        <strong class="text-blue-600 config-card-cost" data-inr="490">₹490</strong>
+                      </div>
+                    </div>
+
+                    <div class="config-option-card" data-group="power" data-value="aa-4x">
+                      <div class="flex items-center justify-between mb-1">
+                        <strong class="text-sm text-slate-900">4x AA NiMH Cells</strong>
+                        <span class="badge badge-outline text-[10px]">4.8V Nominal</span>
+                      </div>
+                      <p class="text-xs text-slate-500 mb-2">Rechargeable AA pack (2000mAh). Safe and easy to source locally.</p>
+                      <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>Mass: ~120g</span>
+                        <strong class="text-blue-600 config-card-cost" data-inr="320">₹320</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Right 5 Cols: Live Assembly Telemetry HUD -->
+              <div class="lg:col-span-5 space-y-4">
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-mono font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                      <span class="telemetry-dot"></span> LIVE ASSEMBLY TELEMETRY
+                    </span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      BUS: 7.4V NOMINAL
+                    </span>
+                  </div>
+
+                  <!-- 3 Required Telemetry Metric Badges -->
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono">
+                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-sm text-center">
+                      <div class="text-[10px] text-slate-400 uppercase tracking-wider mb-1">TOTAL COST</div>
+                      <div id="config-telemetry-cost" class="text-xl font-black text-blue-600">₹870</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-sm text-center">
+                      <div class="text-[10px] text-slate-400 uppercase tracking-wider mb-1">EST. RUNTIME</div>
+                      <div id="config-telemetry-runtime" class="text-xl font-bold text-emerald-600">3.4 Hrs</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-sm text-center">
+                      <div class="text-[10px] text-slate-400 uppercase tracking-wider mb-1">GROSS WEIGHT</div>
+                      <div id="config-telemetry-weight" class="text-xl font-bold text-slate-800">295 g</div>
+                    </div>
+                  </div>
+
+                  <!-- Live Active Architecture Breakdown -->
+                  <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs font-mono space-y-1.5 text-slate-600">
+                    <div class="flex justify-between">
+                      <span class="text-slate-400">BRAIN:</span>
+                      <strong id="config-summary-brain" class="text-slate-900">Arduino Uno R3 (5V)</strong>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-slate-400">DRIVER:</span>
+                      <strong id="config-summary-driver" class="text-slate-900">TB6612FNG MOSFET</strong>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-slate-400">BATTERY:</span>
+                      <strong id="config-summary-battery" class="text-slate-900">2x 18650 Li-ion (7.4V)</strong>
+                    </div>
+                  </div>
+
+                  <!-- Compatibility Verification Alert -->
+                  <div id="config-validation-alert" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+                    <span class="text-emerald-600 font-bold text-sm">✓</span>
+                    <span><strong>Electrical Verified:</strong> Logic levels, power rails, and motor currents match 100%.</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- =============================================================
+               QUICK HARDWARE DIAGNOSTICS & COMMUNITY CTA
+               Expandable Troubleshooting Accordion (Brownouts, Direction, I2C)
+               ============================================================= -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-4">
+            
+            <!-- Left 7 Cols: Expandable Troubleshooting Accordion -->
+            <div class="lg:col-span-7 space-y-4">
+              <div>
+                <div class="inline-flex items-center gap-1.5 text-xs font-mono text-blue-600 font-semibold tracking-wider uppercase mb-1">
+                  02 / Quick Hardware Diagnostics
+                </div>
+                <h3 class="text-2xl font-bold font-heading text-slate-900 tracking-tight">
+                  Common Maker Pitfalls &amp; Solutions
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Expand any symptom below to see the bench-tested root cause and exact hardware fix.
+                </p>
+              </div>
+
+              <!-- Accordion List -->
+              <div class="space-y-3">
+                
+                <!-- Accordion 1: Brownout Resets -->
+                <div class="diag-accordion-item">
+                  <button type="button" class="diag-accordion-header group" data-diag="brownout">
+                    <div class="flex items-center gap-2.5">
+                      <span class="badge badge-danger text-[10px]">Power Sag</span>
+                      <strong class="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
+                        Arduino or ESP32 resets when motors start spinning
+                      </strong>
+                    </div>
+                    <span class="text-slate-400 text-sm font-mono transform transition-transform duration-200 diag-chevron">▾</span>
+                  </button>
+                  <div class="diag-accordion-body">
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2 text-slate-700">
+                      <div>
+                        <strong class="text-amber-700 font-mono">ROOT CAUSE:</strong>
+                        <p class="mt-0.5">DC gearmotors pull a 1A–1.5A inrush surge during startup. If powered by weak 9V PP3 alkaline batteries or thin jumper wires, battery internal resistance collapses the voltage below 4.3V, triggering the microcontroller's Brownout Detector (BOD).</p>
+                      </div>
+                      <div class="pt-2 border-t border-slate-200">
+                        <strong class="text-emerald-700 font-mono">BENCH FIX:</strong>
+                        <ul class="list-disc list-inside mt-1 space-y-1 text-slate-600">
+                          <li>Replace 9V alkaline batteries with 2x 18650 Li-ion cells in series (7.4V nominal).</li>
+                          <li>Add a 470µF to 1000µF electrolytic capacitor across the 5V logic power rail to buffer current spikes.</li>
+                          <li>Establish a Star Common Ground tie connecting motor driver GND and Arduino GND directly.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Accordion 2: Motor Direction Polarity -->
+                <div class="diag-accordion-item">
+                  <button type="button" class="diag-accordion-header group" data-diag="direction">
+                    <div class="flex items-center gap-2.5">
+                      <span class="badge badge-warning text-[10px]">Polarity</span>
+                      <strong class="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
+                        Robot spins in circles or reverses on forward command
+                      </strong>
+                    </div>
+                    <span class="text-slate-400 text-sm font-mono transform transition-transform duration-200 diag-chevron">▾</span>
+                  </button>
+                  <div class="diag-accordion-body hidden">
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2 text-slate-700">
+                      <div>
+                        <strong class="text-amber-700 font-mono">ROOT CAUSE:</strong>
+                        <p class="mt-0.5">DC gearmotor wires are physically inverted at the H-bridge screw terminals, or IN1/IN2 logic in the Arduino sketch does not match the left/right motor orientation.</p>
+                      </div>
+                      <div class="pt-2 border-t border-slate-200">
+                        <strong class="text-emerald-700 font-mono">BENCH FIX:</strong>
+                        <ul class="list-disc list-inside mt-1 space-y-1 text-slate-600">
+                          <li><strong>Hardware fix:</strong> Unscrew the two leads of the reversing motor from OUT1/OUT2 (or OUT3/OUT4) and swap their physical positions. Motor rotation will immediately reverse.</li>
+                          <li><strong>Firmware fix:</strong> Swap the digital pin logic in code: change <code>digitalWrite(IN1, HIGH); digitalWrite(IN2, LOW);</code> to <code>LOW</code> and <code>HIGH</code>.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Accordion 3: I2C Timeouts -->
+                <div class="diag-accordion-item">
+                  <button type="button" class="diag-accordion-header group" data-diag="i2c">
+                    <div class="flex items-center gap-2.5">
+                      <span class="badge badge-cyan text-[10px]">I2C Bus</span>
+                      <strong class="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
+                        I2C bus timeout: PCA9685, MPU6050 or OLED freezes code
+                      </strong>
+                    </div>
+                    <span class="text-slate-400 text-sm font-mono transform transition-transform duration-200 diag-chevron">▾</span>
+                  </button>
+                  <div class="diag-accordion-body hidden">
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2 text-slate-700">
+                      <div>
+                        <strong class="text-amber-700 font-mono">ROOT CAUSE:</strong>
+                        <p class="mt-0.5">The I2C bus hangs infinitely inside <code>Wire.endTransmission()</code> when SDA/SCL lines lack sufficient pull-up strength, when 3.3V devices (ESP32 / MPU6050) are exposed to 5V Arduino lines without level shifting, or when two devices share an address conflict.</p>
+                      </div>
+                      <div class="pt-2 border-t border-slate-200">
+                        <strong class="text-emerald-700 font-mono">BENCH FIX:</strong>
+                        <ul class="list-disc list-inside mt-1 space-y-1 text-slate-600">
+                          <li>Add 4.7kΩ pull-up resistors from SDA and SCL to the +3.3V or +5V rail.</li>
+                          <li>Run an I2C scanner sketch to confirm device addresses (e.g. PCA9685 default 0x40, MPU6050 default 0x68).</li>
+                          <li>In Arduino IDE, use <code>Wire.setWireTimeout(3000, true);</code> to automatically recover if an I2C packet drops.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Community Creator CTA -->
+            <div class="lg:col-span-5">
+              <div class="creator-cta-box p-6 sm:p-8 space-y-5">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-mono text-xs font-semibold uppercase">
+                  <span>🚀</span> Open Creator Studio
+                </div>
+                <h3 class="text-2xl font-black font-heading text-slate-900 tracking-tight leading-snug">
+                  Built a custom robot?
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Share your schematic, verified pinouts, bill of materials, and firmware sketch with thousands of student engineers and makers across the world.
+                </p>
+                <div class="space-y-2 pt-1 font-mono text-xs text-slate-500">
+                  <div class="flex items-center gap-2">
+                    <span class="text-blue-600">✓</span> Instant step-by-step guide generator
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-blue-600">✓</span> Interactive circuit CAD integration
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-blue-600">✓</span> One-click JSON &amp; Markdown export
+                  </div>
+                </div>
+                <div class="pt-2">
+                  <button class="btn btn-primary w-full text-sm font-bold py-3 open-studio-btn shadow-md">
+                    + Open Guide Studio
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RoboGuide Learning Teaser Banner -->
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-mono text-blue-700 font-semibold">
+                04 / LEARN &amp; KNOWLEDGE BASE
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold font-heading text-slate-900 tracking-tight">
+                Understand the parts before you buy them
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                Motors, drivers, sensors, and power architecture explained in plain language, plus a 15-term robotics glossary and answers to maker roadblocks.
+              </p>
+              <div class="flex flex-wrap gap-4 pt-1 text-xs font-mono text-slate-500">
+                <span class="flex items-center gap-1.5"><strong class="text-slate-900">6</strong> Fundamentals</span>
+                <span>&bull;</span>
+                <span class="flex items-center gap-1.5"><strong class="text-slate-900">15</strong> Glossary Terms</span>
+                <span>&bull;</span>
+                <span class="flex items-center gap-1.5"><strong class="text-slate-900">7</strong> FAQ Solutions</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary text-xs whitespace-nowrap shrink-0 hover:border-blue-400" onclick="window.app && window.app.switchTab('learn')">
+              Explore Fundamentals &rarr;
             </button>
-            <button class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 px-5 text-sm font-semibold text-white/90 hover:text-white hover:border-white/40 hover:bg-white/5 transition-colors duration-150 nav-tab-link" data-tab="learn">
-              Learn Fundamentals &rarr;
-            </button>
           </div>
-        </div>
-
-        <!-- 4 Micro-Metric Tiles Inside Hero -->
-        <dl class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mt-9 max-w-3xl">
-          <div class="rounded-lg border border-white/10 bg-white/5 px-3.5 py-3">
-            <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">CIRCUITS CAD</dt>
-            <dd class="mt-1 font-mono text-sm font-bold text-white">6 Verified CADs</dd>
-          </div>
-          <div class="rounded-lg border border-white/10 bg-white/5 px-3.5 py-3">
-            <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">WIRING MAP</dt>
-            <dd class="mt-1 font-mono text-sm font-bold text-white">0 Overlaps</dd>
-          </div>
-          <div class="rounded-lg border border-white/10 bg-white/5 px-3.5 py-3">
-            <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">CURRENCY</dt>
-            <dd class="mt-1 font-mono text-sm font-bold text-white">Pure ₹ INR</dd>
-          </div>
-          <div class="rounded-lg border border-white/10 bg-white/5 px-3.5 py-3">
-            <dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">BENCH-TESTED</dt>
-            <dd class="mt-1 font-mono text-sm font-bold text-emerald-400">100% Client-Side</dd>
-          </div>
-        </dl>
-      </div>
-
-      <!-- Quick Guided Pathways (From Zero to Autonomous Bot) -->
-      <div>
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-sm font-semibold text-white tracking-tight">
-            Learning Progression
-          </h2>
-          <span class="text-xs text-zinc-500 font-mono">Suggested beginner to advanced path</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- Pathway 1 -->
-          <div class="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700 transition-colors">
-            <div class="text-[11px] font-mono text-zinc-500 font-medium mb-1">01 / NOVICE</div>
-            <h4 class="text-sm font-semibold text-white mb-1">2WD Obstacle Avoider</h4>
-            <p class="text-xs text-zinc-400 mb-3 leading-relaxed">DC motor control, ultrasonic sonar sensing &amp; Arduino setup.</p>
-            <span class="badge badge-outline text-[10px]">Beginner &bull; ~2.5 hrs</span>
-          </div>
-
-          <!-- Pathway 2 -->
-          <div class="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700 transition-colors">
-            <div class="text-[11px] font-mono text-zinc-500 font-medium mb-1">02 / MAKER</div>
-            <h4 class="text-sm font-semibold text-white mb-1">PID Fast Line Follower</h4>
-            <p class="text-xs text-zinc-400 mb-3 leading-relaxed">Closed-loop feedback algorithms, IR arrays &amp; TB6612 MOSFET.</p>
-            <span class="badge badge-outline text-[10px]">Intermediate &bull; ~3.5 hrs</span>
-          </div>
-
-          <!-- Pathway 3 -->
-          <div class="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700 transition-colors">
-            <div class="text-[11px] font-mono text-zinc-500 font-medium mb-1">03 / ENGINEER</div>
-            <h4 class="text-sm font-semibold text-white mb-1">4-DOF Articulated Arm</h4>
-            <p class="text-xs text-zinc-400 mb-3 leading-relaxed">Servo kinematics, PCA9685 I2C driver &amp; dual joysticks.</p>
-            <span class="badge badge-outline text-[10px]">Intermediate &bull; ~4 hrs</span>
-          </div>
-
-          <!-- Pathway 4 -->
-          <div class="p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700 transition-colors">
-            <div class="text-[11px] font-mono text-zinc-500 font-medium mb-1">04 / IOT</div>
-            <h4 class="text-sm font-semibold text-white mb-1">ESP32 WiFi Rover</h4>
-            <p class="text-xs text-zinc-400 mb-3 leading-relaxed">Embedded WebSockets, soft-AP &amp; browser virtual joystick.</p>
-            <span class="badge badge-outline text-[10px]">Advanced &bull; ~3 hrs</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Search & Filters Toolbar (Stacked Labels) -->
-      <div id="guides-list" class="space-y-4 pt-6 border-t border-zinc-800/80">
-        <!-- Search and Primary Filters Row with Stacked Labels -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
-          <!-- Instant Search Input -->
-          <div class="sm:col-span-2 lg:col-span-5 min-w-0">
-            <label for="search-guides-input" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-400 mb-1.5 font-semibold">Search Library</label>
-            <div class="relative">
-              <input 
-                type="text" 
-                id="search-guides-input" 
-                class="form-input pl-9 text-xs sm:text-sm w-full min-h-[42px]" 
-                placeholder="Search guides, components, code..."
-              />
-              <svg class="absolute left-3 top-3.5 text-zinc-500 w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </div>
-          </div>
-
-          <!-- Microcontroller Board Filter Dropdown -->
-          <div class="sm:col-span-1 lg:col-span-3 min-w-0">
-            <label for="filter-board-select" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-400 mb-1.5 font-semibold">Controller Brain</label>
-            <div class="relative w-full">
-              <select id="filter-board-select" class="form-input text-xs w-full min-h-[42px] min-w-0 pr-9 cursor-pointer appearance-none truncate">
-                <option value="all">All Microcontrollers</option>
-                <option value="arduino-uno">Arduino Uno R3 (ATmega328P)</option>
-                <option value="arduino-nano">Arduino Nano V3 (Compact)</option>
-                <option value="esp32">ESP32 Dev Module (WiFi/BLE)</option>
-                <option value="pi-pico">Raspberry Pi Pico (RP2040)</option>
-                <option value="pi-4">Raspberry Pi 4 / SBC (Linux)</option>
-              </select>
-              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-400">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- Motor Driver Filter Dropdown -->
-          <div class="sm:col-span-1 lg:col-span-2 min-w-0">
-            <label for="filter-driver-select" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-400 mb-1.5 font-semibold">Motor Driver</label>
-            <div class="relative w-full">
-              <select id="filter-driver-select" class="form-input text-xs w-full min-h-[42px] min-w-0 pr-9 cursor-pointer appearance-none truncate">
-                <option value="all">All Drivers</option>
-                <option value="relay">5V Relay &amp; Pump</option>
-                <option value="l298n">L298N Dual H-Bridge</option>
-                <option value="tb6612">TB6612FNG MOSFET</option>
-                <option value="pca9685">PCA9685 16-Ch I2C</option>
-                <option value="l293d">L293D Shield</option>
-                <option value="a4988">A4988 Stepper</option>
-              </select>
-              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-400">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- Difficulty Select Filter -->
-          <div class="sm:col-span-2 lg:col-span-2 min-w-0">
-            <label for="filter-level-select" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-400 mb-1.5 font-semibold">Difficulty</label>
-            <div class="relative w-full">
-              <select id="filter-level-select" class="form-input text-xs w-full min-h-[42px] min-w-0 pr-9 cursor-pointer appearance-none truncate">
-                <option value="all">All Levels</option>
-                <option value="beginner">Beginner</option>
-                <option value="intermediate">Intermediate</option>
-                <option value="advanced">Advanced</option>
-              </select>
-              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-400">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Category Pills & Result Counter -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <button class="filter-pill active" data-category="all">All</button>
-            <button class="filter-pill" data-category="autonomous-rovers">Autonomous Rovers</button>
-            <button class="filter-pill" data-category="line-trackers">Line Trackers</button>
-            <button class="filter-pill" data-category="robotic-arms">Robotic Arms</button>
-            <button class="filter-pill" data-category="iot-&-wireless">IoT &amp; Wireless</button>
-            <button class="filter-pill" data-category="electronics-&-theory">Electronics 101</button>
-            <button class="filter-pill" data-category="fun-&-utility">Fun &amp; Utility</button>
-          </div>
-          <div class="flex items-center gap-2">
-            <span id="guides-count-label" class="text-xs font-mono text-zinc-500">Showing 41 guides</span>
-            <button id="reset-filters-btn" class="text-xs font-mono text-cyan-400 hover:text-cyan-300 underline hidden">Reset Filters</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Guides Card Grid -->
-      <div id="guides-grid-container" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-        <!-- Rendered dynamically by app.js -->
-      </div>
-
-      <!-- RoboGuide Learning Teaser Banner -->
-      <div class="rounded-2xl border border-zinc-800 bg-[#0F263D]/40 backdrop-blur-sm p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        </section>
         <div class="space-y-2 max-w-2xl">
           <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-xs font-mono text-zinc-300 font-semibold">
             04 / LEARN &amp; KNOWLEDGE BASE
@@ -763,7 +2178,244 @@
           <!-- Right Column: Interactive Accordion -->
           <div class="lg:col-span-7">
             <div id="faq-accordion-list" class="space-y-3">
-              <!-- Populated by js/learn.js -->
+        <div class="rounded-xl border border-zinc-700 bg-zinc-900/70 overflow-hidden transition-all duration-150">
+          <button type="button" 
+                  class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
+                  data-faq-index="0">
+            <span class="faq-question font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
+              How do you build an obstacle avoiding robot with Arduino Uno?
+            </span>
+            <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-180 text-white">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-item-body faq-answer-text px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 block">
+            To build an obstacle-avoiding robot, mount two yellow TT DC gearmotors to a 2WD acrylic chassis with an L298N or TB6612FNG motor driver. Place an HC-SR04 ultrasonic sensor on an SG90 micro-servo at the front. The Arduino sends a 10µs pulse to the HC-SR04 Trig pin and calculates distance using pulseIn on the Echo pin. If distance < 25 cm, the robot stops, scans left and right with the servo, compares clearance, and turns toward the open path.
+          </div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/30 overflow-hidden transition-all duration-150">
+          <button type="button" 
+                  class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
+                  data-faq-index="1">
+            <span class="faq-question font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
+              Which motor driver is better for Arduino robots: L298N or TB6612FNG?
+            </span>
+            <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-0 text-zinc-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-item-body faq-answer-text px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 hidden">
+            The TB6612FNG is significantly superior to the legacy L298N. TB6612FNG uses high-efficiency MOSFETs with low internal resistance (0.5Ω) and virtually zero voltage drop, keeping it cool without a heatsink while supporting 3.3V logic natively. The L298N uses dated bipolar transistors with a 2V-2.5V forward voltage drop, generating heavy heat and wasting battery energy.
+          </div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/30 overflow-hidden transition-all duration-150">
+          <button type="button" 
+                  class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
+                  data-faq-index="2">
+            <span class="faq-question font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
+              Why should you never power DC motors with a 9V rectangular block battery?
+            </span>
+            <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-0 text-zinc-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-item-body faq-answer-text px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 hidden">
+            Standard 9V PP3 alkaline batteries have high internal resistance (1.5Ω-2.5Ω) and cannot deliver more than 150-200mA of continuous current. DC gearmotors require 500mA-1200mA each during startup and stall. Drawing motor current instantly collapses the 9V battery terminal voltage below 4.5V, causing the Arduino to undergo an immediate brownout reset. Always use two 18650 Li-ion cells (7.4V nominal) instead.
+          </div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/30 overflow-hidden transition-all duration-150">
+          <button type="button" 
+                  class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
+                  data-faq-index="3">
+            <span class="faq-question font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
+              What is the star common ground rule in robotics?
+            </span>
+            <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-0 text-zinc-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-item-body faq-answer-text px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 hidden">
+            The star common ground rule requires that all ground connections from the battery pack, microcontroller (Arduino/ESP32), motor driver, and sensor arrays converge at a single shared physical ground node (0V reference). Without a common ground, logic control signals lack a voltage reference, causing floating signals, erratic motor triggers, and communication failures.
+          </div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/30 overflow-hidden transition-all duration-150">
+          <button type="button" 
+                  class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
+                  data-faq-index="4">
+            <span class="faq-question font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
+              How does a PID line follower robot work compared to a 2-sensor line follower?
+            </span>
+            <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-0 text-zinc-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-item-body faq-answer-text px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 hidden">
+            A 2-sensor line follower uses simple bang-bang binary logic (turn left or turn right), leading to slow, jerky movement and oscillation. A PID line follower uses an array of 5 to 8 infrared sensors (such as the TCRT5000 array) to compute continuous positional error relative to the track centerline, applying Proportional, Integral, and Derivative math to adjust left and right motor PWM speeds smoothly at high velocity.
+          </div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/30 overflow-hidden transition-all duration-150">
+          <button type="button" 
+                  class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
+                  data-faq-index="5">
+            <span class="faq-question font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
+              How many servos can you control with a PCA9685 driver and Arduino?
+            </span>
+            <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-0 text-zinc-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-item-body faq-answer-text px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 hidden">
+            A single PCA9685 breakout board controls up to 16 servos simultaneously using only two I2C microcontroller pins (SDA and SCL / A4 and A5 on Arduino Uno). The PCA9685 features an onboard 25MHz clock and 12-bit hardware PWM generators, allowing the microcontroller to send a single position angle command without wasting CPU cycles manually pulsing servo lines.
+          </div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/30 overflow-hidden transition-all duration-150">
+          <button type="button" 
+                  class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
+                  data-faq-index="6">
+            <span class="faq-question font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
+              How do you prevent an Arduino from resetting when motors start spinning?
+            </span>
+            <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-0 text-zinc-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-item-body faq-answer-text px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 hidden">
+            Arduino resets during motor start are caused by brownout voltage dips and inductive brush noise. To fix this: 1) Power motors from a dedicated battery pack (2x 18650 cells) separate from Arduino logic, 2) Connect a 470µF-1000µF electrolytic capacitor across the logic power rail, 3) Solder a 0.1µF ceramic capacitor across motor terminals to suppress high-frequency EMI noise, and 4) Ensure star common grounding.
+          </div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/30 overflow-hidden transition-all duration-150">
+          <button type="button" 
+                  class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
+                  data-faq-index="7">
+            <span class="faq-question font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
+              What is the best battery configuration for DIY Arduino and ESP32 robots?
+            </span>
+            <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-0 text-zinc-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-item-body faq-answer-text px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 hidden">
+            The gold standard battery setup is a 2S 18650 Li-ion pack (7.4V nominal, 8.4V fully charged, 2500-3000mAh capacity). The 7.4V rail feeds the motor driver (L298N or TB6612FNG) directly for maximum motor torque, while an efficient step-down buck converter (LM2596 or MP1584) regulates the 7.4V down to a stable 5.0V to power the Arduino Uno or ESP32 logic rail without thermal throttling.
+          </div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/30 overflow-hidden transition-all duration-150">
+          <button type="button" 
+                  class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
+                  data-faq-index="8">
+            <span class="faq-question font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
+              How much does it cost to build my first robot in India?
+            </span>
+            <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-0 text-zinc-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-item-body faq-answer-text px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 hidden">
+            A standard line follower or obstacle-avoiding rover typically costs between ₹1,800 and ₹3,500 using an Arduino-compatible board, TT gear motors, an L298N or TB6612FNG driver, and sensors. Buying an all-in-one 2WD/4WD acrylic chassis kit online is often more economical than sourcing individual brackets and includes wheel rims, battery holders, and hardware screws.
+          </div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/30 overflow-hidden transition-all duration-150">
+          <button type="button" 
+                  class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
+                  data-faq-index="9">
+            <span class="faq-question font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
+              Do I need to know how to code before starting robotics?
+            </span>
+            <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-0 text-zinc-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-item-body faq-answer-text px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 hidden">
+            No. You only need to be able to read and modify existing sketches, not write code from a blank canvas. Every RoboBuilds guide provides verified, fully-commented Arduino and ESP32 code. You will learn by adjusting pin definitions, motor speed values, and sensor threshold integers—which is plenty to complete all beginner and intermediate builds.
+          </div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/30 overflow-hidden transition-all duration-150">
+          <button type="button" 
+                  class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
+                  data-faq-index="10">
+            <span class="faq-question font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
+              Which microcontroller board should I start with for robotics?
+            </span>
+            <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-0 text-zinc-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-item-body faq-answer-text px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 hidden">
+            An Arduino Uno or Arduino Nano is the friendliest starting point: it operates on robust 5V logic, easily survives accidental short circuits, and has millions of tested library examples. Once comfortable, step up to the ESP32 (30-pin) for built-in Wi-Fi and Bluetooth BLE telemetry, keeping in mind that ESP32 runs on 3.3V logic.
+          </div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/30 overflow-hidden transition-all duration-150">
+          <button type="button" 
+                  class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
+                  data-faq-index="11">
+            <span class="faq-question font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
+              Do I need a soldering iron to build these projects?
+            </span>
+            <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-0 text-zinc-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-item-body faq-answer-text px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 hidden">
+            Not for beginner projects. A solderless half-size breadboard and pre-crimped male-to-male and male-to-female jumper wires will easily complete the Line Follower, Obstacle Avoidance Rover, and Bluetooth RC Car. Soldering only becomes beneficial when building competition-grade mini-sumo bots or compact quadrupeds where vibration-proof connections are essential.
+          </div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/30 overflow-hidden transition-all duration-150">
+          <button type="button" 
+                  class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
+                  data-faq-index="12">
+            <span class="faq-question font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
+              How much time does each build realistically take?
+            </span>
+            <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-0 text-zinc-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-item-body faq-answer-text px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 hidden">
+            A first line follower typically takes 2 to 3 hours from unboxing to tracking its first track. A 4WD obstacle rover takes a single relaxed afternoon (around 3 to 4 hours). Advanced builds like the 2-Wheel Self-Balancing Inverted Pendulum Robot require 2 to 3 separate working sessions because PID calibration and center-of-gravity tuning take longer than mechanical assembly.
+          </div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/30 overflow-hidden transition-all duration-150">
+          <button type="button" 
+                  class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
+                  data-faq-index="13">
+            <span class="faq-question font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
+              Can I upgrade or extend a completed build later?
+            </span>
+            <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-0 text-zinc-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-item-body faq-answer-text px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 hidden">
+            Absolutely—modularity is the core philosophy of robotics. You can start with an obstacle rover, then splice in optical wheel encoders for exact odometry, add an OLED screen for real-time battery voltage readouts, or drop in an ESP32 camera module for real-time First-Person View (FPV) streaming over home Wi-Fi.
+          </div>
+        </div>
             </div>
           </div>
         </div>

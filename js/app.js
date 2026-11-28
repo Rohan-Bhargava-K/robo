@@ -15,6 +15,7 @@ class RoboForgeApp {
     this.activeStepIndex = 0; // For Step-by-Step Wizard Focus Mode
     this.wizardMode = false;   // false = full list, true = 1-step focus
     this.readingSize = localStorage.getItem('robobuilds_reading_size') || 'large'; // 'normal', 'large', 'xl'
+    this.currency = localStorage.getItem('robobuilds_currency') || 'INR';
     
     // Persistent user progress
     this.checkedComponents = JSON.parse(localStorage.getItem('robobuilds_checked_bom') || '{}');
@@ -25,17 +26,117 @@ class RoboForgeApp {
   }
 
   async init() {
+    window.roboApp = this;
+    window.app = this;
     this.loadTheme();
+    this.initCurrency();
     await this.loadGuides();
     this.initSubmodules();
     this.bindEvents();
     this.renderGuides();
     this.updateStats();
 
-    // Route to hash tab if present
-    const initialTab = window.location.hash.replace('#', '');
-    if (['guides', 'planner', 'circuits', 'learn', 'troubleshoot'].includes(initialTab)) {
-      this.switchTab(initialTab);
+    // Handle initial deep routing (guide, tool, section, or hash)
+    this.handleInitialRouting();
+  }
+
+  initCurrency() {
+    document.querySelectorAll('.currency-pill-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.currency === this.currency);
+    });
+    this.updateStaticPriceBadges();
+  }
+
+  formatPrice(inrValue) {
+    if (typeof inrValue === 'string') {
+      const match = inrValue.replace(/,/g, '').match(/\d+/);
+      inrValue = match ? parseInt(match[0], 10) : 0;
+    }
+    if (this.currency === 'USD') {
+      const usd = Math.round(inrValue / 83);
+      return `$${usd}`;
+    }
+    return `₹${inrValue.toLocaleString('en-IN')}`;
+  }
+
+  setCurrency(curr) {
+    this.currency = curr;
+    localStorage.setItem('robobuilds_currency', curr);
+    document.querySelectorAll('.currency-pill-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.currency === curr);
+    });
+    this.updateStaticPriceBadges();
+    this.renderGuides();
+
+    if (window.buildPlanner) {
+      window.buildPlanner.setCurrency(curr);
+    }
+
+    if (this.currentGuide) {
+      const modalBudgetEl = document.getElementById('modal-guide-budget');
+      if (modalBudgetEl) {
+        modalBudgetEl.textContent = this.formatPrice(this.currentGuide.budget);
+      }
+    }
+  }
+
+  updateStaticPriceBadges() {
+    document.querySelectorAll('.card-price-tag').forEach(tag => {
+      const inr = parseInt(tag.dataset.inr, 10);
+      if (!isNaN(inr)) {
+        tag.textContent = this.formatPrice(inr);
+      }
+    });
+    document.querySelectorAll('.config-card-cost').forEach(tag => {
+      const inr = parseInt(tag.dataset.inr, 10);
+      if (!isNaN(inr)) {
+        tag.textContent = this.formatPrice(inr);
+      }
+    });
+  }
+
+  handleInitialRouting() {
+    try {
+      const url = new URL(window.location.href);
+      const guideParam = url.searchParams.get('guide');
+      const toolParam = url.searchParams.get('tool');
+      const sectionParam = url.searchParams.get('section');
+
+      if (guideParam) {
+        this.openGuideModal(guideParam, false);
+        return;
+      }
+
+      if (toolParam) {
+        const toolMap = {
+          'planner': 'planner',
+          'circuits': 'circuits',
+          'learn': 'learn',
+          'troubleshooter': 'troubleshoot',
+          'troubleshoot': 'troubleshoot'
+        };
+        if (toolMap[toolParam]) {
+          this.switchTab(toolMap[toolParam]);
+          return;
+        }
+      }
+
+      if (sectionParam === 'faq') {
+        this.switchTab('learn');
+        setTimeout(() => {
+          const faqEl = document.getElementById('faq-section');
+          if (faqEl) faqEl.scrollIntoView({ behavior: 'smooth' });
+        }, 300);
+        return;
+      }
+
+      // Route to hash tab if present
+      const initialTab = window.location.hash.replace('#', '');
+      if (['guides', 'planner', 'circuits', 'learn', 'troubleshoot'].includes(initialTab)) {
+        this.switchTab(initialTab);
+      }
+    } catch (e) {
+      console.warn('Initial routing error:', e);
     }
   }
 
@@ -153,10 +254,18 @@ class RoboForgeApp {
   }
 
   initSubmodules() {
-    if (window.RobotBuildPlanner) new window.RobotBuildPlanner();
-    if (window.CircuitViewer) new window.CircuitViewer();
-    if (window.TroubleshooterWizard) new window.TroubleshooterWizard();
-    if (window.GuideStudio) this.studio = new window.GuideStudio(this);
+    if (window.RobotBuildPlanner) {
+      window.buildPlanner = new window.RobotBuildPlanner();
+    }
+    if (window.CircuitViewer) {
+      window.circuitViewer = new window.CircuitViewer();
+    }
+    if (window.TroubleshooterWizard) {
+      window.troubleshooter = new window.TroubleshooterWizard();
+    }
+    if (window.GuideStudio) {
+      this.studio = new window.GuideStudio(this);
+    }
   }
 
   bindEvents() {
@@ -169,17 +278,184 @@ class RoboForgeApp {
       });
     });
 
+    // ₹ INR / $ USD Currency Toggle
+    document.querySelectorAll('.currency-pill-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const curr = e.currentTarget.dataset.currency;
+        this.setCurrency(curr);
+      });
+    });
+
+    // Hero Universal Search Bar
+    const heroSearchInput = document.getElementById('hero-search-input');
+    const heroSearchClearBtn = document.getElementById('hero-search-clear-btn');
+    if (heroSearchInput) {
+      heroSearchInput.addEventListener('input', (e) => {
+        this.searchQuery = e.target.value.toLowerCase().trim();
+        if (heroSearchClearBtn) {
+          heroSearchClearBtn.classList.toggle('hidden', !this.searchQuery);
+        }
+        const secondarySearch = document.getElementById('search-guides-input');
+        if (secondarySearch && secondarySearch.value !== e.target.value) {
+          secondarySearch.value = e.target.value;
+        }
+        this.renderGuides();
+        this.updateFilterResetVisibility();
+      });
+
+      heroSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          heroSearchInput.value = '';
+          this.searchQuery = '';
+          if (heroSearchClearBtn) heroSearchClearBtn.classList.add('hidden');
+          this.renderGuides();
+          this.updateFilterResetVisibility();
+          heroSearchInput.blur();
+        }
+      });
+    }
+
+    if (heroSearchClearBtn && heroSearchInput) {
+      heroSearchClearBtn.addEventListener('click', () => {
+        heroSearchInput.value = '';
+        this.searchQuery = '';
+        heroSearchClearBtn.classList.add('hidden');
+        this.renderGuides();
+        this.updateFilterResetVisibility();
+        heroSearchInput.focus();
+      });
+    }
+
+    // Quick Search Trigger in Navbar & Keyboard Shortcut (⌘K / Ctrl+K)
+    const navSearchTrigger = document.getElementById('nav-search-trigger');
+    if (navSearchTrigger && heroSearchInput) {
+      navSearchTrigger.addEventListener('click', () => {
+        heroSearchInput.focus();
+        heroSearchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (heroSearchInput) {
+          heroSearchInput.focus();
+          heroSearchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    });
+
+    // Quick Filter Chips (Hero: Arduino, ESP32, Robotic Arm, Autonomous)
+    document.querySelectorAll('.quick-filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const type = chip.dataset.chip; // 'arduino', 'esp32', 'robotic-arm', 'autonomous', 'all'
+        
+        if (type === 'all') {
+          this.resetAllFilters();
+          document.querySelectorAll('.quick-filter-chip').forEach(c => c.classList.remove('active'));
+          return;
+        }
+
+        const isCurrentlyActive = chip.classList.contains('active');
+        document.querySelectorAll('.quick-filter-chip').forEach(c => c.classList.remove('active'));
+
+        if (isCurrentlyActive) {
+          // Toggle off
+          this.activeFilterBoard = 'all';
+          this.activeFilterCategory = 'all';
+          this.searchQuery = '';
+          if (heroSearchInput) heroSearchInput.value = '';
+        } else {
+          chip.classList.add('active');
+          if (type === 'arduino') {
+            this.activeFilterBoard = 'arduino-uno';
+            this.searchQuery = '';
+          } else if (type === 'esp32') {
+            this.activeFilterBoard = 'esp32';
+            this.searchQuery = '';
+          } else if (type === 'robotic-arm') {
+            this.activeFilterCategory = 'robotic-arms';
+            this.activeFilterBoard = 'all';
+            this.searchQuery = '';
+          } else if (type === 'autonomous') {
+            this.activeFilterCategory = 'autonomous-rovers';
+            this.activeFilterBoard = 'all';
+            this.searchQuery = '';
+          }
+        }
+
+        this.renderGuides();
+        this.updateFilterResetVisibility();
+
+        const dirEl = document.getElementById('project-directory-section');
+        if (dirEl) {
+          dirEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Difficulty-Driven Filter Tabs (All, Easy, Medium, Hard)
+    document.querySelectorAll('.difficulty-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.difficulty-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const diff = btn.dataset.difficulty; // 'all', 'easy', 'medium', 'hard'
+        
+        if (diff === 'all') {
+          this.activeFilterLevel = 'all';
+        } else if (diff === 'easy') {
+          this.activeFilterLevel = 'easy';
+        } else if (diff === 'medium') {
+          this.activeFilterLevel = 'medium';
+        } else if (diff === 'hard') {
+          this.activeFilterLevel = 'hard';
+        }
+
+        // Sync difficulty dropdown if present
+        const levelSelect = document.getElementById('filter-level-select');
+        if (levelSelect) {
+          if (diff === 'easy') levelSelect.value = 'beginner';
+          else if (diff === 'medium') levelSelect.value = 'intermediate';
+          else if (diff === 'hard') levelSelect.value = 'advanced';
+          else levelSelect.value = 'all';
+        }
+
+        this.renderGuides();
+        this.updateFilterResetVisibility();
+      });
+    });
+
+    // Quick Diagnostics Accordion Toggle (Section 5)
+    document.querySelectorAll('.diag-accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const item = header.closest('.diag-accordion-item');
+        if (!item) return;
+        const body = item.querySelector('.diag-accordion-body');
+        const chevron = header.querySelector('.diag-chevron');
+        if (body) {
+          const isHidden = body.classList.contains('hidden');
+          body.classList.toggle('hidden');
+          if (chevron) {
+            chevron.textContent = isHidden ? '▴' : '▾';
+          }
+        }
+      });
+    });
+
     // Theme toggle
     const themeToggleBtn = document.getElementById('theme-toggle-btn');
     if (themeToggleBtn) {
       themeToggleBtn.addEventListener('click', () => this.toggleTheme());
     }
 
-    // Search input
+    // Secondary Search input
     const searchInput = document.getElementById('search-guides-input');
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
         this.searchQuery = e.target.value.toLowerCase().trim();
+        if (heroSearchInput && heroSearchInput.value !== e.target.value) {
+          heroSearchInput.value = e.target.value;
+        }
         this.renderGuides();
         this.updateFilterResetVisibility();
       });
@@ -295,6 +571,18 @@ class RoboForgeApp {
         this.switchTab(tab, false);
       }
     });
+
+    window.addEventListener('popstate', () => {
+      try {
+        const url = new URL(window.location.href);
+        const guideParam = url.searchParams.get('guide');
+        if (guideParam) {
+          this.openGuideModal(guideParam, false);
+        } else if (this.currentGuide) {
+          this.closeGuideModal(false);
+        }
+      } catch (e) {}
+    });
   }
 
   switchTab(tabName, updateHash = true) {
@@ -363,8 +651,20 @@ class RoboForgeApp {
       }
 
       // 2. Difficulty Level Filter
-      if (this.activeFilterLevel !== 'all' && !(g.level || '').toLowerCase().includes(this.activeFilterLevel)) {
-        return false;
+      if (this.activeFilterLevel !== 'all') {
+        const lvl = (g.level || '').toLowerCase();
+        const target = this.activeFilterLevel.toLowerCase();
+        let match = false;
+        if (target === 'easy' || target === 'beginner') {
+          match = lvl.includes('beginner') || lvl.includes('easy');
+        } else if (target === 'medium' || target === 'intermediate') {
+          match = lvl.includes('intermediate') || lvl.includes('medium');
+        } else if (target === 'hard' || target === 'advanced') {
+          match = lvl.includes('advanced') || lvl.includes('hard');
+        } else {
+          match = lvl.includes(target);
+        }
+        if (!match) return false;
       }
 
       // 3. Microcontroller Board Filter
@@ -413,10 +713,10 @@ class RoboForgeApp {
 
     if (filtered.length === 0) {
       container.innerHTML = `
-        <div class="col-span-full text-center py-16 bg-slate-900/40 rounded-2xl border border-slate-800">
+        <div class="col-span-full text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
           <div class="text-4xl mb-3">🤖🔍</div>
-          <h3 class="text-lg font-bold text-white mb-1">No matching robotics guides found</h3>
-          <p class="text-sm text-slate-400 mb-4">No guides match the selected Board & Motor Driver filters.</p>
+          <h3 class="text-lg font-bold text-slate-900 mb-1">No matching robotics guides found</h3>
+          <p class="text-sm text-slate-500 mb-4">Try clearing your filters or search keywords.</p>
           <div class="flex items-center justify-center gap-3">
             <button class="btn btn-secondary text-xs" onclick="window.roboApp ? window.roboApp.resetAllFilters() : location.reload()">Reset All Filters</button>
             <button class="btn btn-primary text-xs open-studio-btn">+ Create This Custom Guide</button>
@@ -428,8 +728,8 @@ class RoboForgeApp {
 
     container.innerHTML = filtered.map(guide => {
       let levelBadgeClass = 'badge-cyan';
-      if (guide.level.toLowerCase().includes('intermediate')) levelBadgeClass = 'badge-warning';
-      if (guide.level.toLowerCase().includes('advanced')) levelBadgeClass = 'badge-danger';
+      if (guide.level.toLowerCase().includes('intermediate') || guide.level.toLowerCase().includes('medium')) levelBadgeClass = 'badge-warning';
+      if (guide.level.toLowerCase().includes('advanced') || guide.level.toLowerCase().includes('hard')) levelBadgeClass = 'badge-danger';
 
       const stepsCount = (guide.steps || []).length;
       let completedInGuide = 0;
@@ -437,56 +737,55 @@ class RoboForgeApp {
         if (this.completedSteps[`${guide.id}-step-${s}`]) completedInGuide++;
       }
       const percentDone = stepsCount > 0 ? Math.round((completedInGuide / stepsCount) * 100) : 0;
+      const formattedPrice = this.formatPrice(guide.budget);
 
       return `
-        <article class="guide-card" data-id="${guide.id}">
-          <div class="p-6 flex flex-col h-full justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="badge badge-outline text-xs">${guide.category}</span>
-                <span class="badge ${levelBadgeClass} text-xs">${guide.level}</span>
-              </div>
+        <article class="guide-card p-6 flex flex-col justify-between" data-id="${guide.id}">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="badge badge-outline text-xs">${guide.category}</span>
+              <span class="badge ${levelBadgeClass} text-xs">${guide.level}</span>
+            </div>
 
-              <!-- Microcontroller & Motor Driver Badges -->
-              <div class="flex flex-wrap items-center gap-1.5 mb-3 font-mono text-[11px]">
-                <span class="px-2 py-0.5 rounded bg-zinc-800/80 border border-zinc-700/60 text-zinc-300">
-                  ${guide.board || 'Arduino Uno'}
-                </span>
-                <span class="px-2 py-0.5 rounded bg-zinc-800/80 border border-zinc-700/60 text-zinc-300">
-                  ${guide.driver || 'L298N'}
-                </span>
+            <!-- Microcontroller & Motor Driver Badges -->
+            <div class="flex flex-wrap items-center gap-1.5 mb-3 font-mono text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700">
+                ${guide.board || 'Arduino Uno'}
+              </span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700">
+                ${guide.driver || 'L298N'}
+              </span>
+            </div>
+            
+            <h3 class="guide-card-title">${guide.title}</h3>
+            <p class="guide-card-desc">${guide.shortDescription}</p>
+            
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${(guide.tags || []).slice(0, 4).map(t => `<span class="text-[11px] px-1.5 py-0.5 rounded bg-slate-50 border border-slate-200 text-slate-600 font-mono">#${t}</span>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <!-- Progress indicator on card -->
+            <div class="mb-3">
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 mb-1.5">
+                <span>${stepsCount} Phased Steps</span>
+                <span class="${percentDone === 100 ? 'text-emerald-600 font-semibold' : 'text-slate-500'}">${percentDone}% Done</span>
               </div>
-              
-              <h3 class="guide-card-title">${guide.title}</h3>
-              <p class="guide-card-desc">${guide.shortDescription}</p>
-              
-              <div class="flex flex-wrap gap-1.5 mb-4">
-                ${(guide.tags || []).slice(0, 4).map(t => `<span class="text-[11px] px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono">#${t}</span>`).join('')}
+              <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-blue-600 h-1.5 rounded-full transition-all duration-300" style="width: ${percentDone}%"></div>
               </div>
             </div>
 
-            <div>
-              <!-- Progress indicator on card -->
-              <div class="mb-3">
-                <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 mb-1.5">
-                  <span>${stepsCount} Phased Steps</span>
-                  <span class="${percentDone === 100 ? 'text-emerald-400 font-medium' : 'text-zinc-400'}">${percentDone}% Done</span>
-                </div>
-                <div class="w-full bg-zinc-800 rounded-full h-1 overflow-hidden">
-                  <div class="bg-[#FF6D1F] h-1 rounded-full transition-all duration-300" style="width: ${percentDone}%"></div>
-                </div>
-              </div>
+            <div class="grid grid-cols-2 gap-2 py-2.5 border-y border-slate-100 text-xs mb-4 font-mono">
+              <div><span class="text-slate-400 block text-[10px]">EST. TIME</span> <span class="font-medium text-slate-800">${guide.time}</span></div>
+              <div><span class="text-slate-400 block text-[10px]">EST. BUDGET</span> <span class="font-bold text-blue-600 text-sm">${formattedPrice}</span></div>
+            </div>
 
-              <div class="grid grid-cols-2 gap-2 py-2.5 border-y border-zinc-800/80 text-xs mb-4 font-mono">
-                <div><span class="text-zinc-500 block text-[10px]">EST. TIME</span> <span class="font-medium text-white">${guide.time}</span></div>
-                <div><span class="text-zinc-500 block text-[10px]">EST. BUDGET</span> <span class="font-bold text-[#FF6D1F] text-sm">${guide.budget}</span></div>
-              </div>
-
-              <div class="flex items-center gap-2">
-                <button class="btn btn-secondary hover:border-[#FF6D1F]/60 flex-1 text-xs font-semibold view-guide-btn" data-id="${guide.id}">
-                  Inspect Blueprint &rarr;
-                </button>
-              </div>
+            <div class="flex items-center gap-2">
+              <button class="btn btn-secondary hover:border-blue-500 hover:text-blue-600 flex-1 text-xs font-semibold view-guide-btn" data-id="${guide.id}">
+                Inspect Blueprint &rarr;
+              </button>
             </div>
           </div>
         </article>
@@ -508,12 +807,21 @@ class RoboForgeApp {
     });
   }
 
-  openGuideModal(guideId) {
+  openGuideModal(guideId, pushState = true) {
     const guide = this.guides.find(g => g.id === guideId);
     if (!guide) return;
     this.currentGuide = guide;
     this.activeStepIndex = 0;
     this.wizardMode = false;
+
+    if (pushState) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('guide', guideId);
+        window.history.pushState({ guideId }, '', url.toString());
+        document.title = `${guide.title} — RoboBuilds (robobuilds.in)`;
+      } catch (e) {}
+    }
 
     const modal = document.getElementById('guide-detail-modal');
     const content = document.getElementById('guide-modal-content');
@@ -555,7 +863,7 @@ class RoboForgeApp {
           </div>
           <div>
             <span class="text-zinc-500 block text-[11px]">BUDGET</span>
-            <span class="font-medium text-white">${guide.budget}</span>
+            <span id="modal-guide-budget" class="font-medium text-white">${this.formatPrice(guide.budget)}</span>
           </div>
           <div>
             <span class="text-zinc-500 block text-[11px]">BOARD</span>
@@ -730,6 +1038,11 @@ class RoboForgeApp {
               const stepKey = `${guide.id}-step-${s.stepNumber}`;
               const isStepDone = !!this.completedSteps[stepKey];
               const stepSchematic = window.StepSchematicsManager ? window.StepSchematicsManager.getSchematic(guide.id, s.stepNumber) : null;
+              const schematicTitle = stepSchematic ? stepSchematic.title.replace(/^Step \d+:\s*/, '') : `Step ${s.stepNumber} Schematic Diagram`;
+              const schematicDesc = stepSchematic ? stepSchematic.description : `Hardware wiring blueprint for Step ${s.stepNumber}.`;
+              const defaultImagePath = `assets/schematics/${guide.id}-step-${s.stepNumber}.png`;
+              const savedPreview = localStorage.getItem(`robobuilds_schematic_${guide.id}_${s.stepNumber}`);
+              const imageSrc = savedPreview || (s.schematicImage || s.image || defaultImagePath);
               return `
                 <div class="guide-step-card p-6 sm:p-7 rounded-2xl bg-zinc-900/40 border ${isStepDone ? 'border-emerald-500/50' : 'border-zinc-800'} relative transition-all" id="step-card-${idx}" data-index="${idx}">
                   <!-- Step Card Header -->
@@ -749,11 +1062,9 @@ class RoboForgeApp {
                     </div>
 
                     <div class="flex items-center gap-2 shrink-0">
-                      ${stepSchematic ? `
-                        <button class="btn btn-secondary text-xs toggle-step-schematic-btn shrink-0" data-idx="${idx}">
-                          Toggle Blueprint
-                        </button>
-                      ` : ''}
+                      <button class="btn btn-secondary text-xs toggle-step-schematic-btn shrink-0" data-idx="${idx}">
+                        Toggle Blueprint
+                      </button>
                       <button class="btn ${isStepDone ? 'btn-secondary text-emerald-400 border-emerald-500/40 bg-emerald-950/30 font-medium' : 'btn-secondary text-zinc-300 hover:border-zinc-700'} text-xs toggle-step-btn shrink-0" data-guide="${guide.id}" data-step="${s.stepNumber}">
                         ${isStepDone ? '✓ Step Completed' : 'Mark Step as Done ✓'}
                       </button>
@@ -770,95 +1081,133 @@ class RoboForgeApp {
                     </div>
                   </div>
 
-                  <!-- Step Visual Schematic & Pinout Blueprint Card -->
-                  ${stepSchematic ? `
-                    <div class="step-schematic-wrapper rounded-xl bg-zinc-950 border border-zinc-800 overflow-hidden mb-6" id="step-schematic-${idx}">
-                      <div class="bg-zinc-900/60 px-4 sm:px-5 py-3 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <div class="flex items-center gap-2.5">
-                          <div class="w-6 h-6 rounded bg-zinc-800 text-zinc-300 flex items-center justify-center font-mono text-[10px] font-bold border border-zinc-700">
-                            0${s.stepNumber}
-                          </div>
-                          <div>
-                            <h5 class="text-xs sm:text-sm font-mono font-medium text-zinc-200 flex items-center gap-2">
-                              <span>STEP ${s.stepNumber} BLUEPRINT:</span>
-                              <span class="text-white font-sans">${stepSchematic.title.replace(/^Step \d+:\s*/, '')}</span>
-                            </h5>
-                            <p class="text-[11px] text-zinc-400 font-sans">${stepSchematic.description}</p>
-                          </div>
+                  <!-- Step Visual Schematic Image & Placeholder Card -->
+                  <div class="step-schematic-wrapper rounded-xl bg-zinc-950 border border-zinc-800 overflow-hidden mb-6" id="step-schematic-${idx}">
+                    <div class="bg-zinc-900/60 px-4 sm:px-5 py-3 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      <div class="flex items-center gap-2.5">
+                        <div class="w-6 h-6 rounded bg-zinc-800 text-cyan-400 flex items-center justify-center font-mono text-[10px] font-bold border border-zinc-700">
+                          0${s.stepNumber}
                         </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                          <button type="button" class="inspect-step-schematic-btn px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-[11px] font-mono text-zinc-200 hover:text-white border border-zinc-700 transition-colors flex items-center gap-1.5 font-medium shadow-sm" data-guide="${guide.id}" data-step="${s.stepNumber}" title="Open Fullscreen Hardware Pinout &amp; Wire Isolation Inspector">
-                            Inspect &amp; Zoom
-                          </button>
-                          <button type="button" class="px-2 py-1 rounded bg-zinc-900 hover:bg-zinc-800 text-[11px] font-mono text-zinc-400 hover:text-white transition-colors toggle-schematic-collapse-btn" data-target="schematic-body-${idx}">
-                            Collapse ▴
-                          </button>
+                        <div>
+                          <h5 class="text-xs sm:text-sm font-mono font-medium text-zinc-200 flex items-center gap-2">
+                            <span>STEP ${s.stepNumber} SCHEMATIC:</span>
+                            <span class="text-white font-sans">${schematicTitle}</span>
+                          </h5>
+                          <p class="text-[11px] text-zinc-400 font-sans">${schematicDesc}</p>
                         </div>
                       </div>
-
-                      <div class="schematic-body p-4 sm:p-5 space-y-4" id="schematic-body-${idx}">
-                        <!-- Vectorized SVG Diagram Container -->
-                        <div class="schematic-svg-container rounded-xl overflow-hidden border border-zinc-800 bg-[#09090b] p-1.5 relative group hover:border-zinc-700 transition-colors" data-guide="${guide.id}" data-step="${s.stepNumber}" data-step-idx="${idx}">
-                          <div class="absolute top-3 right-3 opacity-80 group-hover:opacity-100 transition-opacity z-10 flex items-center gap-2">
-                            <span class="schematic-hint-badge text-[10px] font-mono px-2.5 py-1 rounded shadow-sm flex items-center gap-1 pointer-events-none font-medium">
-                              Click any wire to highlight
-                            </span>
-                            <button type="button" class="inspect-step-schematic-btn px-2 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-cyan-300 text-[10px] font-mono border border-cyan-500/40 shadow transition-colors flex items-center gap-1" data-guide="${guide.id}" data-step="${s.stepNumber}" title="Open Fullscreen Hardware Inspector">
-                              ⛶ Fullscreen
-                            </button>
-                          </div>
-                          <!-- Interactive Active Wire Indicator Banner -->
-                          <div class="active-wire-callout-banner hidden px-4 py-2.5 bg-zinc-900/95 border-b border-cyan-500/40 text-xs font-mono flex items-center justify-between gap-3 text-cyan-200" id="active-wire-banner-${idx}">
-                          </div>
-                          <div class="svg-viewport-wrapper">
-                            ${stepSchematic.svg}
-                          </div>
-                        </div>
-
-                        <!-- Wire-by-Wire Connection Table -->
-                        ${stepSchematic.connections && stepSchematic.connections.length > 0 ? `
-                          <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
-                            <div class="bg-zinc-950/70 px-4 py-2 border-b border-zinc-800 flex items-center justify-between text-xs font-mono">
-                              <span class="text-zinc-300 font-medium">
-                                STEP ${s.stepNumber} PINOUT &amp; CONNECTION DIRECTORY
-                              </span>
-                              <span class="text-zinc-500 text-[11px]">${stepSchematic.connections.length} Wire Paths</span>
-                            </div>
-                            <div class="overflow-x-auto">
-                              <table class="w-full text-xs font-mono text-left">
-                                <thead>
-                                  <tr class="text-[11px] text-zinc-500 bg-zinc-950/40 border-b border-zinc-800 uppercase tracking-wider">
-                                    <th class="py-2.5 px-3.5 w-10 text-center">Wire</th>
-                                    <th class="py-2.5 px-3.5">Source / Origin</th>
-                                    <th class="py-2.5 px-3.5">Destination / Pin</th>
-                                    <th class="py-2.5 px-3.5">Signal Role / Practical Guidance</th>
-                                  </tr>
-                                </thead>
-                                <tbody class="divide-y divide-zinc-800">
-                                  ${stepSchematic.connections.map((c, cIdx) => `
-                                    <tr class="hover:bg-zinc-800/30 transition-colors cursor-pointer schematic-table-row" data-guide="${guide.id}" data-step="${s.stepNumber}" data-wire-idx="${cIdx}" title="Click to inspect this wire on diagram">
-                                      <td class="py-2.5 px-3.5 text-center">
-                                        <span class="inline-block w-3 h-3 rounded-full border border-white/20 shadow-sm" style="background-color: ${c.color};" title="Wire Color: ${c.color}"></span>
-                                      </td>
-                                      <td class="py-2.5 px-3.5 text-cyan-300 font-medium whitespace-nowrap">
-                                        ${c.from}
-                                      </td>
-                                      <td class="py-2.5 px-3.5 text-emerald-300 font-medium whitespace-nowrap">
-                                        <span class="text-zinc-500 font-normal mr-1">&rarr;</span>${c.to}
-                                      </td>
-                                      <td class="py-2.5 px-3.5 text-zinc-300 font-sans text-xs">
-                                        ${c.note}
-                                      </td>
-                                    </tr>
-                                  `).join('')}
-                                </tbody>
-                              </table>
-                            </div>
-                          </div>
-                        ` : ''}
+                      <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" class="inspect-step-schematic-btn px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-[11px] font-mono text-zinc-200 hover:text-white border border-zinc-700 transition-colors flex items-center gap-1.5 font-medium shadow-sm" data-guide="${guide.id}" data-step="${s.stepNumber}" data-idx="${idx}" title="Open Fullscreen Hardware Inspector">
+                          ⛶ Fullscreen / Zoom
+                        </button>
+                        <button type="button" class="px-2 py-1 rounded bg-zinc-900 hover:bg-zinc-800 text-[11px] font-mono text-zinc-400 hover:text-white transition-colors toggle-schematic-collapse-btn" data-target="schematic-body-${idx}">
+                          Collapse ▴
+                        </button>
                       </div>
                     </div>
-                  ` : ''}
+
+                    <div class="schematic-body p-4 sm:p-5 space-y-4" id="schematic-body-${idx}">
+                      <!-- Image & Placeholder Container -->
+                      <div class="schematic-image-container rounded-xl overflow-hidden border border-zinc-800/80 bg-[#09090b] relative transition-colors" data-guide="${guide.id}" data-step="${s.stepNumber}" data-step-idx="${idx}">
+                        
+                        <!-- Actual Image (displays when image file exists or is selected) -->
+                        <img src="${imageSrc}"
+                             alt="Step ${s.stepNumber} Schematic Diagram"
+                             class="step-schematic-img w-full max-h-[520px] object-contain rounded-xl bg-zinc-950 p-2 ${savedPreview ? '' : 'hidden'} transition-all cursor-pointer hover:opacity-95"
+                             data-guide="${guide.id}"
+                             data-step="${s.stepNumber}"
+                             data-idx="${idx}"
+                             onload="window.app && window.app.onSchematicImageLoaded(this)"
+                             onerror="window.app && window.app.onSchematicImageError(this)" />
+
+                        <!-- High-Tech Blueprint Placeholder -->
+                        <div class="schematic-placeholder-box p-8 sm:p-10 text-center rounded-xl border-2 border-dashed border-zinc-700/80 hover:border-cyan-500/80 bg-zinc-950/70 transition-all group/ph relative ${savedPreview ? 'hidden' : ''}">
+                          <div class="absolute inset-0 opacity-5 pointer-events-none bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                          
+                          <div class="relative z-10 flex flex-col items-center justify-center max-w-lg mx-auto">
+                            <div class="w-14 h-14 rounded-2xl bg-zinc-900/90 border border-zinc-700/80 flex items-center justify-center text-cyan-400 mb-3 shadow-inner group-hover/ph:border-cyan-400/60 group-hover/ph:scale-105 transition-all">
+                              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                              </svg>
+                            </div>
+
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 font-mono text-[11px] uppercase tracking-wider mb-2 font-medium">
+                              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                              SCHEMATIC IMAGE PLACEHOLDER
+                            </span>
+
+                            <h4 class="text-base sm:text-lg font-bold text-white tracking-tight mb-1">
+                              Step ${s.stepNumber} Wiring &amp; Circuit Diagram
+                            </h4>
+                            <p class="text-xs text-zinc-400 mb-3 leading-relaxed">
+                              Add your schematic image here (PNG / JPG / WebP).
+                            </p>
+
+                            <div class="p-2 px-3.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-zinc-300 mb-3.5 flex items-center gap-2 select-all max-w-full overflow-hidden text-ellipsis">
+                              <span class="text-zinc-500 font-bold shrink-0">DROP AT:</span>
+                              <code class="text-cyan-400 truncate">assets/schematics/${guide.id}-step-${s.stepNumber}.png</code>
+                            </div>
+
+                            <label class="btn btn-secondary text-xs cursor-pointer inline-flex items-center gap-2 hover:border-cyan-500/60 transition-colors shadow-sm">
+                              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                              </svg>
+                              <span>Upload / Preview Image</span>
+                              <input type="file" accept="image/*" class="schematic-file-input hidden" data-guide="${guide.id}" data-step="${s.stepNumber}" data-idx="${idx}" />
+                            </label>
+                          </div>
+                        </div>
+
+                      </div>
+
+                      <!-- Connection Pinout Table (Reference) -->
+                      ${stepSchematic && stepSchematic.connections && stepSchematic.connections.length > 0 ? `
+                        <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 overflow-hidden">
+                          <div class="bg-zinc-950/70 px-4 py-2 border-b border-zinc-800 flex items-center justify-between text-xs font-mono">
+                            <span class="text-zinc-300 font-medium">
+                              STEP ${s.stepNumber} PINOUT &amp; WIRE CONNECTION REFERENCE
+                            </span>
+                            <span class="text-zinc-500 text-[11px]">${stepSchematic.connections.length} Wire Paths</span>
+                          </div>
+                          <div class="overflow-x-auto">
+                            <table class="w-full text-xs font-mono text-left">
+                              <thead>
+                                <tr class="text-[11px] text-zinc-500 bg-zinc-950/40 border-b border-zinc-800 uppercase tracking-wider">
+                                  <th class="py-2 px-3 w-8 text-center">Wire</th>
+                                  <th class="py-2 px-3">Source / Origin</th>
+                                  <th class="py-2 px-3">Destination / Pin</th>
+                                  <th class="py-2 px-3">Signal Role / Note</th>
+                                </tr>
+                              </thead>
+                              <tbody class="divide-y divide-zinc-800">
+                                ${stepSchematic.connections.map(c => `
+                                  <tr class="hover:bg-zinc-800/30 transition-colors">
+                                    <td class="py-2 px-3 text-center">
+                                      <span class="inline-block w-2.5 h-2.5 rounded-full border border-white/20 shadow-sm" style="background-color: ${c.color};"></span>
+                                    </td>
+                                    <td class="py-2 px-3 text-cyan-300 font-medium whitespace-nowrap">
+                                      ${c.from}
+                                    </td>
+                                    <td class="py-2 px-3 text-emerald-300 font-medium whitespace-nowrap">
+                                      <span class="text-zinc-500 font-normal mr-1">&rarr;</span>${c.to}
+                                    </td>
+                                    <td class="py-2 px-3 text-zinc-300 font-sans text-xs">
+                                      ${c.note}
+                                    </td>
+                                  </tr>
+                                `).join('')}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      ` : ''}
+
+                    </div>
+                  </div>
 
                   <!-- Micro-Checklist Action Items -->
                   ${s.checklist && s.checklist.length > 0 ? `
@@ -1180,49 +1529,44 @@ class RoboForgeApp {
         e.stopPropagation();
         const gId = btn.dataset.guide;
         const stepNum = parseInt(btn.dataset.step, 10);
-        const card = btn.closest('.guide-step-card');
-        const stepIdx = card ? parseInt(card.dataset.index, 10) : 0;
-        const activeWire = (this.currentActiveWireByStep && this.currentActiveWireByStep[stepIdx] !== undefined)
-          ? this.currentActiveWireByStep[stepIdx]
-          : -1;
-        this.openSchematicInspector(gId, stepNum, activeWire);
+        this.openSchematicInspector(gId, stepNum);
       });
     });
 
-    // Wire-by-wire interactive clicking directly on the inline step SVG
-    container.querySelectorAll('.schematic-svg-container').forEach(svgBox => {
-      const gId = svgBox.dataset.guide;
-      const stepNum = parseInt(svgBox.dataset.step, 10);
-      const card = svgBox.closest('.guide-step-card');
-      const stepIdx = card ? parseInt(card.dataset.index, 10) : (parseInt(svgBox.dataset.stepIdx, 10) || 0);
-
-      const wires = svgBox.querySelectorAll('.circuit-interactive-wire');
-      wires.forEach((wireG, wIdx) => {
-        wireG.style.cursor = 'pointer';
-        wireG.addEventListener('click', (e) => {
-          e.stopPropagation();
-          this.highlightInlineStepWire(gId, stepNum, stepIdx, wIdx);
-        });
-      });
-
-      // Background click on the schematic resets/clears active wire highlight
-      svgBox.addEventListener('click', (e) => {
-        if (!e.target.closest('.circuit-interactive-wire') && !e.target.closest('button')) {
-          this.clearInlineStepWireHighlight(stepIdx);
-        }
+    // Schematic Image File Input (instant local preview & persistence)
+    container.querySelectorAll('.schematic-file-input').forEach(input => {
+      input.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const gId = input.dataset.guide;
+        const stepNum = input.dataset.step;
+        const reader = new FileReader();
+        reader.onload = (re) => {
+          const dataUrl = re.target.result;
+          try {
+            localStorage.setItem(`robobuilds_schematic_${gId}_${stepNum}`, dataUrl);
+          } catch(err) {}
+          const parent = input.closest('.schematic-image-container');
+          if (parent) {
+            const img = parent.querySelector('.step-schematic-img');
+            const ph = parent.querySelector('.schematic-placeholder-box');
+            if (img) {
+              img.src = dataUrl;
+              img.classList.remove('hidden');
+            }
+            if (ph) ph.classList.add('hidden');
+          }
+        };
+        reader.readAsDataURL(file);
       });
     });
 
-    // Interactive connection directory table rows
-    container.querySelectorAll('.schematic-table-row').forEach(row => {
-      row.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const gId = row.dataset.guide;
-        const stepNum = parseInt(row.dataset.step, 10);
-        const card = row.closest('.guide-step-card');
-        const stepIdx = card ? parseInt(card.dataset.index, 10) : 0;
-        const wireIdx = parseInt(row.dataset.wireIdx, 10);
-        this.highlightInlineStepWire(gId, stepNum, stepIdx, wireIdx);
+    // Clicking image opens the inspector lightbox
+    container.querySelectorAll('.step-schematic-img').forEach(img => {
+      img.addEventListener('click', () => {
+        const gId = img.dataset.guide;
+        const stepNum = parseInt(img.dataset.step, 10);
+        this.openSchematicInspector(gId, stepNum);
       });
     });
 
@@ -1298,14 +1642,29 @@ class RoboForgeApp {
   updateStats() {
     const totalEl = document.getElementById('stat-total-guides');
     if (totalEl) totalEl.textContent = this.guides ? this.guides.length : 41;
+    const diffAllEl = document.getElementById('diff-count-all');
+    if (diffAllEl) diffAllEl.textContent = this.guides ? this.guides.length : 41;
   }
 
-  closeGuideModal() {
+  closeGuideModal(pushState = true) {
     const modal = document.getElementById('guide-detail-modal');
     if (!modal) return;
     modal.classList.add('hidden');
     document.body.style.overflow = '';
     this.currentGuide = null;
+
+    if (pushState) {
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('guide')) {
+          url.searchParams.delete('guide');
+          const cleanSearch = url.searchParams.toString() ? `?${url.searchParams.toString()}` : '';
+          const cleanUrl = url.pathname + cleanSearch + (url.hash || '');
+          window.history.pushState({}, '', cleanUrl);
+          document.title = 'RoboBuilds (robobuilds.in) — Step-by-Step Robotics Guides, Wiring & Code';
+        }
+      } catch (e) {}
+    }
   }
 
   highlightKeyTerms(text) {
@@ -1518,16 +1877,26 @@ class RoboForgeApp {
     }
   }
 
-  openSchematicInspector(guideId, stepNumber, targetWireIdx) {
+  onSchematicImageLoaded(img) {
+    if (!img) return;
+    img.classList.remove('hidden');
+    const ph = img.parentElement ? img.parentElement.querySelector('.schematic-placeholder-box') : null;
+    if (ph) ph.classList.add('hidden');
+  }
+
+  onSchematicImageError(img) {
+    if (!img) return;
+    img.classList.add('hidden');
+    const ph = img.parentElement ? img.parentElement.querySelector('.schematic-placeholder-box') : null;
+    if (ph) ph.classList.remove('hidden');
+  }
+
+  openSchematicInspector(guideId, stepNumber) {
     const modal = document.getElementById('schematic-inspector-modal');
     if (!modal) return;
 
     const schematic = window.StepSchematicsManager ? window.StepSchematicsManager.getSchematic(guideId, stepNumber) : null;
-    if (!schematic) return;
-
     this.inspectorCurrentScale = 1.0;
-    this.inspectorSelectedWire = (targetWireIdx !== undefined && targetWireIdx !== null) ? targetWireIdx : -1;
-    this.inspectorSchematic = schematic;
 
     const titleEl = document.getElementById('inspector-title');
     const subtitleEl = document.getElementById('inspector-subtitle');
@@ -1537,201 +1906,66 @@ class RoboForgeApp {
     const instructionText = document.getElementById('inspector-instruction-text');
     const zoomLevelEl = document.getElementById('inspector-zoom-level');
 
-    if (titleEl) titleEl.textContent = schematic.title;
-    if (subtitleEl) subtitleEl.textContent = schematic.description;
-    if (svgContainer) {
-      svgContainer.innerHTML = schematic.svg;
-      svgContainer.style.transform = 'scale(1)';
-      svgContainer.style.transformOrigin = 'top left';
-    }
+    const title = schematic ? schematic.title : `Step ${stepNumber} Schematic`;
+    const desc = schematic ? schematic.description : `Hardware wiring blueprint for Step ${stepNumber}.`;
+
+    if (titleEl) titleEl.textContent = title;
+    if (subtitleEl) subtitleEl.textContent = desc;
     if (zoomLevelEl) zoomLevelEl.textContent = '100%';
 
-    const connections = schematic.connections || [];
-    if (countEl) countEl.textContent = `${connections.length} Physical Connections`;
+    const savedPreview = localStorage.getItem(`robobuilds_schematic_${guideId}_${stepNumber}`);
+    const defaultImagePath = `assets/schematics/${guideId}-step-${stepNumber}.png`;
+    const imageSrc = savedPreview || (schematic && schematic.image ? schematic.image : defaultImagePath);
 
+    if (svgContainer) {
+      svgContainer.style.transform = 'scale(1)';
+      svgContainer.style.transformOrigin = 'top left';
+      svgContainer.innerHTML = `
+        <div class="flex items-center justify-center min-h-[380px] p-4 text-center">
+          <img src="${imageSrc}"
+               alt="${title}"
+               class="max-w-full max-h-[60vh] object-contain rounded-xl shadow-lg ${savedPreview ? '' : 'hidden'}"
+               id="inspector-main-img"
+               onload="this.classList.remove('hidden'); const p = document.getElementById('inspector-ph-box'); if(p) p.classList.add('hidden');"
+               onerror="this.classList.add('hidden'); const p = document.getElementById('inspector-ph-box'); if(p) p.classList.remove('hidden');" />
+          <div id="inspector-ph-box" class="p-8 sm:p-12 text-center rounded-xl border-2 border-dashed border-zinc-700/80 bg-zinc-950/70 w-full max-w-lg mx-auto ${savedPreview ? 'hidden' : ''}">
+            <div class="w-14 h-14 rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-cyan-400 mx-auto mb-3">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 font-mono text-[11px] uppercase mb-2">
+              Schematic Image Lightbox
+            </span>
+            <h4 class="text-lg font-bold text-white mb-1.5">${title}</h4>
+            <p class="text-xs text-zinc-400 mb-4">${desc}</p>
+            <div class="p-2 px-3 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-cyan-400 mb-4">
+              assets/schematics/${guideId}-step-${stepNumber}.png
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const connections = (schematic && schematic.connections) ? schematic.connections : [];
+    if (countEl) countEl.textContent = `${connections.length} Physical Connections`;
     if (pillsContainer) {
       if (connections.length === 0) {
-        pillsContainer.innerHTML = `<span class="text-xs text-slate-400">Mechanical assembly phase &bull; No active jumper wires in this step.</span>`;
-        if (instructionText) {
-          instructionText.innerHTML = `<strong>Mechanical Assembly:</strong> Secure components firmly using M3 screws and brass standoffs as illustrated in the blueprint above.<br><span class="text-amber-300 font-bold mt-1 block">यांत्रिक असेंबली: स्क्रू और स्टैंडऑफ़ से सभी पार्ट्स को सही अलाइनमेंट में कसें।</span>`;
-        }
+        pillsContainer.innerHTML = `<span class="text-xs text-slate-400 font-mono">No specific wire paths recorded for this step.</span>`;
       } else {
-        let pillsHtml = `
-          <button type="button" class="inspector-wire-pill px-2.5 py-1 rounded-md border border-cyan-400 bg-cyan-500/20 text-cyan-300 font-bold hover:bg-cyan-500/30 transition-all flex items-center gap-1.5" data-wire-idx="-1">
-            <span>✨ Show All Wires</span>
-          </button>
-        `;
-
-        connections.forEach((conn, cIdx) => {
-          pillsHtml += `
-            <button type="button" class="inspector-wire-pill px-2.5 py-1 rounded-md border border-slate-700 bg-slate-800/80 text-slate-200 hover:border-cyan-400 hover:text-white transition-all flex items-center gap-1.5" data-wire-idx="${cIdx}">
-              <span class="w-2.5 h-2.5 rounded-full inline-block shrink-0 shadow-sm" style="background-color: ${conn.color};"></span>
-              <span>${this.escapeHtml(conn.from)} &rarr; ${this.escapeHtml(conn.to)}</span>
-            </button>
-          `;
-        });
-
-        pillsContainer.innerHTML = pillsHtml;
-
-        // Wire click handler inside pills with toggle behavior
-        pillsContainer.querySelectorAll('.inspector-wire-pill').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            const idx = parseInt(btn.dataset.wireIdx, 10);
-            const target = (this.inspectorSelectedWire === idx) ? -1 : idx;
-            this.inspectorSelectedWire = target;
-            this.isolateInspectorWire(target, connections, svgContainer, pillsContainer, instructionText);
-          });
-        });
+        pillsContainer.innerHTML = connections.map(conn => `
+          <span class="px-2.5 py-1 rounded-md border border-slate-700 bg-slate-800/80 text-slate-200 text-xs font-mono flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full inline-block shrink-0 shadow-sm" style="background-color: ${conn.color};"></span>
+            <span>${conn.from} &rarr; ${conn.to}</span>
+          </span>
+        `).join('');
       }
     }
 
-    // Interactive clicks on the SVG wires themselves inside modal!
-    if (svgContainer) {
-      const svgWires = svgContainer.querySelectorAll('.circuit-interactive-wire');
-      svgWires.forEach((wireG, wIdx) => {
-        wireG.style.cursor = 'pointer';
-        wireG.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const target = (this.inspectorSelectedWire === wIdx) ? -1 : wIdx;
-          this.inspectorSelectedWire = target;
-          this.isolateInspectorWire(target, connections, svgContainer, pillsContainer, instructionText);
-        });
-      });
-
-      // Background click in modal resets to show all wires
-      svgContainer.addEventListener('click', (e) => {
-        if (!e.target.closest('.circuit-interactive-wire')) {
-          this.inspectorSelectedWire = -1;
-          this.isolateInspectorWire(-1, connections, svgContainer, pillsContainer, instructionText);
-        }
-      });
-    }
-
-    // If a specific wire was pre-selected, isolate it immediately
-    if (this.inspectorSelectedWire >= 0 && connections.length > 0) {
-      this.isolateInspectorWire(this.inspectorSelectedWire, connections, svgContainer, pillsContainer, instructionText);
-    } else if (connections.length > 0 && instructionText) {
-      instructionText.innerHTML = `Click any wire above or inside the diagram to isolate its exact circuit path and view pin-by-pin guidance.<br><span class="text-cyan-300 text-xs block mt-1">ऊपर किसी भी वायर बटन पर या डायग्राम में वायर पर क्लिक करके सर्किट पाथ और पिन कनेक्शन डिटेल्स देखें।</span>`;
+    if (instructionText) {
+      instructionText.innerHTML = `<strong>Hardware Schematic Inspection:</strong> Use the zoom controls above to inspect pinouts in high resolution.`;
     }
 
     modal.classList.remove('hidden');
     modal.style.zIndex = '9999';
-  }
-
-  isolateInspectorWire(wireIdx, connections, svgContainer, pillsContainer, instructionText) {
-    if (!svgContainer) return;
-    const svgWires = svgContainer.querySelectorAll('.circuit-interactive-wire');
-
-    // Update pill active classes
-    if (pillsContainer) {
-      pillsContainer.querySelectorAll('.inspector-wire-pill').forEach(p => {
-        const pIdx = parseInt(p.dataset.wireIdx, 10);
-        if (pIdx === wireIdx) {
-          p.className = 'inspector-wire-pill px-2.5 py-1 rounded-md border border-cyan-400 bg-cyan-500/30 text-white font-bold ring-1 ring-cyan-400 transition-all flex items-center gap-1.5 shadow-md shadow-cyan-500/20';
-        } else {
-          p.className = 'inspector-wire-pill px-2.5 py-1 rounded-md border border-slate-700 bg-slate-800/80 text-slate-300 hover:border-slate-500 transition-all flex items-center gap-1.5 opacity-70';
-        }
-      });
-    }
-
-    if (wireIdx === -1 || wireIdx >= connections.length) {
-      // Show all wires
-      svgWires.forEach(w => {
-        w.style.opacity = '1';
-        w.style.filter = '';
-        w.classList.remove('is-wire-active', 'is-wire-dimmed');
-        const corePath = w.querySelector('.wire-core-path') || (w.querySelectorAll('path').length > 1 ? w.querySelectorAll('path')[w.querySelectorAll('path').length - 1] : w.querySelector('path'));
-        const glowPath = w.querySelector('.wire-glow-path') || w.querySelector('path');
-        if (corePath) corePath.style.strokeWidth = '2.6px';
-        if (glowPath) {
-          glowPath.style.strokeWidth = '6.5px';
-          glowPath.style.strokeOpacity = '0.22';
-        }
-      });
-      if (instructionText) {
-        instructionText.innerHTML = `Showing all ${connections.length} circuit connections. Click an individual wire to inspect pinout.<br><span class="text-cyan-300 text-xs block mt-1">सभी कनेक्शन दिखाए जा रहे हैं। पिन डिटेल्स देखने के लिए किसी भी वायर पर क्लिक करें।</span>`;
-      }
-      return;
-    }
-
-    // Isolate selected wire
-    const conn = connections[wireIdx];
-    const wireColor = conn.color || '#06b6d4';
-    svgWires.forEach((w, idx) => {
-      const corePath = w.querySelector('.wire-core-path') || (w.querySelectorAll('path').length > 1 ? w.querySelectorAll('path')[w.querySelectorAll('path').length - 1] : w.querySelector('path'));
-      const glowPath = w.querySelector('.wire-glow-path') || w.querySelector('path');
-
-      if (idx === wireIdx) {
-        w.style.opacity = '1';
-        w.style.setProperty('--wire-glow-color', wireColor);
-        w.style.filter = `drop-shadow(0 0 12px ${wireColor}) drop-shadow(0 0 24px ${wireColor})`;
-        w.classList.add('is-wire-active');
-        w.classList.remove('is-wire-dimmed');
-        if (corePath) corePath.style.strokeWidth = '4.8px';
-        if (glowPath) {
-          glowPath.style.strokeWidth = '16px';
-          glowPath.style.strokeOpacity = '0.75';
-        }
-        if (w.parentNode) w.parentNode.appendChild(w); // bring to front
-      } else {
-        w.style.opacity = '0.15';
-        w.style.filter = '';
-        w.classList.remove('is-wire-active');
-        w.classList.add('is-wire-dimmed');
-        if (corePath) corePath.style.strokeWidth = '2.6px';
-        if (glowPath) {
-          glowPath.style.strokeWidth = '6.5px';
-          glowPath.style.strokeOpacity = '0.22';
-        }
-      }
-    });
-
-    // Generate bilingual English + Hindi guidance
-    const hindiGuidance = this.generateHindiWireGuidance(conn);
-    if (instructionText) {
-      instructionText.innerHTML = `
-        <div class="flex items-center gap-2 mb-1.5">
-          <span class="w-3 h-3 rounded-full shrink-0 shadow-sm" style="background-color: ${conn.color};"></span>
-          <span class="font-mono font-bold text-cyan-300 text-sm">${this.escapeHtml(conn.from)} &rarr; ${this.escapeHtml(conn.to)}</span>
-        </div>
-        <div class="text-slate-100 mb-1.5 leading-relaxed">${this.escapeHtml(conn.note)}</div>
-        <div class="p-2.5 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-cyan-200 text-xs">
-          <span class="text-amber-300 font-bold font-sans">🇮🇳 हिंदी निर्देश:</span> ${hindiGuidance}
-        </div>
-      `;
-    }
-  }
-
-  generateHindiWireGuidance(conn) {
-    const from = (conn.from || '').toLowerCase();
-    const to = (conn.to || '').toLowerCase();
-    const note = (conn.note || '').toLowerCase();
-
-    if (from.includes('gnd') || to.includes('gnd') || note.includes('ground')) {
-      return `यह कॉमन ग्राउंड (0V) वायर है। इसे सही GND पिन में मजबूती से लगाएं ताकि दोनों सर्किट्स का वोल्टेज रेफरेंस सेम रहे।`;
-    }
-    if (from.includes('5v') || to.includes('5v') || from.includes('vcc') || to.includes('vcc') || note.includes('5v')) {
-      return `यह +5V लॉजिक पावर वायर है। इसे बोर्ड के 5V पिन से कनेक्ट करें। शॉर्ट सर्किट से बचने के लिए बैटरी डिस्कनेक्ट करके लगाएं।`;
-    }
-    if (from.includes('12v') || to.includes('12v') || from.includes('vin') || to.includes('vin') || note.includes('battery') || note.includes('7.4v')) {
-      return `यह हाई-करंट मोटर पावर वायर है। मोटर ड्राइवर के पावर टर्मिनल में टाइट स्क्रू करें और (+) पॉजिटिव व (-) नेगेटिव पोलैरिटी का ध्यान रखें।`;
-    }
-    if (from.includes('pwm') || to.includes('pwm') || from.includes('en') || to.includes('en') || note.includes('speed')) {
-      return `यह PWM स्पीड कंट्रोल लाइन है। माइक्रोकंट्रोलर के एनालॉग/पल्स पिन से कनेक्ट करें ताकि मोटर/सर्वो की गति को कोड से कंट्रोल किया जा सके।`;
-    }
-    if (from.includes('trig') || to.includes('trig')) {
-      return `यह अल्ट्रासोनिक ट्रिगर (Trig) पल्स वायर है। यह सोनिक पल्स भेजकर दूरी नापने के काम आता है।`;
-    }
-    if (from.includes('echo') || to.includes('echo')) {
-      return `यह अल्ट्रासोनिक इको (Echo) रिटर्न वायर है। बाधा से टकराकर लौटने वाली पल्स को यह पिन रिसीव करता है।`;
-    }
-    if (from.includes('sda') || to.includes('sda') || from.includes('scl') || to.includes('scl') || note.includes('i2c')) {
-      return `यह I2C बस कम्युनिकेशन वायर है (SDA डेटा, SCL क्लॉक)। इसे सही I2C पिन में लगाएं।`;
-    }
-    if (from.includes('motor') || to.includes('motor') || from.includes('out') || to.includes('out')) {
-      return `यह मोटर आउटपुट वायर है। इसे मोटर के टर्मिनलों से स्क्रू द्वारा सुरक्षित कनेक्ट करें।`;
-    }
-    return `इस वायर को ${conn.from} से लेकर ${conn.to} तक ध्यानपूर्वक लगाएं और लूज कनेक्शन से बचें।`;
   }
 
   adjustInspectorZoom(delta) {

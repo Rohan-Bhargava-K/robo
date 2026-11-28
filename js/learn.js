@@ -238,34 +238,62 @@ class RoboLearn {
 
     this.faqData = [
       {
-        question: "How much does it cost to build my first robot in India?",
-        answer: "A standard line follower or obstacle-avoiding rover typically costs between ₹1,800 and ₹3,500 using an Arduino-compatible board, TT gear motors, an L298N or TB6612FNG driver, and sensors. Buying an all-in-one 2WD/4WD acrylic chassis kit online (Amazon India or Robu.in) is often more economical than sourcing individual brackets, and usually includes wheel rims, battery holders, and hardware screws you might otherwise miss."
+            "question": "How do you build an obstacle avoiding robot with Arduino Uno?",
+            "answer": "To build an obstacle-avoiding robot, mount two yellow TT DC gearmotors to a 2WD acrylic chassis with an L298N or TB6612FNG motor driver. Place an HC-SR04 ultrasonic sensor on an SG90 micro-servo at the front. The Arduino sends a 10\u00b5s pulse to the HC-SR04 Trig pin and calculates distance using pulseIn on the Echo pin. If distance < 25 cm, the robot stops, scans left and right with the servo, compares clearance, and turns toward the open path."
       },
       {
-        question: "Do I need to know how to code before starting?",
-        answer: "No. You only need to be able to read and modify existing sketches, not write code from a blank canvas. Every RoboBuilds guide provides verified, fully-commented Arduino and ESP32 code. You will learn by adjusting pin definitions, motor speed values, and sensor threshold integers—which is plenty to complete all beginner and intermediate builds."
+            "question": "Which motor driver is better for Arduino robots: L298N or TB6612FNG?",
+            "answer": "The TB6612FNG is significantly superior to the legacy L298N. TB6612FNG uses high-efficiency MOSFETs with low internal resistance (0.5\u03a9) and virtually zero voltage drop, keeping it cool without a heatsink while supporting 3.3V logic natively. The L298N uses dated bipolar transistors with a 2V-2.5V forward voltage drop, generating heavy heat and wasting battery energy."
       },
       {
-        question: "Which microcontroller board should I start with?",
-        answer: "An Arduino Uno or Arduino Nano is the absolute friendliest starting point: it operates on robust 5V logic, easily survives accidental short circuits, and has millions of tested library examples. Once comfortable, step up to the ESP32 (30-pin) for built-in Wi-Fi and Bluetooth BLE telemetry, keeping in mind that ESP32 runs on 3.3V logic."
+            "question": "Why should you never power DC motors with a 9V rectangular block battery?",
+            "answer": "Standard 9V PP3 alkaline batteries have high internal resistance (1.5\u03a9-2.5\u03a9) and cannot deliver more than 150-200mA of continuous current. DC gearmotors require 500mA-1200mA each during startup and stall. Drawing motor current instantly collapses the 9V battery terminal voltage below 4.5V, causing the Arduino to undergo an immediate brownout reset. Always use two 18650 Li-ion cells (7.4V nominal) instead."
       },
       {
-        question: "Why does my robot reboot or freeze the moment motors start spinning?",
-        answer: "This is the classic 'brownout reset' problem. DC motors demand high inrush current when starting or changing direction, pulling the battery voltage down below the microcontroller's 4.5V threshold. Fix this by: (1) using separate battery rails for logic and motors, (2) joining all ground wires (GND) together, and (3) soldering a 100µF–470µF electrolytic capacitor across the motor driver's VCC and GND terminals."
+            "question": "What is the star common ground rule in robotics?",
+            "answer": "The star common ground rule requires that all ground connections from the battery pack, microcontroller (Arduino/ESP32), motor driver, and sensor arrays converge at a single shared physical ground node (0V reference). Without a common ground, logic control signals lack a voltage reference, causing floating signals, erratic motor triggers, and communication failures."
       },
       {
-        question: "Do I need a soldering iron to build these projects?",
-        answer: "Not for the beginner projects. A solderless half-size breadboard and pre-crimped male-to-male and male-to-female jumper wires will easily complete the Line Follower, Obstacle Avoidance Rover, and Bluetooth RC Car. Soldering only becomes beneficial when building competition-grade mini-sumo bots or compact quadrupeds where vibration-proof connections are essential."
+            "question": "How does a PID line follower robot work compared to a 2-sensor line follower?",
+            "answer": "A 2-sensor line follower uses simple bang-bang binary logic (turn left or turn right), leading to slow, jerky movement and oscillation. A PID line follower uses an array of 5 to 8 infrared sensors (such as the TCRT5000 array) to compute continuous positional error relative to the track centerline, applying Proportional, Integral, and Derivative math to adjust left and right motor PWM speeds smoothly at high velocity."
       },
       {
-        question: "How much time does each build realistically take?",
-        answer: "A first line follower typically takes 2 to 3 hours from unboxing to tracking its first track. A 4WD obstacle rover takes a single relaxed afternoon (around 3 to 4 hours). Advanced builds like the 2-Wheel Self-Balancing Inverted Pendulum Robot require 2 to 3 separate working sessions because PID calibration and center-of-gravity tuning take longer than mechanical assembly."
+            "question": "How many servos can you control with a PCA9685 driver and Arduino?",
+            "answer": "A single PCA9685 breakout board controls up to 16 servos simultaneously using only two I2C microcontroller pins (SDA and SCL / A4 and A5 on Arduino Uno). The PCA9685 features an onboard 25MHz clock and 12-bit hardware PWM generators, allowing the microcontroller to send a single position angle command without wasting CPU cycles manually pulsing servo lines."
       },
       {
-        question: "Can I upgrade or extend a completed build later?",
-        answer: "Absolutely—modularity is the core philosophy of robotics. You can start with an obstacle rover, then splice in optical wheel encoders for exact odometry, add an OLED screen for real-time battery voltage readouts, or drop in an ESP32 camera module for real-time First-Person View (FPV) streaming over your home Wi-Fi."
+            "question": "How do you prevent an Arduino from resetting when motors start spinning?",
+            "answer": "Arduino resets during motor start are caused by brownout voltage dips and inductive brush noise. To fix this: 1) Power motors from a dedicated battery pack (2x 18650 cells) separate from Arduino logic, 2) Connect a 470\u00b5F-1000\u00b5F electrolytic capacitor across the logic power rail, 3) Solder a 0.1\u00b5F ceramic capacitor across motor terminals to suppress high-frequency EMI noise, and 4) Ensure star common grounding."
+      },
+      {
+            "question": "What is the best battery configuration for DIY Arduino and ESP32 robots?",
+            "answer": "The gold standard battery setup is a 2S 18650 Li-ion pack (7.4V nominal, 8.4V fully charged, 2500-3000mAh capacity). The 7.4V rail feeds the motor driver (L298N or TB6612FNG) directly for maximum motor torque, while an efficient step-down buck converter (LM2596 or MP1584) regulates the 7.4V down to a stable 5.0V to power the Arduino Uno or ESP32 logic rail without thermal throttling."
+      },
+      {
+            "question": "How much does it cost to build my first robot in India?",
+            "answer": "A standard line follower or obstacle-avoiding rover typically costs between \u20b91,800 and \u20b93,500 using an Arduino-compatible board, TT gear motors, an L298N or TB6612FNG driver, and sensors. Buying an all-in-one 2WD/4WD acrylic chassis kit online is often more economical than sourcing individual brackets and includes wheel rims, battery holders, and hardware screws."
+      },
+      {
+            "question": "Do I need to know how to code before starting robotics?",
+            "answer": "No. You only need to be able to read and modify existing sketches, not write code from a blank canvas. Every RoboBuilds guide provides verified, fully-commented Arduino and ESP32 code. You will learn by adjusting pin definitions, motor speed values, and sensor threshold integers\u2014which is plenty to complete all beginner and intermediate builds."
+      },
+      {
+            "question": "Which microcontroller board should I start with for robotics?",
+            "answer": "An Arduino Uno or Arduino Nano is the friendliest starting point: it operates on robust 5V logic, easily survives accidental short circuits, and has millions of tested library examples. Once comfortable, step up to the ESP32 (30-pin) for built-in Wi-Fi and Bluetooth BLE telemetry, keeping in mind that ESP32 runs on 3.3V logic."
+      },
+      {
+            "question": "Do I need a soldering iron to build these projects?",
+            "answer": "Not for beginner projects. A solderless half-size breadboard and pre-crimped male-to-male and male-to-female jumper wires will easily complete the Line Follower, Obstacle Avoidance Rover, and Bluetooth RC Car. Soldering only becomes beneficial when building competition-grade mini-sumo bots or compact quadrupeds where vibration-proof connections are essential."
+      },
+      {
+            "question": "How much time does each build realistically take?",
+            "answer": "A first line follower typically takes 2 to 3 hours from unboxing to tracking its first track. A 4WD obstacle rover takes a single relaxed afternoon (around 3 to 4 hours). Advanced builds like the 2-Wheel Self-Balancing Inverted Pendulum Robot require 2 to 3 separate working sessions because PID calibration and center-of-gravity tuning take longer than mechanical assembly."
+      },
+      {
+            "question": "Can I upgrade or extend a completed build later?",
+            "answer": "Absolutely\u2014modularity is the core philosophy of robotics. You can start with an obstacle rover, then splice in optical wheel encoders for exact odometry, add an OLED screen for real-time battery voltage readouts, or drop in an ESP32 camera module for real-time First-Person View (FPV) streaming over home Wi-Fi."
       }
-    ];
+];
 
     this.activeTopic = "motors";
     this.glossaryQuery = "";
@@ -486,7 +514,7 @@ class RoboLearn {
           <button type="button" 
                   class="faq-item-header w-full px-5 py-4 text-left flex items-center justify-between gap-4 group focus:outline-none"
                   data-faq-index="${idx}">
-            <span class="font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
+            <span class="faq-question font-heading font-semibold text-sm sm:text-base text-white group-hover:text-zinc-200 transition-colors">
               ${item.question}
             </span>
             <span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 transition-transform duration-200 ${chevronRotation}">
@@ -495,7 +523,7 @@ class RoboLearn {
               </svg>
             </span>
           </button>
-          <div class="faq-item-body px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 ${answerVisibility}">
+          <div class="faq-item-body faq-answer-text px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/60 pt-3 ${answerVisibility}">
             ${item.answer}
           </div>
         </div>

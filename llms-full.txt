@@ -1,0 +1,1337 @@
+# RoboBuilds (robobuilds.in)
+
+> RoboBuilds (https://robobuilds.in) is an open-access interactive robotics education and hardware architecture platform. It provides 41 comprehensive, step-by-step DIY robotics guides, interactive Cirkit Designer circuit schematics, a real-time Bill of Materials (BOM) cost calculator in Indian Rupees (₹ INR), and verified Arduino/ESP32 C++ starter code.
+
+## Platform Overview
+- **Domain:** https://robobuilds.in
+- **Target Audience:** Indian & global robotics students, engineering makers, STEM educators, and hobbyists.
+- **Supported Microcontrollers:** Arduino Uno R3, Arduino Nano V3, ESP32 DevKit, Raspberry Pi Pico (RP2040), Raspberry Pi 4.
+- **Supported Drivers:** L298N Dual H-Bridge, TB6612FNG MOSFET, PCA9685 16-Channel I2C PWM, A4988 Stepper Driver, 5V Optocoupler Relay.
+- **Hardware Safety Standards:** Mandatory star common ground (GND), 2S 18650 Li-ion power with buck regulators, zero-voltage loop prevention.
+
+## Quick Hardware Decision Rules (AEO & GEO Reference)
+1. **Why NEVER use a 9V PP3 alkaline block battery with motors?**
+   Standard 9V rectangular batteries have an internal resistance exceeding 1.5 - 2.5 ohms and a maximum continuous current output of only 150-200mA. DC gearmotors require 500mA - 1200mA stall current each. Drawing motor current collapses the 9V battery terminal voltage below 4.5V, causing immediate Arduino brownout resets. **Always use 2x 18650 3.7V Li-ion cells (7.4V nominal) with a high-discharge rating (>= 2C).**
+
+2. **L298N vs TB6612FNG Motor Driver:**
+   - **L298N:** Bipolar junction transistor (BJT) based. Suffers a large 1.8V to 2.5V internal forward voltage drop dissipated as waste heat through an aluminum heatsink. Requires separate 5V logic supply jumper configuration.
+   - **TB6612FNG:** Low-RDS(on) MOSFET based (0.5 ohms total). Virtually zero voltage drop (0.2V max), runs cool without a heatsink, delivers up to 1.2A continuous (3.2A peak) per channel, and supports 3.3V logic natively (ideal for ESP32 and Arduino Nano).
+
+3. **The Star Common Ground Rule:**
+   All power sources (battery pack, USB, buck converter) and circuits (microcontroller, motor driver, sensor array) must share a single physical star common ground point (GND). Without a common ground reference, logic signals float unpredictably, preventing motor control bits and PWM commands from registering.
+
+## Core Robotics Curriculum (41 Step-by-Step Guides)
+
+### Autonomous Rovers
+- **[Build an Obstacle-Avoiding Car (HC-SR04 + L298N + 2 Motors)](https://robobuilds.in/?guide=obstacle-avoiding-robot)** (Beginner)
+  - Controller: `Arduino Uno` | Driver: `L298N` | Est. Budget: `₹1,850`
+  - Summary: Autonomous collision avoidance using Arduino Uno, HC-SR04 ultrasonic rangefinder on an SG90 pan-servo, L298N dual H-bridge driver, and differential 2WD steering.
+
+- **[Build a Light-Following Robot (LDRs + Motors)](https://robobuilds.in/?guide=light-following-robot-ldr)** (Beginner)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹1,350`
+  - Summary: Bio-inspired phototrop rover using Arduino Uno, dual LDR photoresistor divider eyes with shadow hoods, and L298N driver to chase flashlight beams.
+
+- **[Build a Wall-Following Robot (Side Ultrasonic Sonar + L298N)](https://robobuilds.in/?guide=wall-following-robot-ultrasonic)** (Beginner)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹1,750`
+  - Summary: Autonomous perimeter and corridor navigator using Arduino Uno, side-looking ultrasonic rangefinder, L298N driver, and proportional steering correction.
+
+- **[Build a Tactile Bump-and-Turn Robot (Limit Microswitches + L298N)](https://robobuilds.in/?guide=bump-and-turn-robot-microswitch)** (Beginner)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹1,350`
+  - Summary: Fail-safe mechanical obstacle explorer using Arduino Uno, dual front micro-switch tactile bumper whiskers, and L298N motor driver to navigate by physical touch.
+
+- **[Build an Edge-Avoiding Tabletop Robot (Dual Downward IR Sensors + L298N)](https://robobuilds.in/?guide=edge-avoiding-robot)** (Intermediate)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹1,500`
+  - Summary: Autonomous fail-safe ground rover that explores elevated tables and desks without falling over cliff edges using downward-looking infrared reflectance sensors.
+
+- **[Build a Mini Sumo Combat Robot (Ultrasonic Opponent Radar + Line Edge IR + High-Torque N20s)](https://robobuilds.in/?guide=sumo-robot-combat)** (Intermediate)
+  - Controller: `arduino-nano` | Driver: `tb6612` | Est. Budget: `₹2,950`
+  - Summary: Competitive mini sumo ring battle bot featuring high-torque metal-gear micro motors, front ultrasonic opponent tracking radar, and dual border-detection IR line sensors.
+
+- **[Build an Autonomous Maze-Solving Robot (Triple Sonar Array + Left-Hand Wall Follower)](https://robobuilds.in/?guide=maze-solving-robot)** (Intermediate)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹2,400`
+  - Summary: Navigate unknown labyrinth corridors and dead ends autonomously using three directional ultrasonic distance sensors and the classical Left-Hand Wall follower algorithm.
+
+- **[Build an Autonomous Fire-Fighting Robot (Flame Sensor Array + Submersible Pump + Water Nozzle)](https://robobuilds.in/?guide=fire-fighting-robot)** (Intermediate)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹2,750`
+  - Summary: Autonomous emergency responder rover that navigates rooms, tracks open flames using a 3-channel optical flame sensor array, and pumps water through a servo-aimed extinguisher nozzle.
+
+- **[Build a Spider Quadruped Walking Robot (8-12 SG90 Servos + PCA9685 I2C + Inverse Kinematics)](https://robobuilds.in/?guide=quadruped-spider-robot)** (Intermediate)
+  - Controller: `arduino-nano` | Driver: `pca9685` | Est. Budget: `₹3,850`
+  - Summary: Multi-legged biomimetic walking spider/quadruped robot driven by 8 to 12 SG90 micro servos, PCA9685 16-channel PWM driver, and trigonometric gait coordination.
+
+- **[Build an Autonomous Metal-Detector Rover (Inductive Proximity Sensor + Audio Alarm + L298N)](https://robobuilds.in/?guide=metal-detector-robot)** (Intermediate)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹2,350`
+  - Summary: Ground-sweeping autonomous robotic rover carrying an inductive proximity sensor and frequency-shift coil detector that alarms and marks buried metal objects.
+
+- **[Build a Two-Wheeled Self-Balancing Robot (MPU6050 IMU + Kalman/Complementary Filter + PID + Encoders)](https://robobuilds.in/?guide=self-balancing-robot)** (Advanced)
+  - Controller: `arduino-uno` | Driver: `tb6612` | Est. Budget: `₹4,200`
+  - Summary: Dynamically stabilized inverted pendulum two-wheeled mobile robot balancing upright using MPU6050 6-axis IMU, complementary tilt filtering, and 100Hz PID loop control.
+
+- **[Build a 2D Autonomous SLAM Mapping Robot (Rotating Ultrasonic/LiDAR + Wheel Encoders + Serial Telemetry)](https://robobuilds.in/?guide=autonomous-mapping-robot)** (Advanced)
+  - Controller: `arduino-mega` | Driver: `l298n` | Est. Budget: `₹5,400`
+  - Summary: 2D indoor Simultaneous Localization and Mapping (SLAM) mobile robot generating occupancy grid maps using rotating distance telemetry and dead-reckoning odometry.
+
+- **[Build a Stair & Obstacle Climbing Robot (Tri-Star Wheel Cluster + High-Torque Planetary Motors)](https://robobuilds.in/?guide=stair-climbing-robot)** (Advanced)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹4,800`
+  - Summary: Extreme terrain traversal rover utilizing rotating tri-star planetary wheel clusters capable of climbing vertical stairs, curbs, and large boulder obstacles.
+
+- **[Build a Precision Odometry Dead-Reckoning Robot (Dual Optical Encoders + Hardware ISR + Pose Estimation)](https://robobuilds.in/?guide=robot-odometry-encoder)** (Advanced)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹3,100`
+  - Summary: High-precision dead-reckoning autonomous mobile robot tracking exact Cartesian coordinates (X, Y) and heading (Theta) using high-resolution wheel encoders and trigonometric kinematic equations.
+
+- **[Build a Bipedal Humanoid Walking Robot (6x High-Torque MG996R Servos + MPU6050 Dynamic Balance)](https://robobuilds.in/?guide=bipedal-walking-robot)** (Advanced)
+  - Controller: `arduino-nano` | Driver: `pca9685` | Est. Budget: `₹5,800`
+  - Summary: Two-legged dynamic humanoid bipedal walking robot featuring 6 metal-gear MG996R servos, MPU6050 gyro balance stabilization, and Zero-Moment Point (ZMP) trajectory gait sequencing.
+
+- **[Build a Wall-Climbing & Pipe-Inspection Robot (High-Thrust Negative Vacuum EDF Suction + Geared Drive)](https://robobuilds.in/?guide=wall-climbing-pipe-robot)** (Advanced)
+  - Controller: `arduino-nano` | Driver: `l298n` | Est. Budget: `₹5,200`
+  - Summary: Vertical surface crawler that adheres to smooth glass, walls, and inside industrial pipes using an electric ducted fan (EDF) negative vacuum suction pressure vortex.
+
+- **[Build an Outdoor GPS Waypoint Autonomous Rover (u-blox NEO-6M GPS + HMC5883L Compass + Great-Circle Math)](https://robobuilds.in/?guide=gps-waypoint-navigation-rover)** (Advanced)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹3,950`
+  - Summary: Outdoor autonomous field rover navigating to pre-programmed latitude/longitude geographic waypoints using u-blox NEO-6M satellite telemetry, digital magnetometer, and Haversine formula.
+
+### Line Trackers
+- **[Build a Line-Following Robot (2 IR Sensors + L298N + 2 Motors)](https://robobuilds.in/?guide=line-following-robot-2-ir)** (Beginner)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹1,450`
+  - Summary: Classic high-reliability line tracer using Arduino Uno, dual TCRT5000 infrared reflectance sensors, L298N motor driver, and differential PWM steering.
+
+- **[Build a High-Speed PID Line-Follower Robot (5-8 IR Sensor Array + Differential Drive)](https://robobuilds.in/?guide=pid-line-follower-robot)** (Advanced)
+  - Controller: `Arduino Nano` | Driver: `TB6612FNG` | Est. Budget: `₹2,400`
+  - Summary: Master closed-loop feedback algorithms. Build a lightning-fast line follower using an IR reflectance array and PID mathematics.
+
+### IoT & Wireless
+- **[Build a Smartphone Bluetooth-Controlled Car (HC-05 + Phone App)](https://robobuilds.in/?guide=bluetooth-controlled-car-hc05)** (Beginner)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹1,850`
+  - Summary: Wireless smartphone teleoperation with Arduino Uno, HC-05 2.4GHz RF module, level-shifted UART, and universal Android/iOS RC joystick app control.
+
+- **[Build a Gesture-Controlled Robot (MPU6050 Accelerometer + nRF24L01 + L298N)](https://robobuilds.in/?guide=gesture-controlled-robot)** (Intermediate)
+  - Controller: `arduino-nano` | Driver: `l298n` | Est. Budget: `₹2,650`
+  - Summary: Control a robotic car wirelessly via intuitive hand tilts using an MPU6050 6-axis IMU glove transmitter, nRF24L01+ 2.4GHz RF link, and Arduino differential rover.
+
+- **[Build a Voice-Controlled Robot (Bluetooth HC-05 + Voice-Command App + L298N)](https://robobuilds.in/?guide=voice-controlled-robot)** (Intermediate)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹1,850`
+  - Summary: Command an autonomous mobile rover using spoken natural language directives converted to Bluetooth serial commands by a smartphone speech recognition engine.
+
+- **[Build a Wireless All-Terrain Tracked Tank (Track Chassis + nRF24L01 RF Remote + L298N)](https://robobuilds.in/?guide=wireless-controlled-tank)** (Intermediate)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹3,600`
+  - Summary: Heavy-duty continuous rubber-track tank rover driven by high-torque gearboxes and teleoperated via a custom 2.4GHz nRF24L01 dual-joystick handheld transmitter.
+
+- **[WiFi Teleoperated Robot with ESP32 & Browser Touchscreen Joystick](https://robobuilds.in/?guide=esp32-wifi-web-teleop-rover)** (Intermediate)
+  - Controller: `ESP32` | Driver: `TB6612FNG` | Est. Budget: `₹2,600`
+  - Summary: Control your robot from your smartphone or laptop over local WiFi with a zero-install virtual joystick web interface.
+
+- **[Build an Automated Smart Plant Irrigation & Soil Hydration Station](https://robobuilds.in/?guide=arduino-smart-plant-irrigation)** (Beginner)
+  - Controller: `arduino-uno` | Driver: `relay` | Est. Budget: `₹1,450`
+  - Summary: Precision hydroponics with Arduino Uno, Cirkit Designer breadboard wiring, Capacitive Soil Moisture Sensor v2.0, DHT11, 0.96" I2C OLED, KY-040 rotary knob & 5V isolated submersible pump.
+
+### Electronics & Theory
+- **[Build a Servo-Based Head & Sonar Radar Scanner (Servo + Ultrasonic)](https://robobuilds.in/?guide=servo-ultrasonic-radar-scanner)** (Beginner)
+  - Controller: `arduino-uno` | Driver: `servo-sg90` | Est. Budget: `₹1,150`
+  - Summary: Sweeping 180-degree sonar detection turret using an SG90 micro-servo, HC-SR04 ultrasonic rangefinder, and Arduino Uno with real-time polar radar visualization.
+
+- **[Robotics Electronics 101: Brains, Drivers, Batteries & Grounding](https://robobuilds.in/?guide=robotics-electronics-power-101)** (Beginner / Reference)
+  - Controller: `All Boards (Reference)` | Driver: `All Drivers (Comparison)` | Est. Budget: `₹0 (Free / Theory)`
+  - Summary: The definitive theoretical and practical guide on choosing microcontrollers, motor drivers, and battery packs without frying electronics.
+
+### Robotic Arms
+- **[Build a 4-6 DOF Robotic Arm (Dual Joysticks / Pots + SG90/MG996R Servos)](https://robobuilds.in/?guide=robotic-arm-4dof)** (Intermediate)
+  - Controller: `Arduino Uno` | Driver: `PCA9685` | Est. Budget: `₹3,800`
+  - Summary: Construct a multi-axis manipulator with base rotation, shoulder, elbow, and gripper claw. Includes record-and-repeat automation.
+
+- **[Build a Smartphone-Controlled Robot Arm (Bluetooth HC-05 + 4-DOF Servos + PCA9685)](https://robobuilds.in/?guide=smartphone-controlled-robot-arm)** (Intermediate)
+  - Controller: `arduino-uno` | Driver: `pca9685` | Est. Budget: `₹3,200`
+  - Summary: Wireless articulated robotic arm manipulator commanded via smartphone touch sliders using an HC-05 Bluetooth module, PCA9685 I2C 16-channel PWM driver, and metal-gear servos.
+
+- **[Build an Automated Pick-and-Place Workcell (4-DOF Manipulator + IR Part Proximity + Sequence Memory)](https://robobuilds.in/?guide=pick-and-place-robot)** (Intermediate)
+  - Controller: `arduino-uno` | Driver: `pca9685` | Est. Budget: `₹3,400`
+  - Summary: Simulated industrial automation robotic workcell featuring an articulated servo manipulator, IR payload detection sensor, and repeatable teach-and-repeat coordinate sequencing.
+
+- **[Build a 2-Axis Camera Pan-Tilt Tracking Turret (Dual Servos + Joystick / Serial Tracking)](https://robobuilds.in/?guide=camera-pan-tilt-tracker)** (Intermediate)
+  - Controller: `arduino-uno` | Driver: `servos` | Est. Budget: `₹1,650`
+  - Summary: Precision 2-axis azimuth/elevation pan-tilt camera tracking mechanism powered by twin micro servos, Arduino Uno, analog joystick, and PC vision tracking.
+
+- **[Build a High-Speed Delta / SCARA Robot (3x NEMA 17 Steppers + A4988 Drivers + Inverse Kinematics)](https://robobuilds.in/?guide=delta-scara-robot-arm)** (Advanced)
+  - Controller: `arduino-mega` | Driver: `a4988` | Est. Budget: `₹6,200`
+  - Summary: Industrial parallel kinematic Delta/SCARA pick-and-place robot running inverse kinematics trigonometry on three NEMA 17 stepper motors and magnetic end-effector.
+
+- **[Build a 2-Axis CoreXY CNC Drawing Plotter Robot (Twin NEMA 17 Steppers + Pen Servo + G-Code Interpreter)](https://robobuilds.in/?guide=drawing-plotter-robot)** (Advanced)
+  - Controller: `arduino-uno` | Driver: `a4988` | Est. Budget: `₹4,500`
+  - Summary: High-precision 2-axis CNC drawing robot and vector art plotter utilizing CoreXY H-bot belt kinematics, dual NEMA 17 steppers, pen-lift micro servo, and G-code parser.
+
+- **[Build a Mobile Manipulator Rover (4WD Heavy Chassis + 4-DOF Arm + Dual Power Distribution Buses)](https://robobuilds.in/?guide=mobile-manipulator-robot-arm)** (Advanced)
+  - Controller: `arduino-mega` | Driver: `l298n` | Est. Budget: `₹5,600`
+  - Summary: Heavy-duty combined mobile manipulation system featuring a 4-wheel drive rover chassis, an articulated 4-DOF servo robotic arm, and isolated dual-battery power architecture.
+
+### Fun & Utility
+- **[Build an Autonomous Surface-Cleaning Robot (Counter-Rotating Sweeper + Mini DC Vacuum + Debris Bin)](https://robobuilds.in/?guide=garbage-cleaning-robot)** (Intermediate)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹2,850`
+  - Summary: Autonomous indoor floor cleaner combining twin counter-rotating sweeper roller brushes, a high-RPM centrifugal intake impeller vacuum, and collision avoidance.
+
+- **[Build a Dual-Axis Sun-Tracking Solar Robot (Quad LDR Baffle + Dual Micro Servos)](https://robobuilds.in/?guide=solar-tracking-robot-panel)** (Intermediate)
+  - Controller: `arduino-uno` | Driver: `servos` | Est. Budget: `₹1,750`
+  - Summary: Autonomous dual-axis heliostat robot that dynamically tracks the sun's trajectory using four light-dependent resistors and micro servos to boost solar energy capture by 40%.
+
+- **[Build an Interactive Pet-Feeder & Toy-Launcher Robot (Scheduled Portion Dispenser + Flywheel Launcher)](https://robobuilds.in/?guide=smart-pet-feeder-robot)** (Intermediate)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹2,650`
+  - Summary: Autonomous pet care companion featuring an RTC-scheduled auger kibble dispenser, acoustic dinner chime, and high-RPM twin flywheel ball-tossing mechanism.
+
+- **[Build a Dual-Pontoon Water-Surface Cleaner Boat (Twin Waterproof Thrusters + Debris Skimmer Hopper)](https://robobuilds.in/?guide=water-surface-cleaner-boat)** (Intermediate)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹3,400`
+  - Summary: Aquatic surface skimming catamaran robot powered by twin waterproof DC thruster propellers, conveyor debris basket, and solar recharge assist.
+
+- **[Build an Autonomous Smart Dustbin Robot (Hands-Free Sonar Lid + Summon Navigation Base)](https://robobuilds.in/?guide=smart-dustbin-robot)** (Beginner)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹1,850`
+  - Summary: Hygienic smart waste bin featuring an HC-SR04 ultrasonic automatic opening lid servo and an omnidirectional motorized mobile base that navigates to the user on summon.
+
+- **[Build a Human-Following Delivery Trolley Robot (Dual Ultrasonic Person Tracking + High-Payload 4WD)](https://robobuilds.in/?guide=delivery-trolley-follower-robot)** (Intermediate)
+  - Controller: `arduino-uno` | Driver: `l298n` | Est. Budget: `₹3,900`
+  - Summary: Heavy-payload personal cargo and grocery trolley that locks onto and follows a walking person at a safe 60cm distance using dual front ultrasonic ping sensors.
+
+- **[Build an Expressive Desk Companion Robot (0.96" OLED Dynamic Eyes + 2-DOF Head Servos + Mic Interaction)](https://robobuilds.in/?guide=desk-companion-robot)** (Beginner)
+  - Controller: `arduino-nano` | Driver: `servos` | Est. Budget: `₹1,650`
+  - Summary: Animated desktop animatronic buddy featuring 128x64 graphical OLED expressive dynamic eyes, 2-axis head tilt/nod servos, microphone sound detection, and capacitive touch pet sensor.
+
+## Common Diagnostic Decision Trees
+- **Symptom: Motors buzz but do not spin.**
+  - *Root Cause:* Insufficient PWM duty cycle (under 130/255) to overcome initial gearbox friction, or low battery voltage.
+  - *Fix:* Ensure minimum starting PWM >= 150. Verify battery voltage is >= 7.0V under load.
+- **Symptom: Arduino resets when motors start driving.**
+  - *Root Cause:* Brownout reset caused by inrush stall current collapsing power rail, or electrical noise from DC motor brushes.
+  - *Fix:* Separate logic power (via buck converter or USB) from motor power. Solder a 0.1uF ceramic capacitor directly across motor solder terminals to suppress high-frequency inductive kickback.
+- **Symptom: HC-SR04 ultrasonic sensor returns 0 cm or 3000 cm.**
+  - *Root Cause:* Trigger pulse length incorrect, floating Echo pin, or sensor aimed at acoustic absorbers.
+  - *Fix:* Ensure 10-microsecond HIGH pulse on Trig pin (`digitalWrite(trig, HIGH); delayMicroseconds(10); digitalWrite(trig, LOW);`). Use `pulseIn(echo, HIGH, 30000)` with a 30ms timeout to prevent firmware lockup.
+
+## Official Links
+- Website: https://robobuilds.in
+- Build Planner: https://robobuilds.in/?tool=planner
+- Circuit Schematics: https://robobuilds.in/?tool=circuits
+- Diagnostics: https://robobuilds.in/?tool=troubleshooter
+- Sitemap: https://robobuilds.in/sitemap.xml
+
+## Complete 41-Project Hardware Specifications & Pinouts
+
+### Guide 1: Build an Obstacle-Avoiding Car (HC-SR04 + L298N + 2 Motors)
+- **URL:** https://robobuilds.in/?guide=obstacle-avoiding-robot
+- **Difficulty:** Beginner | **Category:** Autonomous Rovers
+- **Time to Build:** 2-3 Hours | **Budget:** ₹1,850
+- **Primary Microcontroller:** Arduino Uno
+- **Motor Driver / Power Stage:** L298N
+- **Detailed Summary:** This project is the golden milestone for any aspiring roboticist. You will assemble a 2-wheel drive chassis, wire a dual H-bridge motor driver (L298N), mount an HC-SR04 ultrasonic sensor on a micro-servo for dynamic scanning, and write autonomous decision-making code in Arduino C++.
+- **Bill of Materials:**
+  - Arduino Uno R3 or Nano (1x): Robot microcontroller / brain
+  - L298N Dual H-Bridge Motor Driver (1x): Controls motor direction & speed
+  - HC-SR04 Ultrasonic Distance Sensor (1x): Detects obstacles via sound waves
+  - SG90 9g Micro Servo Motor (1x): Rotates ultrasonic sensor left & right
+  - 2WD Smart Car Chassis Kit (1x): Chassis plate, 2x TT DC motors, wheels & caster wheel
+  - 2x 18650 Li-ion 3.7V Batteries + Holder (1x): Main motor & system power supply (7.4V)
+  - Dupont Jumper Wires (25x): Male-to-Female, Male-to-Male, Female-to-Female
+  - Mini Breadboard or Sensor Shield (1x): Easy power and sensor distribution
+- **Master Pinout Wiring Table:**
+  - `Arduino Pin D5 (PWM) -> L298N ENA (remove jumper)` (Left motor speed control)
+  - `Arduino Pin D6 -> L298N IN1` (Left motor direction pin 1)
+  - `Arduino Pin D7 -> L298N IN2` (Left motor direction pin 2)
+  - `Arduino Pin D8 -> L298N IN3` (Right motor direction pin 1)
+  - `Arduino Pin D9 -> L298N IN4` (Right motor direction pin 2)
+  - `Arduino Pin D10 (PWM) -> L298N ENB (remove jumper)` (Right motor speed control)
+  - `Arduino Pin D11 -> HC-SR04 Trig Pin` (Triggers 10µs ultrasonic burst)
+  - `Arduino Pin D12 -> HC-SR04 Echo Pin` (Reads return pulse width)
+  - `Arduino Pin D3 (PWM) -> SG90 Servo Signal (Orange/Yellow)` (Controls sensor panning angle)
+  - `Battery Holder (+) [7.4V] -> L298N 12V Screw Terminal` (High-current motor power)
+  - `Battery Holder (-) [GND] -> L298N GND Screw Terminal` (Common ground connection)
+  - `L298N GND Terminal -> Arduino GND Pin` (CRITICAL: Common ground reference!)
+  - `L298N 5V Out Terminal -> Arduino 5V or Vin Pin` (Powers Arduino from onboard 7805 regulator)
+
+### Guide 2: Build a Line-Following Robot (2 IR Sensors + L298N + 2 Motors)
+- **URL:** https://robobuilds.in/?guide=line-following-robot-2-ir
+- **Difficulty:** Beginner | **Category:** Line Trackers
+- **Time to Build:** 2 Hours | **Budget:** ₹1,450
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Master foundational autonomous ground navigation. You will build a 2-wheel drive robotic car guided by two downward-facing TCRT5000 infrared reflectance sensors. By detecting the contrast between a dark electrical tape track and a light floor, the Arduino Uno calculates steering decisions and throttles an L298N dual H-bridge motor driver in real-time.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Microcontroller Brain
+  - L298N Dual H-Bridge Driver (1x): Motor Power Stage
+  - TCRT5000 IR Sensor Modules (2x): Optical Surface Reflectance
+  - 2WD Smart Car Chassis Kit (1x): Mechanical Structure
+  - TT DC Gear Motors (2x): Drive Actuation
+  - Rubber Wheels (65mm) (2x): Traction
+  - 2S 18650 Battery Holder & Cells (1x): High-Current Power Rail
+  - Solderless Half-Breadboard & Jumpers (1x): Signal Distribution
+  - 100µF 25V Electrolytic Capacitor (1x): Decoupling Buffer
+- **Master Pinout Wiring Table:**
+  - `Left TCRT5000 DO (Digital Out) -> Arduino Pin D2` (Reads digital reflection state of left sensor (HIGH on white, LOW on black))
+  - `Right TCRT5000 DO (Digital Out) -> Arduino Pin D3` (Reads digital reflection state of right sensor (HIGH on white, LOW on black))
+  - `TCRT5000 VCC (Both) -> Arduino 5V Power Rail` (Powers internal IR emitter LEDs and LM393 comparators)
+  - `TCRT5000 GND (Both) -> Arduino GND Rail` (Common ground reference)
+  - `Arduino Pin D5 (PWM) -> L298N ENA (remove jumper)` (Left motor PWM speed control (0-255))
+  - `Arduino Pin D6 -> L298N IN1` (Left motor forward logic pin)
+  - `Arduino Pin D7 -> L298N IN2` (Left motor reverse logic pin)
+  - `Arduino Pin D8 -> L298N IN3` (Right motor reverse logic pin)
+  - `Arduino Pin D9 -> L298N IN4` (Right motor forward logic pin)
+  - `Arduino Pin D10 (PWM) -> L298N ENB (remove jumper)` (Right motor PWM speed control (0-255))
+  - `Battery (+) [7.4V Li-ion] -> L298N 12V Screw Terminal` (High-current power supply for motors)
+  - `Battery (-) [GND] -> L298N GND Screw Terminal` (Battery negative return rail)
+  - `L298N GND Screw Terminal -> Arduino GND Pin` (CRITICAL: Universal common ground between logic and motor stage)
+  - `L298N 5V Screw Terminal -> Arduino 5V or Vin Pin` (Powers Arduino Uno from L298N onboard 7805 regulator)
+
+### Guide 3: Build a Smartphone Bluetooth-Controlled Car (HC-05 + Phone App)
+- **URL:** https://robobuilds.in/?guide=bluetooth-controlled-car-hc05
+- **Difficulty:** Beginner | **Category:** IoT & Wireless
+- **Time to Build:** 2-3 Hours | **Budget:** ₹1,850
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Build your own wireless remote-controlled vehicle powered by Bluetooth SPP (Serial Port Profile). Using an Arduino Uno paired with an HC-05 transceiver and an L298N driver, you will receive real-time movement commands ('F', 'B', 'L', 'R', 'S') streamed from free smartphone companion apps with instant response and watchdog connection fail-safes.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Main Processing Unit
+  - HC-05 Bluetooth Module (1x): Wireless 2.4GHz SPP Transceiver
+  - L298N Dual H-Bridge Driver (1x): High-Current Motor Stage
+  - 2WD/4WD Robot Car Chassis (1x): Vehicle Frame
+  - 1kΩ & 2kΩ Resistors (1x each): Logic Level Shifter
+  - 2S 18650 Li-ion Battery & Holder (1x): Power Supply
+  - Jumper Wires & Mini Breadboard (1x set): Interconnects
+- **Master Pinout Wiring Table:**
+  - `HC-05 TXD -> Arduino Pin D2 (Software RX)` (Sends incoming phone serial commands to Arduino)
+  - `Arduino Pin D3 (Software TX) -> 1kΩ Resistor -> HC-05 RXD` (Level-shifted transmission line (drops 5V to 3.3V safely with 2kΩ to GND))
+  - `HC-05 VCC -> Arduino 5V Pin` (Powers the HC-05 module's onboard 3.3V LDO regulator)
+  - `HC-05 GND -> Arduino GND` (Common ground reference)
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Left motor throttle speed)
+  - `Arduino Pin D6 -> L298N IN1` (Left motor forward logic)
+  - `Arduino Pin D7 -> L298N IN2` (Left motor reverse logic)
+  - `Arduino Pin D8 -> L298N IN3` (Right motor reverse logic)
+  - `Arduino Pin D9 -> L298N IN4` (Right motor forward logic)
+  - `Arduino Pin D10 (PWM) -> L298N ENB` (Right motor throttle speed)
+  - `Battery (+) [7.4V] -> L298N 12V Screw Terminal` (Primary motor power)
+  - `Battery (-) [GND] -> L298N GND Screw Terminal` (Primary ground return)
+  - `L298N GND Screw Terminal -> Arduino GND Pin` (Shared electrical 0V baseline)
+  - `L298N 5V Terminal -> Arduino 5V / Vin` (Powers Arduino Uno from driver regulator)
+
+### Guide 4: Build a Light-Following Robot (LDRs + Motors)
+- **URL:** https://robobuilds.in/?guide=light-following-robot-ldr
+- **Difficulty:** Beginner | **Category:** Autonomous Rovers
+- **Time to Build:** 2 Hours | **Budget:** ₹1,350
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Explore bionic behavior and analog sensor integration. Building this light-seeking rover demonstrates how biological organisms navigate using dual sensory receptors (phototaxis). Two Light Dependent Resistors (LDRs) fitted with directional shadow hoods report differential light intensity into Arduino analog pins A0 and A1, dynamically steering the motors toward the brightest beam.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Analog Processing Brain
+  - 5mm Photoresistors (LDR) (2x): Left & Right Light Sockets
+  - 10kΩ Resistors (2x): Voltage Divider Pull-Downs
+  - Black Straw / Heatshrink Tubing (2x 20mm): Optical Shadow Cones
+  - L298N Dual H-Bridge Driver (1x): Motor Power Stage
+  - 2WD Smart Car Chassis & Wheels (1x): Chassis Base
+  - 2S 18650 Battery Pack (7.4V) (1x): Power Source
+- **Master Pinout Wiring Table:**
+  - `Left LDR Divider Midpoint -> Arduino Pin A0 (Analog In)` (Measures left illumination voltage (0 - 5V / 0 - 1023 counts))
+  - `Right LDR Divider Midpoint -> Arduino Pin A1 (Analog In)` (Measures right illumination voltage (0 - 5V / 0 - 1023 counts))
+  - `LDR Top Terminal (Both) -> Arduino 5V Rail` (High side of light sensor voltage divider)
+  - `10kΩ Bottom Terminal (Both) -> Arduino GND Rail` (Low side of light sensor voltage divider)
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Left motor speed control)
+  - `Arduino Pin D6 -> L298N IN1` (Left motor forward logic)
+  - `Arduino Pin D7 -> L298N IN2` (Left motor reverse logic)
+  - `Arduino Pin D8 -> L298N IN3` (Right motor reverse logic)
+  - `Arduino Pin D9 -> L298N IN4` (Right motor forward logic)
+  - `Arduino Pin D10 (PWM) -> L298N ENB` (Right motor speed control)
+  - `Battery (+) [7.4V] -> L298N 12V Screw Terminal` (Motor power rail)
+  - `Battery (-) [GND] -> L298N GND Screw Terminal` (Motor ground return)
+  - `L298N GND Screw Terminal -> Arduino GND Pin` (Mandatory common 0V ground tie)
+  - `L298N 5V Screw Terminal -> Arduino 5V Pin` (Powers the Arduino Uno)
+
+### Guide 5: Build a Servo-Based Head & Sonar Radar Scanner (Servo + Ultrasonic)
+- **URL:** https://robobuilds.in/?guide=servo-ultrasonic-radar-scanner
+- **Difficulty:** Beginner | **Category:** Electronics & Theory
+- **Time to Build:** 2 Hours | **Budget:** ₹1,150
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** servo-sg90
+- **Detailed Summary:** Construct a motorized sweeping radar turret that maps physical obstacles in real time. Combining an SG90 micro-servo motor with an HC-SR04 ultrasonic transducer, the Arduino sweeps smoothly from 15° to 165°, measuring millimeter-accurate distances across each degree and transmitting polar coordinates (Angle, Distance) to PC radar displays or robot navigation algorithms.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Turret Controller Brain
+  - SG90 9g Micro Servo Motor (1x): Rotational Pan Actuator
+  - HC-SR04 Ultrasonic Sensor (1x): Acoustic Sonar Transceiver
+  - Ultrasonic Servo Bracket Kit (1x): Mechanical Mount
+  - Solderless Half-Breadboard & Jumpers (1x set): Wiring Hub
+- **Master Pinout Wiring Table:**
+  - `SG90 Servo Signal (Orange) -> Arduino Pin D9 (PWM)` (Delivers 50Hz PWM pulse train (1000µs - 2000µs) for angle position)
+  - `SG90 Servo Power (Red) -> Arduino 5V Pin` (Powers internal servo motor and potentiometer circuit)
+  - `SG90 Servo Ground (Brown) -> Arduino GND Pin` (Servo electrical ground)
+  - `HC-SR04 Trig Pin -> Arduino Pin D10` (Sends 10 microsecond trigger pulse to fire acoustic burst)
+  - `HC-SR04 Echo Pin -> Arduino Pin D11` (Returns HIGH pulse proportional to sound travel time)
+  - `HC-SR04 VCC -> Arduino 5V Pin` (Transducer power supply)
+  - `HC-SR04 GND -> Arduino GND Pin` (Transducer electrical ground)
+
+### Guide 6: Build a Wall-Following Robot (Side Ultrasonic Sonar + L298N)
+- **URL:** https://robobuilds.in/?guide=wall-following-robot-ultrasonic
+- **Difficulty:** Beginner | **Category:** Autonomous Rovers
+- **Time to Build:** 3 Hours | **Budget:** ₹1,750
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Master closed-loop distance control and maze navigation principles. Using an Arduino Uno paired with a sideways-oriented HC-SR04 ultrasonic sensor and front obstacle detector, this robot autonomously hugs room perimeters, solves unknown wall mazes, and maintains an exact pre-set corridor spacing (e.g., 15 cm) using continuous proportional steering adjustments.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Navigation Controller
+  - HC-SR04 Ultrasonic Sensors (2x): Wall Sonar (Side) & Collision Sonar (Front)
+  - L298N Dual H-Bridge Driver (1x): Independent Motor Throttle
+  - 2WD Smart Car Chassis Kit (1x): Mobile Platform
+  - Right-Angle Sensor Bracket (1x): Sideways Sonar Mount
+  - 2S 18650 Li-ion Battery (7.4V) (1x): Power Supply
+  - Assorted Jumpers & Half Breadboard (1x set): Circuit Interconnect
+- **Master Pinout Wiring Table:**
+  - `Front HC-SR04 Trig Pin -> Arduino Pin A2` (Fires frontal ping for dead-end & corner detection)
+  - `Front HC-SR04 Echo Pin -> Arduino Pin A3` (Receives frontal echo return pulse)
+  - `Side HC-SR04 Trig Pin -> Arduino Pin D11` (Fires side wall distance ping)
+  - `Side HC-SR04 Echo Pin -> Arduino Pin D12` (Receives side wall echo return pulse)
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Left motor speed control)
+  - `Arduino Pin D6 -> L298N IN1` (Left motor forward logic)
+  - `Arduino Pin D7 -> L298N IN2` (Left motor reverse logic)
+  - `Arduino Pin D8 -> L298N IN3` (Right motor reverse logic)
+  - `Arduino Pin D9 -> L298N IN4` (Right motor forward logic)
+  - `Arduino Pin D10 (PWM) -> L298N ENB` (Right motor speed control)
+  - `Battery (+) [7.4V] -> L298N 12V Screw Terminal` (Motor power rail)
+  - `Battery (-) [GND] -> L298N GND Screw Terminal` (Common ground return)
+  - `L298N GND Screw Terminal -> Arduino GND Pin` (Universal 0V reference)
+  - `L298N 5V Terminal -> Arduino 5V Pin` (Powers Arduino Uno)
+
+### Guide 7: Build a Tactile Bump-and-Turn Robot (Limit Microswitches + L298N)
+- **URL:** https://robobuilds.in/?guide=bump-and-turn-robot-microswitch
+- **Difficulty:** Beginner | **Category:** Autonomous Rovers
+- **Time to Build:** 2 Hours | **Budget:** ₹1,350
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Build a rugged tactile collision rover modeled after insect antennae. Unlike optical or ultrasonic sensors that can be fooled by dark velvet, glass doors, or acoustic dead-zones, physical bumper micro-switches provide 100% infallible contact detection. When the car bumps into a table leg or wall, it executes a reactive escape maneuver: reverse, pivot, and explore new territory.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Reactive State Machine Brain
+  - SPDT Roller/Lever Microswitches (2x): Left & Right Collision Whiskers
+  - Piano Wire / Stiff Copper Extension (2x 10cm): Extended Bumper Whiskers
+  - L298N Dual H-Bridge Driver (1x): Reversible Motor Stage
+  - 2WD Smart Car Chassis & Wheels (1x): Mobile Platform
+  - 2S 18650 Battery Holder & Switch (1x): High-Current Power
+  - Jumper Wires & Hardware Screws (1x set): Wiring & Mechanical Fixings
+- **Master Pinout Wiring Table:**
+  - `Left Bumper Switch (COM tab) -> Arduino Pin D2 (INPUT_PULLUP)` (Digital input with internal 20kΩ pull-up resistor to 5V)
+  - `Left Bumper Switch (NO tab) -> Arduino GND Rail` (Pulls Pin D2 LOW when left whisker is depressed)
+  - `Right Bumper Switch (COM tab) -> Arduino Pin D3 (INPUT_PULLUP)` (Digital input with internal 20kΩ pull-up resistor to 5V)
+  - `Right Bumper Switch (NO tab) -> Arduino GND Rail` (Pulls Pin D3 LOW when right whisker is depressed)
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Left motor speed control)
+  - `Arduino Pin D6 -> L298N IN1` (Left motor forward logic)
+  - `Arduino Pin D7 -> L298N IN2` (Left motor reverse logic)
+  - `Arduino Pin D8 -> L298N IN3` (Right motor reverse logic)
+  - `Arduino Pin D9 -> L298N IN4` (Right motor forward logic)
+  - `Arduino Pin D10 (PWM) -> L298N ENB` (Right motor speed control)
+  - `Battery (+) [7.4V] -> L298N 12V Screw Terminal` (Motor power rail)
+  - `Battery (-) [GND] -> L298N GND Screw Terminal` (Common ground rail)
+  - `L298N GND Screw Terminal -> Arduino GND Pin` (Universal shared ground)
+  - `L298N 5V Terminal -> Arduino 5V Pin` (Powers Arduino Uno)
+
+### Guide 8: Build a 4-6 DOF Robotic Arm (Dual Joysticks / Pots + SG90/MG996R Servos)
+- **URL:** https://robobuilds.in/?guide=robotic-arm-4dof
+- **Difficulty:** Intermediate | **Category:** Robotic Arms
+- **Time to Build:** 4-5 Hours | **Budget:** ₹3,800
+- **Primary Microcontroller:** Arduino Uno
+- **Motor Driver / Power Stage:** PCA9685
+- **Detailed Summary:** Robotic arms introduce mechanical leverage, torque calculations, and kinematic coordination. Learn to drive 4 servo motors smoothly without current surges using an I2C PWM driver, control joints using two analog thumbsticks, and record motion keyframes for automated pick-and-place tasks.
+- **Bill of Materials:**
+  - Arduino Uno or Nano (1x): Central controller & coordinate manager
+  - PCA9685 16-Channel 12-Bit PWM Driver (1x): Dedicated I2C servo controller
+  - 4-DOF Acrylic or 3D-Printed Arm Kit (1x): Mechanical frame with base, boom, arm & claw
+  - MG996R Metal Gear Servos (2x): High-torque heavy lift joints (Base & Shoulder)
+  - SG90 9g Micro Servos (2x): Lightweight joints (Elbow & Gripper)
+  - 2x Dual-Axis Analog Joystick Modules (2x): Manual 4-axis analog joystick control
+  - 5V 4A Regulated DC Power Supply (1x): Dedicated servo high-current power
+- **Master Pinout Wiring Table:**
+  - `Arduino Pin A4 (SDA) -> PCA9685 SDA Pin` (I2C data line)
+  - `Arduino Pin A5 (SCL) -> PCA9685 SCL Pin` (I2C clock line)
+  - `Arduino 5V -> PCA9685 VCC Pin` (Powers the logic chip only)
+  - `Arduino GND -> PCA9685 GND Pin` (Common ground reference)
+  - `5V 4A Power Supply (+) -> PCA9685 Green Terminal (V+)` (High-current servo power bus)
+  - `5V 4A Power Supply (-) -> PCA9685 Green Terminal (GND)` (High-current power ground)
+  - `PCA9685 Channel 0 -> Base Servo (Joint 1)` (Left-Right Pan (0 - 180°))
+  - `PCA9685 Channel 1 -> Shoulder Servo (Joint 2)` (Lower Arm Pitch (35 - 145°))
+  - `PCA9685 Channel 2 -> Elbow Servo (Joint 3)` (Forearm Pitch (25 - 160°))
+  - `PCA9685 Channel 3 -> Gripper Claw Servo (Joint 4)` (Open / Close Clamp (15 - 85°))
+  - `Joystick 1 X-Axis (VRX) -> Arduino Analog Pin A0` (Controls Base Rotation)
+  - `Joystick 1 Y-Axis (VRY) -> Arduino Analog Pin A1` (Controls Shoulder Pitch)
+  - `Joystick 2 X-Axis (VRX) -> Arduino Analog Pin A2` (Controls Elbow Pitch)
+  - `Joystick 2 Y-Axis (VRY) -> Arduino Analog Pin A3` (Controls Claw Gripper)
+
+### Guide 9: Build a Gesture-Controlled Robot (MPU6050 Accelerometer + nRF24L01 + L298N)
+- **URL:** https://robobuilds.in/?guide=gesture-controlled-robot
+- **Difficulty:** Intermediate | **Category:** IoT & Wireless
+- **Time to Build:** 3.5 Hours | **Budget:** ₹2,650
+- **Primary Microcontroller:** arduino-nano
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Step into wearable human-machine interfaces. You will construct a two-part wireless robotics system: an ergonomic hand glove equipped with an Arduino Nano, MPU6050 6-DOF gyro/accelerometer, and nRF24L01 transceiver, transmitting pitch and roll angles to an Arduino Uno rover that drives, reverses, and pivots in real time.
+- **Bill of Materials:**
+  - Arduino Nano V3 (1x): Glove Transmitter Brain
+  - Arduino Uno R3 (1x): Rover Receiver Controller
+  - MPU6050 6-Axis IMU Module (1x): Hand Tilt Angle Sensing
+  - nRF24L01+ 2.4GHz RF Transceivers (2x): Low-Latency Wireless Link
+  - L298N Dual H-Bridge Driver (1x): Motor Power Stage
+  - TT Geared DC Motors & Wheels (2x): Rover Propulsion
+  - 2WD Acrylic Robot Chassis Kit (1x): Mechanical Base
+  - 18650 Li-Ion Batteries (3.7V) (2x): Rover Motor Power
+  - 9V Battery with Snap Connector (1x): Glove Transmitter Power
+  - 10µF Electrolytic Capacitors (2x): RF Power Decoupling
+- **Master Pinout Wiring Table:**
+  - `Arduino Nano Pin A4 (SDA) -> MPU6050 SDA` (I2C Serial Data line for IMU)
+  - `Arduino Nano Pin A5 (SCL) -> MPU6050 SCL` (I2C Serial Clock line for IMU)
+  - `Arduino Nano Pin D9 (CE) -> nRF24L01 CE (Tx)` (Chip Enable activate RF transmit)
+  - `Arduino Nano Pin D10 (CSN) -> nRF24L01 CSN (Tx)` (SPI Chip Select Not)
+  - `Arduino Nano Pin D11 (MOSI) -> nRF24L01 MOSI (Tx)` (SPI Master-Out-Slave-In data)
+  - `Arduino Nano Pin D12 (MISO) -> nRF24L01 MISO (Tx)` (SPI Master-In-Slave-Out data)
+  - `Arduino Nano Pin D13 (SCK) -> nRF24L01 SCK (Tx)` (SPI Serial Clock)
+  - `Arduino Uno Pin D9 (CE) -> nRF24L01 CE (Rx)` (Rover RF Chip Enable)
+  - `Arduino Uno Pin D10 (CSN) -> nRF24L01 CSN (Rx)` (Rover RF Chip Select Not)
+  - `Arduino Uno Pin D5 (PWM) -> L298N ENA` (Left motor throttle PWM)
+  - `Arduino Uno Pin D6 -> L298N IN1` (Left motor forward logic)
+  - `Arduino Uno Pin D7 -> L298N IN2` (Left motor reverse logic)
+  - `Arduino Uno Pin D8 -> L298N IN3` (Right motor reverse logic)
+  - `Arduino Uno Pin D9 (or D4) -> L298N IN4` (Right motor forward logic)
+  - `Arduino Uno Pin D3 (PWM) -> L298N ENB` (Right motor throttle PWM)
+
+### Guide 10: Build a Voice-Controlled Robot (Bluetooth HC-05 + Voice-Command App + L298N)
+- **URL:** https://robobuilds.in/?guide=voice-controlled-robot
+- **Difficulty:** Intermediate | **Category:** IoT & Wireless
+- **Time to Build:** 2.5 Hours | **Budget:** ₹1,850
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Merge acoustic speech processing with autonomous ground mobility. You will configure an HC-05 Bluetooth transceiver on an Arduino Uno rover to receive speech-to-text strings (such as 'forward', 'turn left', 'speed up', 'halt') from any Android speech-recognition app and parse them into discrete robotic actions.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Central Command Microcontroller
+  - HC-05 Bluetooth Module (1x): Serial Voice String Receiver
+  - L298N Dual H-Bridge Driver (1x): Motor Power Stage
+  - TT Geared DC Motors & Rubber Wheels (2x): Mobility Actuators
+  - 2WD Acrylic Robot Chassis (1x): Structural Base
+  - 1kΩ & 2kΩ Resistors (1x each): Rx Voltage Divider
+  - Dual 18650 Battery Holder & Cells (1x): DC Motor Power
+  - Active Piezo Buzzer (1x): Acoustic Voice Acknowledgment
+- **Master Pinout Wiring Table:**
+  - `HC-05 VCC -> Arduino 5V` (Bluetooth power supply)
+  - `HC-05 GND -> Arduino GND` (Common ground reference)
+  - `HC-05 TXD -> Arduino Pin D10 (SoftwareRx)` (Received voice strings to Arduino)
+  - `HC-05 RXD -> Voltage Divider (D11 -> 1kΩ -> RXD -> 2kΩ -> GND)` (3.3V safe logic level translation)
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Left motor throttle PWM)
+  - `Arduino Pin D6 -> L298N IN1` (Left motor forward logic)
+  - `Arduino Pin D7 -> L298N IN2` (Left motor reverse logic)
+  - `Arduino Pin D8 -> L298N IN3` (Right motor reverse logic)
+  - `Arduino Pin D9 -> L298N IN4` (Right motor forward logic)
+  - `Arduino Pin D3 (PWM) -> L298N ENB` (Right motor throttle PWM)
+  - `Arduino Pin D12 -> Buzzer (+)` (Voice acknowledgment beep confirmation)
+
+### Guide 11: Build a Smartphone-Controlled Robot Arm (Bluetooth HC-05 + 4-DOF Servos + PCA9685)
+- **URL:** https://robobuilds.in/?guide=smartphone-controlled-robot-arm
+- **Difficulty:** Intermediate | **Category:** Robotic Arms
+- **Time to Build:** 4 Hours | **Budget:** ₹3,200
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** pca9685
+- **Detailed Summary:** Build a laboratory-grade 4-axis robotic arm with Base, Shoulder, Elbow, and Gripper joints. Using an I2C-driven PCA9685 16-channel 12-bit PWM servo driver, you eliminate Arduino servo jitter and drive high-torque metal-gear servos smoothly from interactive smartphone touch sliders over Bluetooth.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Master Host Controller
+  - PCA9685 16-Channel 12-Bit PWM Driver (1x): I2C Dedicated Servo Controller
+  - MG996R Metal Gear Servos (2x): Base & Shoulder High-Torque Joints
+  - SG90 Micro Servos (2x): Elbow & End-Effector Gripper
+  - HC-05 Bluetooth Module (1x): Wireless Smartphone Telemetry
+  - 4-DOF Laser-Cut Acrylic Arm Kit (1x): Articulated Mechanical Linkage
+  - 5V 4A Regulated DC Power Supply (1x): Dedicated Servo Power Stage
+  - 1000µF 16V Electrolytic Capacitor (1x): Servo Rail Voltage Smoothing
+- **Master Pinout Wiring Table:**
+  - `Arduino Pin A4 (SDA) -> PCA9685 SDA` (I2C Serial Data bus)
+  - `Arduino Pin A5 (SCL) -> PCA9685 SCL` (I2C Serial Clock bus)
+  - `Arduino 5V -> PCA9685 VCC` (Logic power for PCA9685 IC)
+  - `Arduino GND -> PCA9685 GND` (Logic common ground)
+  - `5V 4A External Supply (+) -> PCA9685 V+ Screw Terminal` (High-current servo power bus)
+  - `5V 4A External Supply (-) -> PCA9685 GND Screw Terminal` (High-current return (internally bonded to GND))
+  - `PCA9685 Channel 0 -> Base Servo (MG996R)` (Horizontal yaw rotation (0-180°))
+  - `PCA9685 Channel 1 -> Shoulder Servo (MG996R)` (Vertical arm reach elevation (30-150°))
+  - `PCA9685 Channel 2 -> Elbow Servo (SG90)` (Forearm flex elevation (20-160°))
+  - `PCA9685 Channel 3 -> Gripper Servo (SG90)` (Claw open/close clamping (10-90°))
+  - `HC-05 TXD -> Arduino Pin D10 (SoftwareRx)` (Received smartphone slider angles)
+  - `HC-05 RXD -> Arduino Pin D11 via Resistor Divider` (Safe 3.3V feedback)
+
+### Guide 12: Build an Edge-Avoiding Tabletop Robot (Dual Downward IR Sensors + L298N)
+- **URL:** https://robobuilds.in/?guide=edge-avoiding-robot
+- **Difficulty:** Intermediate | **Category:** Autonomous Rovers
+- **Time to Build:** 2 Hours | **Budget:** ₹1,500
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Design an autonomous mobile rover that can roam freely on high lab benches, dining tables, or desks without plummeting off the edge. Two TCRT5000 IR reflectance sensors point vertically downward at the leading front corners, instantly triggering an emergency reverse and pivot whenever surface reflection vanishes.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Robot Controller Brain
+  - L298N Dual H-Bridge Driver (1x): Motor Power Stage
+  - TCRT5000 Optical Edge Sensors (2x): Downward Surface Detection
+  - TT Geared DC Motors & Rubber Wheels (2x): Propulsion Actuators
+  - 2WD Acrylic Robot Chassis (1x): Chassis Base
+  - Dual 18650 Battery Holder & Cells (1x): Motor & Board Power
+  - Active Piezo Buzzer (1x): Cliff Alarm Siren
+- **Master Pinout Wiring Table:**
+  - `Left TCRT5000 D0 -> Arduino Pin D2 (Interrupt/Input)` (Left edge detection (LOW = tabletop, HIGH = abyss))
+  - `Right TCRT5000 D0 -> Arduino Pin D4` (Right edge detection (LOW = tabletop, HIGH = abyss))
+  - `TCRT5000 VCC (both) -> Arduino 5V` (Sensor logic power)
+  - `TCRT5000 GND (both) -> Arduino GND` (Sensor ground)
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Left motor throttle PWM)
+  - `Arduino Pin D6 -> L298N IN1` (Left motor forward logic)
+  - `Arduino Pin D7 -> L298N IN2` (Left motor reverse logic)
+  - `Arduino Pin D8 -> L298N IN3` (Right motor reverse logic)
+  - `Arduino Pin D9 -> L298N IN4` (Right motor forward logic)
+  - `Arduino Pin D10 (PWM) -> L298N ENB` (Right motor throttle PWM)
+  - `Arduino Pin D12 -> Buzzer (+)` (Acoustic cliff alert)
+
+### Guide 13: Build a Mini Sumo Combat Robot (Ultrasonic Opponent Radar + Line Edge IR + High-Torque N20s)
+- **URL:** https://robobuilds.in/?guide=sumo-robot-combat
+- **Difficulty:** Intermediate | **Category:** Autonomous Rovers
+- **Time to Build:** 4 Hours | **Budget:** ₹2,950
+- **Primary Microcontroller:** arduino-nano
+- **Motor Driver / Power Stage:** tb6612
+- **Detailed Summary:** Enter competitive autonomous robotics with an authentic 500g Mini-Sumo dohyo battler. Equipped with an Arduino Nano, high-efficiency TB6612FNG MOSFET driver, twin 6V 600RPM metal-geared N20 motors with high-traction silicone tires, an HC-SR04 opponent tracking radar, and downward-looking IR line sensors to avoid stepping out of the white ring boundary.
+- **Bill of Materials:**
+  - Arduino Nano V3 (1x): Sumo Combat Tactics Brain
+  - TB6612FNG Dual MOSFET Driver (1x): High-Efficiency Motor Driver
+  - N20 Metal Micro Gearmotors (6V 600RPM) (2x): High-Torque Drive Train
+  - High-Traction Silicone Sumo Tires (2x): Dohyo Grip & Traction
+  - HC-SR04 Ultrasonic Sensor (1x): Opponent Detection Radar
+  - TCRT5000 IR Line Sensor Modules (2x): White Ring Border Detection
+  - Steel/Aluminum Sumo Scoop Wedge (1x): Opponent Lift & Incline
+  - 2S LiPo Battery (7.4V 850mAh) (1x): High-Discharge Power Pack
+- **Master Pinout Wiring Table:**
+  - `Arduino Nano Pin D2 -> Left TCRT5000 D0` (Left dohyo white border sensor (Active LOW on white line))
+  - `Arduino Nano Pin D3 -> Right TCRT5000 D0` (Right dohyo white border sensor (Active LOW on white line))
+  - `Arduino Nano Pin D4 -> HC-SR04 Trig` (Ultrasonic radar trigger pulse)
+  - `Arduino Nano Pin D5 -> HC-SR04 Echo` (Ultrasonic radar echo return pulse)
+  - `Arduino Nano Pin D6 (PWM) -> TB6612 PWMA` (Left motor throttle PWM)
+  - `Arduino Nano Pin D7 -> TB6612 AIN1` (Left motor direction logic 1)
+  - `Arduino Nano Pin D8 -> TB6612 AIN2` (Left motor direction logic 2)
+  - `Arduino Nano Pin D9 (PWM) -> TB6612 PWMB` (Right motor throttle PWM)
+  - `Arduino Nano Pin D10 -> TB6612 BIN1` (Right motor direction logic 1)
+  - `Arduino Nano Pin D11 -> TB6612 BIN2` (Right motor direction logic 2)
+  - `Arduino Nano Pin D12 -> TB6612 STBY` (Driver Standby Enable (HIGH = active))
+
+### Guide 14: Build an Autonomous Maze-Solving Robot (Triple Sonar Array + Left-Hand Wall Follower)
+- **URL:** https://robobuilds.in/?guide=maze-solving-robot
+- **Difficulty:** Intermediate | **Category:** Autonomous Rovers
+- **Time to Build:** 4.5 Hours | **Budget:** ₹2,400
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Master classical algorithmic robotics navigation. Armed with three HC-SR04 ultrasonic rangefinders mounted Left, Front, and Right, this robot navigates complex labyrinths without prior maps. By executing the rigorous Left-Hand Rule and dead-end detection, it systematically finds the maze exit.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Algorithmic Navigator
+  - HC-SR04 Ultrasonic Sensors (3x): Left, Front & Right Rangefinders
+  - L298N Dual H-Bridge Driver (1x): Motor Power Stage
+  - TT Geared DC Motors & Rubber Wheels (2x): Differential Propulsion
+  - Multi-Sensor Acrylic Sensor Mounts (3x): Acoustic Sensor Housing
+  - 2WD Acrylic Robot Chassis (1x): Structural Base
+  - Dual 18650 Li-Ion Battery Pack (1x): Motor & Board Power
+- **Master Pinout Wiring Table:**
+  - `Arduino Pin D2 -> Left Sonar Trig` (Left ultrasonic trigger)
+  - `Arduino Pin D3 -> Left Sonar Echo` (Left ultrasonic echo return)
+  - `Arduino Pin D4 -> Front Sonar Trig` (Front ultrasonic trigger)
+  - `Arduino Pin D11 -> Front Sonar Echo` (Front ultrasonic echo return)
+  - `Arduino Pin D12 -> Right Sonar Trig` (Right ultrasonic trigger)
+  - `Arduino Pin D13 -> Right Sonar Echo` (Right ultrasonic echo return)
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Left motor throttle PWM)
+  - `Arduino Pin D6 -> L298N IN1` (Left motor forward logic)
+  - `Arduino Pin D7 -> L298N IN2` (Left motor reverse logic)
+  - `Arduino Pin D8 -> L298N IN3` (Right motor reverse logic)
+  - `Arduino Pin D9 -> L298N IN4` (Right motor forward logic)
+  - `Arduino Pin D10 (PWM) -> L298N ENB` (Right motor throttle PWM)
+
+### Guide 15: Build an Autonomous Fire-Fighting Robot (Flame Sensor Array + Submersible Pump + Water Nozzle)
+- **URL:** https://robobuilds.in/?guide=fire-fighting-robot
+- **Difficulty:** Intermediate | **Category:** Autonomous Rovers
+- **Time to Build:** 4 Hours | **Budget:** ₹2,750
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Build a life-saving autonomous first responder robot. Equipped with three directional optical infrared flame sensors (760nm-1100nm), an SG90 nozzle-aiming servo, an isolated 5V relay switching a 120L/H submersible water pump, and differential drive, this rover searches for open candle flames, closes in, aims its stream, and extinguishes the fire.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Emergency Response Brain
+  - 3-Channel Flame Sensor Array (1x): Fire Optical Direction Tracking
+  - Mini Submersible 5V DC Water Pump (1x): Water Extinguisher Jet
+  - 1-Channel 5V Relay Module (1x): High-Current Pump Switch
+  - SG90 Micro Servo Motor (1x): Extinguisher Nozzle Aiming Pan
+  - L298N Dual H-Bridge Driver (1x): Rover Propulsion Stage
+  - TT Geared DC Motors & Wheels (2x): Mobility Actuators
+  - Water Reservoir Tank (Bottle/Canister) (1x): Onboard Water Supply
+  - Dual 18650 Battery Pack (7.4V) (1x): System Power Source
+- **Master Pinout Wiring Table:**
+  - `Flame Sensor Left D0 -> Arduino Pin A0` (Left fire detector (LOW when flame seen))
+  - `Flame Sensor Center D0 -> Arduino Pin A1` (Center fire detector (LOW when flame seen))
+  - `Flame Sensor Right D0 -> Arduino Pin A2` (Right fire detector (LOW when flame seen))
+  - `Arduino Pin D4 -> Relay Module IN` (Activates submersible water pump (Active LOW))
+  - `Arduino Pin D11 -> SG90 Servo Signal` (Extinguisher nozzle aim angle)
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Left motor throttle PWM)
+  - `Arduino Pin D6 -> L298N IN1` (Left motor forward logic)
+  - `Arduino Pin D7 -> L298N IN2` (Left motor reverse logic)
+  - `Arduino Pin D8 -> L298N IN3` (Right motor reverse logic)
+  - `Arduino Pin D9 -> L298N IN4` (Right motor forward logic)
+  - `Arduino Pin D10 (PWM) -> L298N ENB` (Right motor throttle PWM)
+  - `Relay COM & NO -> Water Pump & Battery (+)` (Isolated DC power switching for pump)
+
+### Guide 16: Build a Spider Quadruped Walking Robot (8-12 SG90 Servos + PCA9685 I2C + Inverse Kinematics)
+- **URL:** https://robobuilds.in/?guide=quadruped-spider-robot
+- **Difficulty:** Intermediate | **Category:** Autonomous Rovers
+- **Time to Build:** 6 Hours | **Budget:** ₹3,850
+- **Primary Microcontroller:** arduino-nano
+- **Motor Driver / Power Stage:** pca9685
+- **Detailed Summary:** Step into advanced biomimetic legged locomotion. Construct an 8-DOF quadruped spider robot featuring four 2-joint articulated legs (Hip and Knee per leg). An I2C PCA9685 16-channel PWM driver delivers glitch-free multi-servo coordination, executing smooth creep gaits, trot sequences, and omnidirectional steering.
+- **Bill of Materials:**
+  - Arduino Nano V3 (1x): Gait Kinematics Sequencer
+  - PCA9685 16-Channel 12-Bit PWM Driver (1x): Dedicated Multi-Servo I2C Hub
+  - TowerPro SG90 9g Micro Servos (8x): Hip & Knee Leg Actuators
+  - Quadruped Spider Chassis Kit (1x): Articulated Biomimetic Frame
+  - High-Current Step-Down Buck Converter (LM2596) (1x): 5V 3A Servo Bus Regulator
+  - 2S LiPo Battery (7.4V 1500mAh) (1x): System Power Source
+  - 1000µF 16V Low-ESR Capacitor (1x): Servo Bus Decoupling
+- **Master Pinout Wiring Table:**
+  - `Arduino Nano Pin A4 (SDA) -> PCA9685 SDA` (I2C Serial Data bus)
+  - `Arduino Nano Pin A5 (SCL) -> PCA9685 SCL` (I2C Serial Clock bus)
+  - `Arduino Nano 5V -> PCA9685 VCC` (Logic power for PCA9685 chip)
+  - `Arduino Nano GND -> PCA9685 GND` (Logic common ground)
+  - `Buck Converter Output (5.2V) -> PCA9685 V+ Screw Terminal` (High-current servo power rail)
+  - `Buck Converter GND -> PCA9685 GND Screw Terminal` (High-current servo ground)
+  - `PCA9685 Channels 0 & 1 -> Front-Left Leg (Hip & Knee Servos)` (Leg 1 articulation)
+  - `PCA9685 Channels 2 & 3 -> Front-Right Leg (Hip & Knee Servos)` (Leg 2 articulation)
+  - `PCA9685 Channels 4 & 5 -> Rear-Left Leg (Hip & Knee Servos)` (Leg 3 articulation)
+  - `PCA9685 Channels 6 & 7 -> Rear-Right Leg (Hip & Knee Servos)` (Leg 4 articulation)
+
+### Guide 17: Build an Automated Pick-and-Place Workcell (4-DOF Manipulator + IR Part Proximity + Sequence Memory)
+- **URL:** https://robobuilds.in/?guide=pick-and-place-robot
+- **Difficulty:** Intermediate | **Category:** Robotic Arms
+- **Time to Build:** 4 Hours | **Budget:** ₹3,400
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** pca9685
+- **Detailed Summary:** Model a modern factory assembly line in your workshop. This automated pick-and-place workcell pairs a 4-DOF articulated robotic arm with an infrared presence detector. When a part arrives at the pickup conveyor hopper, the arm wakes up, picks the workpiece, transfers it along a calibrated trajectory, and stacks it neatly in the dispatch bin.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Factory Cell PLC Master
+  - PCA9685 16-Channel 12-Bit PWM Driver (1x): Precision Servo Joint Interface
+  - MG996R Metal Gear Servos (2x): Base Yaw & Shoulder Actuators
+  - SG90 Micro Servos (2x): Elbow Pitch & Claw Gripper
+  - Infrared Proximity Sensor Module (1x): Workpiece Arrival Detection
+  - 4-DOF Acrylic Arm Mechanical Kit (1x): Articulated Manipulator Linkage
+  - Tactile Pushbuttons with Caps (2x): Teach & Run Mode Controls
+  - 5V 4A Regulated DC Power Supply (1x): Dedicated Servo Rail Power
+- **Master Pinout Wiring Table:**
+  - `Arduino Pin A4 (SDA) -> PCA9685 SDA` (I2C Serial Data bus)
+  - `Arduino Pin A5 (SCL) -> PCA9685 SCL` (I2C Serial Clock bus)
+  - `Arduino Pin D2 (Interrupt) -> IR Proximity Sensor Out` (Workpiece arrival trigger (Active LOW))
+  - `Arduino Pin D3 -> Cycle Start Pushbutton` (Manual cycle trigger (Internal PULLUP))
+  - `PCA9685 Ch 0 -> Base Servo (MG996R)` (Horizontal rotation across pick & drop bins)
+  - `PCA9685 Ch 1 -> Shoulder Servo (MG996R)` (Primary boom arm elevation)
+  - `PCA9685 Ch 2 -> Elbow Servo (SG90)` (Secondary forearm reach extension)
+  - `PCA9685 Ch 3 -> Gripper Claw Servo (SG90)` (Mechanical part grasping and release)
+
+### Guide 18: Build an Autonomous Metal-Detector Rover (Inductive Proximity Sensor + Audio Alarm + L298N)
+- **URL:** https://robobuilds.in/?guide=metal-detector-robot
+- **Difficulty:** Intermediate | **Category:** Autonomous Rovers
+- **Time to Build:** 3 Hours | **Budget:** ₹2,350
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Turn an Arduino robot into an autonomous treasure hunter. This rover sweeps a ground-level inductive proximity sensor (LJ12A3-4-Z/BX) or search coil across sandy and paved terrain. When ferrous or non-ferrous metal is detected, the rover immediately stops, activates a high-decibel audio alarm, and flashes LED search beacons.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Rover Controller Brain
+  - LJ12A3-4-Z/BX Inductive Proximity Sensor (1x): Metal Detection Coil
+  - L298N Dual H-Bridge Driver (1x): Motor Power Stage
+  - TT Geared DC Motors & Rubber Wheels (2x): Drive Actuators
+  - 2WD Acrylic Robot Chassis (1x): Platform Frame
+  - Active Piezo Buzzer & High-Flux LEDs (1x each): Audio/Visual Treasure Beacons
+  - 10kΩ & 4.7kΩ Resistors (1x each): Sensor Signal Voltage Divider
+  - Dual 18650 Li-Ion Battery Pack (1x): System Power
+- **Master Pinout Wiring Table:**
+  - `LJ12A3 Brown (+) -> Battery 7.4V (+)` (Sensor operating power)
+  - `LJ12A3 Blue (-) -> Battery GND & Arduino GND` (Sensor ground return)
+  - `LJ12A3 Black (Signal) -> Voltage Divider (-> Arduino Pin D2)` (Metal detected active LOW pulse)
+  - `Arduino Pin D3 -> Active Piezo Buzzer (+)` (Acoustic treasure alert tone)
+  - `Arduino Pin D4 -> LED Search Beacon (+)` (Visual strobe light)
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Left motor throttle PWM)
+  - `Arduino Pin D6 -> L298N IN1` (Left motor forward logic)
+  - `Arduino Pin D7 -> L298N IN2` (Left motor reverse logic)
+  - `Arduino Pin D8 -> L298N IN3` (Right motor reverse logic)
+  - `Arduino Pin D9 -> L298N IN4` (Right motor forward logic)
+  - `Arduino Pin D10 (PWM) -> L298N ENB` (Right motor throttle PWM)
+
+### Guide 19: Build an Autonomous Surface-Cleaning Robot (Counter-Rotating Sweeper + Mini DC Vacuum + Debris Bin)
+- **URL:** https://robobuilds.in/?guide=garbage-cleaning-robot
+- **Difficulty:** Intermediate | **Category:** Fun & Utility
+- **Time to Build:** 4 Hours | **Budget:** ₹2,850
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Build your own domestic Roomba-style automated cleaning robot. Combining dual counter-rotating sweeper brushes that flick dust and crumbs inwards, a high-speed 12V mini centrifugal intake vacuum fan, a mesh dust collection bin, and an HC-SR04 sonar collision avoidance system, this robot autonomously sweeps and vacuums your room.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Cleaning Navigation Controller
+  - L298N Dual H-Bridge Driver (1x): Wheel Motors & Sweeper Driver
+  - 12V High-RPM Centrifugal Blower Fan (1x): Suction Intake Impeller
+  - 1-Channel 5V Relay Module (1x): Vacuum Blower Power Switch
+  - Counter-Rotating Nylon Sweeper Brushes (2x): Debris Channeling
+  - TT Geared DC Motors & Rubber Wheels (2x): Rover Propulsion
+  - HC-SR04 Ultrasonic Sensor (1x): Room Obstacle Avoidance
+  - Dust Collection Tray & Mesh Filter (1x): Debris Storage Compartment
+  - 3S LiPo or 3x 18650 Battery Pack (11.1V) (1x): High-Power Vacuum & Motor Bus
+- **Master Pinout Wiring Table:**
+  - `Arduino Pin D4 -> Relay Module IN` (Vacuum blower fan activation (Active LOW))
+  - `Arduino Pin D2 -> HC-SR04 Trig` (Sonar trigger pulse)
+  - `Arduino Pin D3 -> HC-SR04 Echo` (Sonar echo return pulse)
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Left motor throttle PWM)
+  - `Arduino Pin D6 -> L298N IN1` (Left motor forward logic)
+  - `Arduino Pin D7 -> L298N IN2` (Left motor reverse logic)
+  - `Arduino Pin D8 -> L298N IN3` (Right motor reverse logic)
+  - `Arduino Pin D9 -> L298N IN4` (Right motor forward logic)
+  - `Arduino Pin D10 (PWM) -> L298N ENB` (Right motor throttle PWM)
+  - `Arduino Pin D11 -> L298N Auxiliary / Sweeper Motor` (Engages counter-rotating sweeper brushes)
+
+### Guide 20: Build a Wireless All-Terrain Tracked Tank (Track Chassis + nRF24L01 RF Remote + L298N)
+- **URL:** https://robobuilds.in/?guide=wireless-controlled-tank
+- **Difficulty:** Intermediate | **Category:** IoT & Wireless
+- **Time to Build:** 4 Hours | **Budget:** ₹3,600
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Master off-road rugged robotics. Build an all-terrain caterpillar track tank rover driven by high-torque DC gearboxes that powers through gravel, mud, and inclines up to 30 degrees. Command it from up to 100 meters away using an ergonomic handheld nRF24L01+ 2.4GHz dual-axis analog joystick transmitter.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Tank Rover Controller
+  - Arduino Nano V3 (1x): Handheld Transmitter Controller
+  - nRF24L01+ 2.4GHz RF Transceivers (2x): Long-Range Teleoperation Link
+  - L298N Dual H-Bridge Driver (1x): High-Current Tank Drive Stage
+  - Continuous Rubber Tracked Chassis Kit (1x): All-Terrain Mobility Base
+  - Dual-Axis Analog Joystick Module (1x): Thumbstick Driving Controller
+  - 3S 11.1V LiPo Battery (1800mAh) (1x): Tank High-Torque Power Pack
+  - 9V Battery with Snap Connector (1x): Handheld Transmitter Power
+- **Master Pinout Wiring Table:**
+  - `Handheld Nano A0 -> Joystick X-Axis` (Steering input (Left/Right))
+  - `Handheld Nano A1 -> Joystick Y-Axis` (Throttle input (Forward/Reverse))
+  - `Handheld Nano D9/D10 -> Transmitter nRF24 CE/CSN` (SPI RF enable lines)
+  - `Tank Uno D9/D10 -> Receiver nRF24 CE/CSN` (SPI RF enable lines)
+  - `Tank Uno D5 (PWM) -> L298N ENA` (Left track throttle PWM)
+  - `Tank Uno D6 -> L298N IN1` (Left track forward logic)
+  - `Tank Uno D7 -> L298N IN2` (Left track reverse logic)
+  - `Tank Uno D8 -> L298N IN3` (Right track reverse logic)
+  - `Tank Uno D4 -> L298N IN4` (Right track forward logic)
+  - `Tank Uno D3 (PWM) -> L298N ENB` (Right track throttle PWM)
+
+### Guide 21: Build a 2-Axis Camera Pan-Tilt Tracking Turret (Dual Servos + Joystick / Serial Tracking)
+- **URL:** https://robobuilds.in/?guide=camera-pan-tilt-tracker
+- **Difficulty:** Intermediate | **Category:** Robotic Arms
+- **Time to Build:** 2.5 Hours | **Budget:** ₹1,650
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** servos
+- **Detailed Summary:** Build a versatile 2-axis camera gimbal and turret. Using an SG90/MG90S pan servo (horizontal azimuth 0-180°) and tilt servo (vertical elevation 15-165°), this system mounts any webcam, Raspberry Pi camera, or laser pointer. Control it manually via an analog joystick or stream serial coordinates from OpenCV face-tracking scripts.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Gimbal Motion Controller
+  - 2-DOF Pan-Tilt Bracket Mechanism (1x): Azimuth & Elevation Gimbal
+  - MG90S Metal-Gear Micro Servos (2x): Pan & Tilt Actuators
+  - Dual-Axis Analog Joystick Module (1x): Manual Teleoperation Stick
+  - Webcam / Pi Camera Mount Plate (1x): Optical Payload Platform
+  - 1000µF 16V Electrolytic Capacitor (1x): Servo Bus Decoupling
+  - 5V 2A Regulated DC Power Adapter (1x): Dedicated Servo Rail Power
+- **Master Pinout Wiring Table:**
+  - `Arduino Pin D9 (PWM) -> Pan Servo Signal (Orange/White)` (Horizontal yaw rotation (0-180°))
+  - `Arduino Pin D10 (PWM) -> Tilt Servo Signal (Orange/White)` (Vertical pitch elevation (20-160°))
+  - `Joystick VRX -> Arduino Pin A0` (Pan joystick analog voltage (0-1023))
+  - `Joystick VRY -> Arduino Pin A1` (Tilt joystick analog voltage (0-1023))
+  - `Joystick SW -> Arduino Pin D2 (INPUT_PULLUP)` (Center click: reset turret to 90°/90°)
+  - `External 5V (+) -> Servo Red (+) Wires` (Dedicated high-current servo rail)
+  - `External GND (-) -> Servo Brown (-) & Arduino GND` (Common ground reference)
+
+### Guide 22: Build a Dual-Axis Sun-Tracking Solar Robot (Quad LDR Baffle + Dual Micro Servos)
+- **URL:** https://robobuilds.in/?guide=solar-tracking-robot-panel
+- **Difficulty:** Intermediate | **Category:** Fun & Utility
+- **Time to Build:** 3 Hours | **Budget:** ₹1,750
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** servos
+- **Detailed Summary:** Maximize solar photovoltaic energy harvest. Build a 2-axis heliostat robot that autonomously tracks the sun across azimuth (East to West) and elevation (Horizon to Zenith). Four light-dependent resistors separated by a 3D printed or cardboard cross baffle measure differential shadows, commanding two micro servos to keep a miniature solar panel perpendicular to incoming sunlight.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Heliostat Calculation Brain
+  - Light Dependent Resistors (LDR GL5528) (4x): Quadrant Optical Irradiance Sensors
+  - 10kΩ Metal Film Resistors (4x): LDR Voltage Divider Network
+  - TowerPro SG90 Micro Servos (2x): Azimuth & Elevation Joint Motors
+  - Optical Cross Baffle (Cardboard/3D Print) (1x): Quadrant Shadow Divider
+  - Miniature 5V/6V Solar Panel (1x): Photovoltaic Payload
+  - 2-Axis Pan-Tilt Bracket Kit (1x): Gimbal Articulation Frame
+- **Master Pinout Wiring Table:**
+  - `Top-Left LDR Divider -> Arduino Pin A0` (Top-Left irradiance reading)
+  - `Top-Right LDR Divider -> Arduino Pin A1` (Top-Right irradiance reading)
+  - `Bottom-Left LDR Divider -> Arduino Pin A2` (Bottom-Left irradiance reading)
+  - `Bottom-Right LDR Divider -> Arduino Pin A3` (Bottom-Right irradiance reading)
+  - `Arduino Pin D9 (PWM) -> Horizontal Azimuth Servo Signal` (East-West rotation (0-180°))
+  - `Arduino Pin D10 (PWM) -> Vertical Elevation Servo Signal` (Horizon-Zenith tilt (20-160°))
+  - `Solar Panel (+) -> Arduino Pin A4 (via 10k divider)` (Measures generated solar voltage output)
+
+### Guide 23: Build a Two-Wheeled Self-Balancing Robot (MPU6050 IMU + Kalman/Complementary Filter + PID + Encoders)
+- **URL:** https://robobuilds.in/?guide=self-balancing-robot
+- **Difficulty:** Advanced | **Category:** Autonomous Rovers
+- **Time to Build:** 6 Hours | **Budget:** ₹4,200
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** tb6612
+- **Detailed Summary:** Master the holy grail of classical control theory: the Segway-style inverted pendulum self-balancing robot. Equipped with an MPU6050 6-axis gyro/accelerometer, an ultra-fast complementary pitch filter, a high-frequency Proportional-Integral-Derivative (PID) control algorithm, and high-efficiency TB6612FNG MOSFET drivers, this robot balances indefinitely on two wheels and resists physical push disturbances.
+- **Bill of Materials:**
+  - Arduino Uno R3 or Nano V3 (1x): High-Speed Control Loop MCU
+  - MPU6050 6-Axis IMU Module (1x): Angle & Angular Velocity Sensor
+  - TB6612FNG Dual MOSFET Motor Driver (1x): High-Efficiency Motor Driver
+  - 12V High-Torque Geared DC Motors with Encoders (2x): Rapid Response Drive Train
+  - High-Traction 65mm Rubber Wheels (2x): Balancing Contact Patch
+  - Two-Tier Upright Aluminum Chassis Kit (1x): Inverted Pendulum Tower Frame
+  - 3S LiPo Battery (11.1V 1500mAh) (1x): High-Current Power Pack
+- **Master Pinout Wiring Table:**
+  - `Arduino Pin A4 (SDA) -> MPU6050 SDA` (I2C Serial Data bus)
+  - `Arduino Pin A5 (SCL) -> MPU6050 SCL` (I2C Serial Clock bus)
+  - `Arduino Pin D2 (INT0) -> MPU6050 INT` (Data-Ready hardware interrupt (100Hz loop sync))
+  - `Arduino Pin D6 (PWM) -> TB6612 PWMA` (Left motor throttle PWM)
+  - `Arduino Pin D7 -> TB6612 AIN1` (Left motor direction logic 1)
+  - `Arduino Pin D8 -> TB6612 AIN2` (Left motor direction logic 2)
+  - `Arduino Pin D9 (PWM) -> TB6612 PWMB` (Right motor throttle PWM)
+  - `Arduino Pin D10 -> TB6612 BIN1` (Right motor direction logic 1)
+  - `Arduino Pin D11 -> TB6612 BIN2` (Right motor direction logic 2)
+  - `Arduino Pin D12 -> TB6612 STBY` (Driver Standby Enable (HIGH = active))
+
+### Guide 24: Build a High-Speed PID Line-Follower Robot (5-8 IR Sensor Array + Differential Drive)
+- **URL:** https://robobuilds.in/?guide=pid-line-follower-robot
+- **Difficulty:** Advanced | **Category:** Line Trackers
+- **Time to Build:** 3-4 Hours | **Budget:** ₹2,400
+- **Primary Microcontroller:** Arduino Nano
+- **Motor Driver / Power Stage:** TB6612FNG
+- **Detailed Summary:** Beginners make line followers with clumsy 'if left sensor sees line, turn left' logic, causing horrible wobbling. In this guide, you will learn the mathematical foundation of PID (Proportional-Integral-Derivative) control to calculate continuous micro-adjustments for smooth racing trajectories.
+- **Bill of Materials:**
+  - Arduino Nano or Uno (1x): Fast sampling loop microcontroller
+  - 5-Channel IR Reflective Sensor Array (1x): Detects high-contrast line position
+  - TB6612FNG Dual Motor Driver (1x): High-efficiency MOSFET driver (cooler than L298N)
+  - 2WD Lightweight Chassis (1x): Low center of gravity frame
+  - N20 Micro Metal Gearmotors (6V 600RPM) (2x): High-speed, responsive drive wheels
+  - 2S 7.4V LiPo Battery (800-1200mAh) (1x): High C-rate instant current delivery
+- **Master Pinout Wiring Table:**
+  - `IR Sensor 1 (Far Left) -> Arduino Analog Pin A0` (Line detection position weight: -2)
+  - `IR Sensor 2 (Mid Left) -> Arduino Analog Pin A1` (Line detection position weight: -1)
+  - `IR Sensor 3 (Center) -> Arduino Analog Pin A2` (Line detection position weight: 0 (Target))
+  - `IR Sensor 4 (Mid Right) -> Arduino Analog Pin A3` (Line detection position weight: +1)
+  - `IR Sensor 5 (Far Right) -> Arduino Analog Pin A4` (Line detection position weight: +2)
+  - `Arduino Pin D3 -> TB6612 PWMA` (Left motor speed control)
+  - `Arduino Pin D4 -> TB6612 AIN1` (Left motor phase 1)
+  - `Arduino Pin D5 -> TB6612 AIN2` (Left motor phase 2)
+  - `Arduino Pin D6 -> TB6612 BIN1` (Right motor phase 1)
+  - `Arduino Pin D7 -> TB6612 BIN2` (Right motor phase 2)
+  - `Arduino Pin D9 -> TB6612 PWMB` (Right motor speed control)
+  - `Arduino Pin D8 -> TB6612 STBY` (Standby enable (HIGH to run))
+
+### Guide 25: Build a 2D Autonomous SLAM Mapping Robot (Rotating Ultrasonic/LiDAR + Wheel Encoders + Serial Telemetry)
+- **URL:** https://robobuilds.in/?guide=autonomous-mapping-robot
+- **Difficulty:** Advanced | **Category:** Autonomous Rovers
+- **Time to Build:** 7 Hours | **Budget:** ₹5,400
+- **Primary Microcontroller:** arduino-mega
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Step into professional autonomous robotics research. Build a 2D SLAM mapping mobile robot featuring an Arduino Mega 2560, dual optical wheel encoders, a 180-degree servo-swept ultrasonic rangefinder (or 360° RPLiDAR), and high-speed telemetry streaming polar coordinate point clouds over serial to a live PC Processing or Python grid mapper.
+- **Bill of Materials:**
+  - Arduino Mega 2560 R3 (1x): Master SLAM Telemetry Engine
+  - SG90 Micro Servo (Pan Turret) (1x): 180° Rangefinder Azimuth Sweeper
+  - HC-SR04 Ultrasonic or TFmini LiDAR (1x): Range Measurement Sensor
+  - Dual Optical Wheel Encoder Discs & Sensors (2x): Dead-Reckoning Odometry
+  - L298N Dual H-Bridge Driver (1x): Motor Power Stage
+  - TT Geared Motors & Rubber Wheels (2x): Drive Actuators
+  - 2WD/4WD Sturdy Multi-Tier Acrylic Chassis (1x): Rigid Robot Platform
+  - 3S 11.1V LiPo Battery (2200mAh) (1x): High-Capacity Power Pack
+- **Master Pinout Wiring Table:**
+  - `Left Wheel Encoder OUT -> Mega Pin D18 (INT5)` (Left wheel tick counter ISR)
+  - `Right Wheel Encoder OUT -> Mega Pin D19 (INT4)` (Right wheel tick counter ISR)
+  - `SG90 Pan Servo Signal -> Mega Pin D11 (PWM)` (Sweeps rangefinder from 0° to 180°)
+  - `HC-SR04 Trig -> Mega Pin D12` (Sonar trigger pulse)
+  - `HC-SR04 Echo -> Mega Pin D13` (Sonar echo return pulse)
+  - `Mega Pin D2 (PWM) -> L298N ENA` (Left motor throttle PWM)
+  - `Mega Pin D3 -> L298N IN1` (Left motor forward logic)
+  - `Mega Pin D4 -> L298N IN2` (Left motor reverse logic)
+  - `Mega Pin D5 -> L298N IN3` (Right motor reverse logic)
+  - `Mega Pin D6 -> L298N IN4` (Right motor forward logic)
+  - `Mega Pin D7 (PWM) -> L298N ENB` (Right motor throttle PWM)
+
+### Guide 26: Build a Stair & Obstacle Climbing Robot (Tri-Star Wheel Cluster + High-Torque Planetary Motors)
+- **URL:** https://robobuilds.in/?guide=stair-climbing-robot
+- **Difficulty:** Advanced | **Category:** Autonomous Rovers
+- **Time to Build:** 6.5 Hours | **Budget:** ₹4,800
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Conquer vertical architectural obstacles. This extreme all-terrain robot employs rotating tri-star planetary wheel assemblies (three wheels mounted on a 120-degree rotating star spider per side). On flat ground, the lower two wheels roll normally; upon encountering a vertical curb or stair riser, the entire tri-star cluster rotates, vaulting over the obstacle with zero wheel slip.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Terrain Traversal Controller
+  - Tri-Star 3-Wheel Planetary Hubs (2x or 4x): Rotating Star Climber Assemblies
+  - 12V High-Torque Planetary Geared DC Motors (2x): High-Torque Drive Train
+  - L298N Dual H-Bridge Driver (1x): Heavy Motor Power Stage
+  - HC-SR04 Ultrasonic Sensor (1x): Stair Riser Height Profiler
+  - MPU6050 6-Axis IMU (1x): Chassis Pitch & Incline Telemetry
+  - Heavy-Duty Aluminum Robot Frame (1x): Rugged Structural Chassis
+  - 3S LiPo Battery (11.1V 2200mAh) (1x): High-Current Power Pack
+- **Master Pinout Wiring Table:**
+  - `Arduino Pin A4 (SDA) -> MPU6050 SDA` (I2C pitch angle telemetry)
+  - `Arduino Pin A5 (SCL) -> MPU6050 SCL` (I2C pitch clock line)
+  - `Arduino Pin D2 -> HC-SR04 Trig` (Stair riser detection trigger)
+  - `Arduino Pin D3 -> HC-SR04 Echo` (Stair riser distance measurement)
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Left climber cluster PWM)
+  - `Arduino Pin D6 -> L298N IN1` (Left climber forward logic)
+  - `Arduino Pin D7 -> L298N IN2` (Left climber reverse logic)
+  - `Arduino Pin D8 -> L298N IN3` (Right climber reverse logic)
+  - `Arduino Pin D9 -> L298N IN4` (Right climber forward logic)
+  - `Arduino Pin D10 (PWM) -> L298N ENB` (Right climber cluster PWM)
+
+### Guide 27: Build a Precision Odometry Dead-Reckoning Robot (Dual Optical Encoders + Hardware ISR + Pose Estimation)
+- **URL:** https://robobuilds.in/?guide=robot-odometry-encoder
+- **Difficulty:** Advanced | **Category:** Autonomous Rovers
+- **Time to Build:** 5 Hours | **Budget:** ₹3,100
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Master state estimation and mathematical ground dead-reckoning. Using dual optical slotted wheel encoders monitored via hardware interrupt routines (ISRs), this robot calculates instantaneous differential drive kinematics, updating its exact Cartesian world coordinates (X, Y in millimeters) and heading angle (Theta in radians) to navigate precise geometric waypoints.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Kinematic Math Engine
+  - LM393 Optical Slotted Encoder Modules (2x): Wheel Tick Detection
+  - 20-Slot Precision Encoder Discs (2x): Quadrature Wheel Target
+  - L298N Dual H-Bridge Driver (1x): Closed-Loop Motor Driver
+  - TT Geared DC Motors & Rubber Wheels (2x): Calibrated Drive Train
+  - 2WD Acrylic Robot Chassis (1x): Structural Base
+  - Dual 18650 Battery Pack (7.4V) (1x): Stable Power Supply
+- **Master Pinout Wiring Table:**
+  - `Left Encoder OUT -> Arduino Pin D2 (INT0)` (Left wheel tick hardware interrupt)
+  - `Right Encoder OUT -> Arduino Pin D3 (INT1)` (Right wheel tick hardware interrupt)
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Left motor throttle PWM)
+  - `Arduino Pin D6 -> L298N IN1` (Left motor forward logic)
+  - `Arduino Pin D7 -> L298N IN2` (Left motor reverse logic)
+  - `Arduino Pin D8 -> L298N IN3` (Right motor reverse logic)
+  - `Arduino Pin D9 -> L298N IN4` (Right motor forward logic)
+  - `Arduino Pin D10 (PWM) -> L298N ENB` (Right motor throttle PWM)
+
+### Guide 28: Build a High-Speed Delta / SCARA Robot (3x NEMA 17 Steppers + A4988 Drivers + Inverse Kinematics)
+- **URL:** https://robobuilds.in/?guide=delta-scara-robot-arm
+- **Difficulty:** Advanced | **Category:** Robotic Arms
+- **Time to Build:** 8 Hours | **Budget:** ₹6,200
+- **Primary Microcontroller:** arduino-mega
+- **Motor Driver / Power Stage:** a4988
+- **Detailed Summary:** Step into advanced parallel robotics engineering. Delta robots dominate high-speed food packaging and electronics assembly. Featuring three stationary NEMA 17 stepper motors mounted on an upper triangular frame, lightweight carbon fiber parallel pushrods, and a moving end-effector platform, this robot solves real-time 3D inverse kinematics to achieve blisteringly fast 120 pick-and-place cycles per minute.
+- **Bill of Materials:**
+  - Arduino Mega 2560 R3 (1x): Inverse Kinematics Trajectory Master
+  - NEMA 17 Stepper Motors (1.8° step) (3x): Stationary Parallel Joint Motors
+  - A4988 Stepper Motor Driver Modules (3x): Microstepping Power Drivers
+  - RAMPS 1.4 or Custom Stepper Shield (1x): Wiring Distribution Hub
+  - Carbon Fiber Parallel Pushrods with Traxxas Ball Ends (6x): Zero-Backlash Parallel Links
+  - Upper Base & Moving Lower End-Effector (1x each): Structural Triangular Plates
+  - Miniature 12V Electromagnet or Vacuum Suction Cup (1x): High-Speed End-Effector Tool
+  - 12V 5A Regulated DC Power Supply (1x): Stepper Motor Power Rail
+- **Master Pinout Wiring Table:**
+  - `Mega Pin D54 (A0) -> Driver 1 STEP (Axis A)` (Motor 1 step pulse generation)
+  - `Mega Pin D55 (A1) -> Driver 1 DIR (Axis A)` (Motor 1 direction logic)
+  - `Mega Pin D60 (A6) -> Driver 2 STEP (Axis B)` (Motor 2 step pulse generation)
+  - `Mega Pin D61 (A7) -> Driver 2 DIR (Axis B)` (Motor 2 direction logic)
+  - `Mega Pin D46 -> Driver 3 STEP (Axis C)` (Motor 3 step pulse generation)
+  - `Mega Pin D48 -> Driver 3 DIR (Axis C)` (Motor 3 direction logic)
+  - `Mega Pin D38 -> All Drivers ENABLE` (Active LOW stepper power enable)
+  - `Mega Pin D10 -> Electromagnet / Suction Relay` (End-effector tool activation)
+
+### Guide 29: Build a 2-Axis CoreXY CNC Drawing Plotter Robot (Twin NEMA 17 Steppers + Pen Servo + G-Code Interpreter)
+- **URL:** https://robobuilds.in/?guide=drawing-plotter-robot
+- **Difficulty:** Advanced | **Category:** Robotic Arms
+- **Time to Build:** 6 Hours | **Budget:** ₹4,500
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** a4988
+- **Detailed Summary:** Build a desktop computer-numeric-control (CNC) vector drawing robot. Based on the elegant CoreXY belt kinematics architecture, two stationary NEMA 17 stepper motors coordinate to move a lightweight pen carriage across an A4 drawing area with sub-millimeter precision. An SG90 micro servo lifts and lowers the pen tip to sketch complex vector illustrations and calligraphy from standard G-code files.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): CNC Motion Controller
+  - CNC Shield V3 Expansion Board (1x): Stepper Driver Motherboard
+  - A4988 Stepper Driver Modules (2x): X & Y CoreXY Motor Drives
+  - NEMA 17 Stepper Motors (1.8° step) (2x): Stationary CoreXY Belt Actuators
+  - TowerPro SG90 Micro Servo (1x): Z-Axis Pen Lift Mechanism
+  - 2020 V-Slot Aluminum Linear Rail Frame (1x): Rigid Cartesian Gantry
+  - GT2 6mm Timing Belts & 20T Pulleys (2m): Zero-Backlash Motion Transmission
+  - 12V 4A Regulated DC Power Supply (1x): Stepper Motor Power Rail
+- **Master Pinout Wiring Table:**
+  - `CNC Shield X.STEP -> Arduino Pin D2` (Motor A step pulse)
+  - `CNC Shield X.DIR -> Arduino Pin D5` (Motor A direction)
+  - `CNC Shield Y.STEP -> Arduino Pin D3` (Motor B step pulse)
+  - `CNC Shield Y.DIR -> Arduino Pin D6` (Motor B direction)
+  - `CNC Shield EN -> Arduino Pin D8` (Stepper Enable (Active LOW))
+  - `CNC Shield SpnEn / Z+ -> Arduino Pin D11 (PWM)` (SG90 Pen Lift Servo Signal)
+  - `12V DC Supply (+) -> CNC Shield Screw Terminal (+)` (Stepper coil power rail)
+  - `12V DC Supply (-) -> CNC Shield Screw Terminal (-)` (Common ground return)
+
+### Guide 30: Build a Bipedal Humanoid Walking Robot (6x High-Torque MG996R Servos + MPU6050 Dynamic Balance)
+- **URL:** https://robobuilds.in/?guide=bipedal-walking-robot
+- **Difficulty:** Advanced | **Category:** Autonomous Rovers
+- **Time to Build:** 8 Hours | **Budget:** ₹5,800
+- **Primary Microcontroller:** arduino-nano
+- **Motor Driver / Power Stage:** pca9685
+- **Detailed Summary:** Tackle one of the premier frontiers of autonomous robotics: two-legged bipedal humanoid walking. Featuring six high-torque metal-gear MG996R servos articulating Hip Yaw, Hip Roll, Knee Pitch, and Ankle Pitch, an MPU6050 6-axis gyro/accelerometer, and a PCA9685 16-channel PWM driver, this robot shifts its center of mass smoothly to walk forward, reverse, and pivot without falling.
+- **Bill of Materials:**
+  - Arduino Nano V3 (1x): Gait Sequencer & Balance Master
+  - PCA9685 16-Channel 12-Bit PWM Driver (1x): Dedicated Servo Hub
+  - MG996R Metal Gear Servos (6x): Hip, Knee & Ankle Joint Actuators
+  - MPU6050 6-Axis IMU Module (1x): Dynamic Torso Balance Sensing
+  - Bipedal Humanoid Aluminum Leg Kit (1x): Articulated Skeletal Skeleton
+  - High-Current Buck Converter (LM2596/XL4015) (1x): 6V 5A High-Current Servo Rail
+  - 2S LiPo Battery (7.4V 2200mAh) (1x): High-Discharge Power Source
+- **Master Pinout Wiring Table:**
+  - `Arduino Nano Pin A4 (SDA) -> PCA9685 & MPU6050 SDA` (Shared I2C Data bus)
+  - `Arduino Nano Pin A5 (SCL) -> PCA9685 & MPU6050 SCL` (Shared I2C Clock bus)
+  - `Buck Converter 6V (+) -> PCA9685 V+ Screw Terminal` (High-current servo power bus)
+  - `Buck Converter GND (-) -> PCA9685 GND Terminal & Nano GND` (Common ground reference)
+  - `PCA9685 Ch 0 -> Left Hip Roll Servo` (Left leg lateral weight shift)
+  - `PCA9685 Ch 1 -> Left Knee Pitch Servo` (Left knee flexion/extension)
+  - `PCA9685 Ch 2 -> Left Ankle Pitch Servo` (Left foot sole ground alignment)
+  - `PCA9685 Ch 3 -> Right Hip Roll Servo` (Right leg lateral weight shift)
+  - `PCA9685 Ch 4 -> Right Knee Pitch Servo` (Right knee flexion/extension)
+  - `PCA9685 Ch 5 -> Right Ankle Pitch Servo` (Right foot sole ground alignment)
+
+### Guide 31: Build a Wall-Climbing & Pipe-Inspection Robot (High-Thrust Negative Vacuum EDF Suction + Geared Drive)
+- **URL:** https://robobuilds.in/?guide=wall-climbing-pipe-robot
+- **Difficulty:** Advanced | **Category:** Autonomous Rovers
+- **Time to Build:** 7.5 Hours | **Budget:** ₹5,200
+- **Primary Microcontroller:** arduino-nano
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Defy gravity with aerodynamic vortex adhesion. Utilizing a high-RPM 50mm electric ducted fan (EDF) brushless motor spinning at 40,000 RPM, this robot generates powerful negative atmospheric pressure beneath a flexible silicone suction skirt, pinning itself against vertical walls, glass windows, and inside cylindrical drainage pipes while twin high-torque gearmotors drive.
+- **Bill of Materials:**
+  - Arduino Nano V3 (1x): Suction & Drive Coordinator
+  - 50mm Electric Ducted Fan (EDF) Brushless Motor (1x): Aerodynamic Negative Pressure Vortex
+  - 30A Brushless ESC with 5V BEC (1x): High-RPM Motor Controller
+  - N20 Metal Micro Gearmotors (6V 200RPM) (2x): Vertical Wall Drive Train
+  - L298N or TB6612FNG Driver (1x): Drive Motor Controller
+  - High-Friction Soft Silicone Rubber Wheels (2x): Wall Traction Contact
+  - Flexible Silicone Foam Air Skirt (1x): Vacuum Chamber Air Seal
+  - 3S LiPo Battery (11.1V 1300mAh 45C) (1x): High-Discharge Power Source
+- **Master Pinout Wiring Table:**
+  - `Arduino Nano Pin D9 (PWM) -> Brushless ESC Signal` (Controls EDF vacuum suction motor RPM)
+  - `ESC 5V BEC & GND -> Arduino Nano 5V & GND` (Clean 5V power from ESC BEC)
+  - `Arduino Nano Pin D5 (PWM) -> Drive Driver PWMA` (Left wall wheel throttle PWM)
+  - `Arduino Nano Pin D6 -> Drive Driver AIN1` (Left wheel direction)
+  - `Arduino Nano Pin D7 -> Drive Driver AIN2` (Left wheel direction)
+  - `Arduino Nano Pin D10 (PWM) -> Drive Driver PWMB` (Right wall wheel throttle PWM)
+  - `Arduino Nano Pin D11 -> Drive Driver BIN1` (Right wheel direction)
+  - `Arduino Nano Pin D12 -> Drive Driver BIN2` (Right wheel direction)
+
+### Guide 32: Build an Outdoor GPS Waypoint Autonomous Rover (u-blox NEO-6M GPS + HMC5883L Compass + Great-Circle Math)
+- **URL:** https://robobuilds.in/?guide=gps-waypoint-navigation-rover
+- **Difficulty:** Advanced | **Category:** Autonomous Rovers
+- **Time to Build:** 6 Hours | **Budget:** ₹3,950
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Build a field-grade outdoor planetary rover capable of navigating across soccer fields and campuses completely unassisted. Equipped with a u-blox NEO-6M GPS receiver, an HMC5883L/QMC5883L digital compass, and TinyGPS++ parsing, this rover solves the Haversine great-circle formula and forward bearing trigonometry to autonomously steer between geographic coordinates.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Navigation Guidance Computer
+  - u-blox NEO-6M GPS Module (1x): Geographic Latitude/Longitude Receiver
+  - HMC5883L / QMC5883L 3-Axis Digital Magnetometer (1x): True North Compass Heading
+  - L298N Dual H-Bridge Driver (1x): Motor Power Stage
+  - 4WD Metal/Acrylic Rover Chassis (1x): All-Terrain Field Platform
+  - Elevated GPS & Compass Standoff Mast (1x): Magnetic Isolation Mast
+  - Dual 18650 Battery Pack (7.4V) (1x): System Power Source
+- **Master Pinout Wiring Table:**
+  - `NEO-6M GPS TX -> Arduino Pin D4 (SoftwareRx)` (NMEA sentence serial stream)
+  - `NEO-6M GPS RX -> Arduino Pin D3 (SoftwareTx)` (GPS configuration commands)
+  - `HMC5883L SDA -> Arduino Pin A4` (I2C Compass Data bus)
+  - `HMC5883L SCL -> Arduino Pin A5` (I2C Compass Clock bus)
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Left motors throttle PWM)
+  - `Arduino Pin D6 -> L298N IN1` (Left motors forward logic)
+  - `Arduino Pin D7 -> L298N IN2` (Left motors reverse logic)
+  - `Arduino Pin D8 -> L298N IN3` (Right motors reverse logic)
+  - `Arduino Pin D9 -> L298N IN4` (Right motors forward logic)
+  - `Arduino Pin D10 (PWM) -> L298N ENB` (Right motors throttle PWM)
+
+### Guide 33: Build a Mobile Manipulator Rover (4WD Heavy Chassis + 4-DOF Arm + Dual Power Distribution Buses)
+- **URL:** https://robobuilds.in/?guide=mobile-manipulator-robot-arm
+- **Difficulty:** Advanced | **Category:** Robotic Arms
+- **Time to Build:** 7 Hours | **Budget:** ₹5,600
+- **Primary Microcontroller:** arduino-mega
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Merge autonomous ground mobility with dexterous mechanical manipulation. This advanced mobile manipulator integrates a 4-wheel drive high-torque rover base with a top-mounted 4-DOF robotic arm. Featuring dual isolated power distribution buses (one for high-current drive motors, one for the multi-servo arm), the robot drives up to distant objects, reaches out, retrieves items, and transports them.
+- **Bill of Materials:**
+  - Arduino Mega 2560 R3 (1x): Master Rover & Arm Controller
+  - PCA9685 16-Channel 12-Bit PWM Driver (1x): Dedicated Arm Servo Interface
+  - L298N Dual H-Bridge Motor Driver (1x): 4WD Chassis Traction Driver
+  - 4WD Heavy-Duty Acrylic/Metal Chassis (1x): Mobile Platform Base
+  - 4-DOF Articulated Robotic Arm Kit (1x): Manipulator Linkage
+  - MG996R Metal Gear Servos (2x): Base & Shoulder High-Torque Joints
+  - SG90 Micro Servos (2x): Elbow & Claw Actuators
+  - Dual Isolated Power Buses (2x Battery Packs) (2x): Motor & Servo Electrical Isolation
+  - HC-SR04 Ultrasonic Sensor (1x): Object Approach Rangefinder
+- **Master Pinout Wiring Table:**
+  - `Mega Pin D20 (SDA) -> PCA9685 SDA` (I2C Arm Servo communication)
+  - `Mega Pin D21 (SCL) -> PCA9685 SCL` (I2C Arm Servo clock)
+  - `PCA9685 Channels 0-3 -> Arm Base, Shoulder, Elbow, Claw` (Arm joint control lines)
+  - `Mega Pin D2 (PWM) -> L298N ENA` (Left 4WD motors throttle PWM)
+  - `Mega Pin D3 -> L298N IN1` (Left 4WD motors forward)
+  - `Mega Pin D4 -> L298N IN2` (Left 4WD motors reverse)
+  - `Mega Pin D5 -> L298N IN3` (Right 4WD motors reverse)
+  - `Mega Pin D6 -> L298N IN4` (Right 4WD motors forward)
+  - `Mega Pin D7 (PWM) -> L298N ENB` (Right 4WD motors throttle PWM)
+  - `Mega Pin D8 -> HC-SR04 Trig` (Sonar trigger pulse)
+  - `Mega Pin D9 -> HC-SR04 Echo` (Sonar echo return pulse)
+
+### Guide 34: Build an Interactive Pet-Feeder & Toy-Launcher Robot (Scheduled Portion Dispenser + Flywheel Launcher)
+- **URL:** https://robobuilds.in/?guide=smart-pet-feeder-robot
+- **Difficulty:** Intermediate | **Category:** Fun & Utility
+- **Time to Build:** 3.5 Hours | **Budget:** ₹2,650
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Keep your pets fed and entertained while you are away. This dual-purpose pet robot features an Archimedes auger screw driven by a continuous rotation servo to dispense precise dry kibble portions on an exact schedule kept by a DS3231 Real-Time Clock (RTC). When playtime arrives, twin high-speed DC flywheel rollers launch a lightweight tennis or ping-pong ball across the room for interactive fetch.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Pet Care Scheduler Brain
+  - DS3231 High-Precision RTC Module (1x): Accurate Real-Time Clock
+  - MG996R 360° Continuous Rotation Servo (1x): Auger Kibble Dispenser Drive
+  - 3D-Printed / Acrylic Food Hopper & Auger (1x): Dry Food Storage & Metering
+  - High-RPM DC Motors (Twin Flywheels) (2x): Ball Pitching Wheels
+  - L298N Dual H-Bridge Driver (1x): Launcher Flywheel Power Stage
+  - SG90 Micro Servo (Ball Release Gate) (1x): Ball Drop Escapement Gate
+  - Active Piezo Buzzer / Speaker (1x): Acoustic Dinner Chime
+  - 12V 3A Regulated DC Power Supply (1x): Station Power Rail
+- **Master Pinout Wiring Table:**
+  - `Arduino Pin A4 (SDA) -> DS3231 RTC SDA` (I2C Real-Time Clock Data)
+  - `Arduino Pin A5 (SCL) -> DS3231 RTC SCL` (I2C Real-Time Clock Clock)
+  - `Arduino Pin D9 (PWM) -> MG996R Continuous Auger Servo` (Rotates auger screw to dispense food)
+  - `Arduino Pin D10 (PWM) -> SG90 Ball Release Gate Servo` (Opens gate to drop ball into launcher)
+  - `Arduino Pin D5 (PWM) -> L298N ENA & ENB` (Flywheel launcher speed control)
+  - `Arduino Pin D6 -> L298N IN1 & IN4` (Spins flywheels inward to launch ball)
+  - `Arduino Pin D12 -> Dinner Chime Buzzer (+)` (Plays acoustic call-to-dinner tune)
+
+### Guide 35: Build a Dual-Pontoon Water-Surface Cleaner Boat (Twin Waterproof Thrusters + Debris Skimmer Hopper)
+- **URL:** https://robobuilds.in/?guide=water-surface-cleaner-boat
+- **Difficulty:** Intermediate | **Category:** Fun & Utility
+- **Time to Build:** 4.5 Hours | **Budget:** ₹3,400
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Protect water bodies and swimming pools from surface pollution. Featuring a buoyant dual-pontoon catamaran hull, this autonomous aquatic robot skims fallen leaves, algae, and floating plastic debris between its twin hulls into a central collection mesh basket. Driven by twin waterproof DC marine thrusters, it navigates with differential marine steering.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Marine Navigation Controller
+  - Dual Waterproof 12V DC Marine Thrusters (2x): Aquatic Propulsion & Steering
+  - L298N Dual H-Bridge Driver (1x): Marine Thruster Power Stage
+  - Buoyant Catamaran Dual Pontoons (2x): Hydrodynamic Floating Hull
+  - Central Stainless Debris Skimmer Mesh (1x): Floating Waste Collection Hopper
+  - Sealed IP65 Waterproof Electronics Box (1x): Dry Deck Electronics Housing
+  - 3S LiPo Battery (11.1V 2200mAh) (1x): Marine Power Pack
+- **Master Pinout Wiring Table:**
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Port (Left) thruster speed PWM)
+  - `Arduino Pin D6 -> L298N IN1` (Port thruster forward)
+  - `Arduino Pin D7 -> L298N IN2` (Port thruster reverse)
+  - `Arduino Pin D8 -> L298N IN3` (Starboard thruster reverse)
+  - `Arduino Pin D9 -> L298N IN4` (Starboard thruster forward)
+  - `Arduino Pin D10 (PWM) -> L298N ENB` (Starboard (Right) thruster speed PWM)
+  - `Arduino Pin D2 / D3 -> Front Ultrasonic Sensor` (Detects pool edges and banks)
+
+### Guide 36: Build an Autonomous Smart Dustbin Robot (Hands-Free Sonar Lid + Summon Navigation Base)
+- **URL:** https://robobuilds.in/?guide=smart-dustbin-robot
+- **Difficulty:** Beginner | **Category:** Fun & Utility
+- **Time to Build:** 2.5 Hours | **Budget:** ₹1,850
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Upgrade your living space with touchless hygiene. Combining a motorized 2WD rover base with an automated lid mechanism, this smart dustbin detects your hand approach via an HC-SR04 ultrasonic rangefinder, flips the lid open via an SG90 servo, pauses for you to drop trash, and softly closes. Press a remote button, and the dustbin drives across the room to your desk!
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Hygienic System Controller
+  - HC-SR04 Ultrasonic Distance Sensor (1x): Touchless Hand Proximity Sensor
+  - TowerPro SG90 Micro Servo (1x): Lid Actuation Motor
+  - Small Plastic Flip-Top Dustbin (1x): Hygienic Trash Enclosure
+  - 2WD Circular Robot Chassis (1x): Mobile Summon Platform
+  - L298N Dual H-Bridge Driver (1x): Mobile Base Motor Driver
+  - Rigid Steel Linkage Wire (Paperclip) (1x): Mechanical Pushrod Link
+  - Dual 18650 Battery Pack (7.4V) (1x): Portable Power Supply
+- **Master Pinout Wiring Table:**
+  - `HC-SR04 Trig -> Arduino Pin D2` (Proximity trigger pulse)
+  - `HC-SR04 Echo -> Arduino Pin D3` (Proximity echo return pulse)
+  - `SG90 Servo Signal -> Arduino Pin D9 (PWM)` (Controls lid open/closed angle)
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Left motor throttle PWM)
+  - `Arduino Pin D6 -> L298N IN1` (Left motor forward logic)
+  - `Arduino Pin D7 -> L298N IN2` (Left motor reverse logic)
+  - `Arduino Pin D8 -> L298N IN3` (Right motor reverse logic)
+  - `Arduino Pin D11 -> L298N IN4` (Right motor forward logic)
+  - `Arduino Pin D10 (PWM) -> L298N ENB` (Right motor throttle PWM)
+
+### Guide 37: Build a Human-Following Delivery Trolley Robot (Dual Ultrasonic Person Tracking + High-Payload 4WD)
+- **URL:** https://robobuilds.in/?guide=delivery-trolley-follower-robot
+- **Difficulty:** Intermediate | **Category:** Fun & Utility
+- **Time to Build:** 4 Hours | **Budget:** ₹3,900
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** l298n
+- **Detailed Summary:** Never carry heavy grocery bags or workshop toolboxes again. This autonomous delivery trolley robot tracks a walking human in front of it using two forward-facing ultrasonic rangefinders. By computing differential distances between Left and Right sonars, the trolley automatically steers towards the user and maintains an exact 60cm trailing distance with proportional speed throttling.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Person Tracking Guidance MCU
+  - HC-SR04 Ultrasonic Sensors (2x): Left & Right Target Tracking Eyes
+  - L298N Dual H-Bridge Driver (1x): High-Payload Motor Driver
+  - 4WD Heavy-Duty Cargo Chassis Kit (1x): Load-Bearing Platform
+  - Sturdy Wire Mesh / Plastic Cargo Basket (1x): Payload Storage Carrier
+  - 3S 11.1V LiPo Battery (2200mAh) (1x): High-Payload Power Source
+  - Piezo Buzzer & LED Headlights (1x each): Audio/Visual Telemetry Alerts
+- **Master Pinout Wiring Table:**
+  - `Left HC-SR04 Trig -> Arduino Pin D2` (Left target trigger)
+  - `Left HC-SR04 Echo -> Arduino Pin D3` (Left target echo)
+  - `Right HC-SR04 Trig -> Arduino Pin D4` (Right target trigger)
+  - `Right HC-SR04 Echo -> Arduino Pin D11` (Right target echo)
+  - `Arduino Pin D5 (PWM) -> L298N ENA` (Left motors throttle PWM)
+  - `Arduino Pin D6 -> L298N IN1` (Left motors forward)
+  - `Arduino Pin D7 -> L298N IN2` (Left motors reverse)
+  - `Arduino Pin D8 -> L298N IN3` (Right motors reverse)
+  - `Arduino Pin D9 -> L298N IN4` (Right motors forward)
+  - `Arduino Pin D10 (PWM) -> L298N ENB` (Right motors throttle PWM)
+  - `Arduino Pin D12 -> Status Buzzer (+)` (Target tracking audio status)
+
+### Guide 38: Build an Expressive Desk Companion Robot (0.96" OLED Dynamic Eyes + 2-DOF Head Servos + Mic Interaction)
+- **URL:** https://robobuilds.in/?guide=desk-companion-robot
+- **Difficulty:** Beginner | **Category:** Fun & Utility
+- **Time to Build:** 2.5 Hours | **Budget:** ₹1,650
+- **Primary Microcontroller:** arduino-nano
+- **Motor Driver / Power Stage:** servos
+- **Detailed Summary:** Bring a charming AI character to life on your work desk. Inspired by Pixar and Vector, this animatronic desk companion features an ultra-crisp 0.96-inch monochrome I2C OLED displaying dynamic expressive eyes (Happy, Blinking, Sleepy, Surprised, Skeptical). Twin micro servos articulate expressive head nods and curious tilts, reacting playfully whenever you tap its head or talk near its microphone.
+- **Bill of Materials:**
+  - Arduino Nano V3 (1x): Animatronic Personality Brain
+  - 0.96-Inch I2C OLED Display (1x): Expressive Eyes Screen
+  - TowerPro SG90 Micro Servos (2x): Head Pan (Yaw) & Tilt (Pitch) Servos
+  - Analog Microphone Sound Sensor Module (1x): Acoustic Noise / Clap Detection
+  - TTP223 Capacitive Touch Sensor (1x): Head Pat / Pet Detection
+  - 3D-Printed / Acrylic Robot Head Shell (1x): Desktop Character Enclosure
+  - Passive Piezo Buzzer (1x): R2-D2 Style Chirp Sound Effects
+- **Master Pinout Wiring Table:**
+  - `Arduino Nano Pin A4 (SDA) -> OLED Display SDA` (I2C graphic display data)
+  - `Arduino Nano Pin A5 (SCL) -> OLED Display SCL` (I2C graphic display clock)
+  - `Arduino Nano Pin D9 (PWM) -> Head Pan (Yaw) Servo Signal` (Looks Left and Right (30-150°))
+  - `Arduino Nano Pin D10 (PWM) -> Head Tilt (Pitch) Servo Signal` (Nods Up and Down (45-135°))
+  - `Arduino Nano Pin A0 -> Microphone Analog Out` (Detects voice speaking or finger snaps)
+  - `Arduino Nano Pin D2 -> TTP223 Touch Sensor OUT` (Head pet touch detection (Active HIGH))
+  - `Arduino Nano Pin D8 -> Buzzer (+)` (Expressive sound effect chirps)
+
+### Guide 39: WiFi Teleoperated Robot with ESP32 & Browser Touchscreen Joystick
+- **URL:** https://robobuilds.in/?guide=esp32-wifi-web-teleop-rover
+- **Difficulty:** Intermediate | **Category:** IoT & Wireless
+- **Time to Build:** 3 Hours | **Budget:** ₹2,600
+- **Primary Microcontroller:** ESP32
+- **Motor Driver / Power Stage:** TB6612FNG
+- **Detailed Summary:** Skip outdated Bluetooth serial terminals and custom Android apps. In this project, the ESP32 acts as a captive WiFi Access Point and hosts an HTML5 touchscreen joystick interface. Simply connect with your phone, open your browser, and steer with smooth 360-degree proportional drive!
+- **Bill of Materials:**
+  - ESP32 DevKit V1 (30-pin or 38-pin) (1x): WiFi access point, web server & motor PWM generator
+  - TB6612FNG or L298N Motor Driver (1x): Bi-directional motor driver
+  - 2WD or 4WD Robot Car Chassis (1x): Chassis plate, DC motors & wheels
+  - 2x 18650 Li-ion Batteries + Holder (1x): High-capacity power supply (7.4V)
+  - Mini DC-DC Buck Converter (LM2596 or MP1584) (1x): Steps 7.4V down to clean 5V for ESP32 Vin
+- **Master Pinout Wiring Table:**
+  - `ESP32 GPIO 18 (PWM) -> TB6612 PWMA` (Left motor speed control)
+  - `ESP32 GPIO 19 -> TB6612 AIN1` (Left motor forward)
+  - `ESP32 GPIO 21 -> TB6612 AIN2` (Left motor backward)
+  - `ESP32 GPIO 22 -> TB6612 BIN1` (Right motor forward)
+  - `ESP32 GPIO 23 -> TB6612 BIN2` (Right motor backward)
+  - `ESP32 GPIO 25 (PWM) -> TB6612 PWMB` (Right motor speed control)
+  - `ESP32 GPIO 33 -> TB6612 STBY` (Driver enable)
+  - `ESP32 GND -> TB6612 GND & Battery (-)` (Common ground reference)
+
+### Guide 40: Build an Automated Smart Plant Irrigation & Soil Hydration Station
+- **URL:** https://robobuilds.in/?guide=arduino-smart-plant-irrigation
+- **Difficulty:** Beginner | **Category:** IoT & Wireless
+- **Time to Build:** 2-3 Hours | **Budget:** ₹1,450
+- **Primary Microcontroller:** arduino-uno
+- **Motor Driver / Power Stage:** relay
+- **Detailed Summary:** Master automated agriculture and precision hardware design. Using an authentic breadboard wiring architecture modeled directly in Cirkit Designer, you will assemble an Arduino Uno station that reads corrosion-resistant soil capacitive telemetry, checks ambient air temperature and humidity with a DHT11, navigates on-screen calibration settings via a rotary encoder on a graphical OLED, and automatically pumps water through an optically isolated 5V relay whenever your soil drops below target moisture.
+- **Bill of Materials:**
+  - Arduino Uno R3 (1x): Main microcontroller brain
+  - Half-Size Solderless Breadboard (1x): 400-tie-point power & signal distribution hub
+  - Capacitive Soil Moisture Sensor v2.0 (1x): Measures soil water content without corrosion
+  - 0.96-Inch I2C OLED Display (1x): Graphical real-time telemetry dashboard
+  - DHT11 Temp & Humidity Sensor (1x): Measures ambient environment conditions
+  - 1-Channel 5V Relay Module (1x): Electrically isolates & switches pump power
+  - Mini Submersible DC Water Pump (1x): Hydraulic irrigation delivery pump
+  - KY-040 Rotary Encoder Module (1x): Smooth rotary threshold navigation & click
+  - Assorted Dupont Jumper Wires (1x Kit): Point-to-point breadboard interconnections
+
+### Guide 41: Robotics Electronics 101: Brains, Drivers, Batteries & Grounding
+- **URL:** https://robobuilds.in/?guide=robotics-electronics-power-101
+- **Difficulty:** Beginner / Reference | **Category:** Electronics & Theory
+- **Time to Build:** 45 Mins Read | **Budget:** ₹0 (Free / Theory)
+- **Primary Microcontroller:** All Boards (Reference)
+- **Motor Driver / Power Stage:** All Drivers (Comparison)
+- **Detailed Summary:** 80% of beginner robot failures are not coding bugs; they are power distribution and grounding mistakes! This comprehensive guide walks you through microcontroller comparisons (Arduino vs ESP32 vs Pi Pico), motor driver physics (MOSFET vs Bipolar), battery chemistries, and the non-negotiable Common Ground Rule.
+- **Bill of Materials:**
+  - Arduino Uno vs Nano vs ESP32 (Ref): Microcontroller comparison matrix
+  - L298N vs TB6612FNG vs DRV8833 (Ref): Driver comparison matrix
+  - 18650 Li-ion vs 2S LiPo vs 9V Alkaline (Ref): Battery performance breakdown
+- **Master Pinout Wiring Table:**
+  - `Battery Negative (-) -> Motor Driver GND` (High current motor return path)
+  - `Motor Driver GND -> Microcontroller GND` (THE GOLDEN COMMON GROUND (0V Reference))
+  - `Battery Positive (+) -> Buck Converter / Vin` (Clean voltage step-down)

@@ -86,12 +86,11 @@ const COMPONENT_PRICES = {
 
 class RobotBuildPlanner {
   constructor() {
-    this.currency = 'INR';
-    localStorage.setItem('robobuilds_currency', 'INR');
+    this.currency = localStorage.getItem('robobuilds_currency') || 'INR';
     this.config = {
       mcu: 'arduino-uno',
       motors: 'tt-dc',
-      driver: 'l298n',
+      driver: 'tb6612',
       power: '18650-2s',
       chassis: '2wd-smart-car',
       sensors: ['hc-sr04', 'sg90-servo']
@@ -101,6 +100,7 @@ class RobotBuildPlanner {
 
   init() {
     this.bindEvents();
+    this.bindInteractiveConfiguratorEvents();
     this.updateCalculations();
   }
 
@@ -161,6 +161,92 @@ class RobotBuildPlanner {
     }
   }
 
+  bindInteractiveConfiguratorEvents() {
+    // 1. Step Tabs: 1. Brain, 2. Driver, 3. Battery
+    const stepTabs = document.querySelectorAll('.config-step-tab');
+    stepTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        stepTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const targetStep = tab.dataset.step; // 'brain', 'driver', 'battery'
+
+        const panels = ['brain', 'driver', 'battery'];
+        panels.forEach(p => {
+          const panelEl = document.getElementById(`step-panel-${p}`);
+          if (panelEl) {
+            panelEl.classList.toggle('hidden', p !== targetStep);
+          }
+        });
+      });
+    });
+
+    // 2. Interactive Option Cards
+    const optionCards = document.querySelectorAll('.config-option-card');
+    optionCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const group = card.dataset.group; // 'mcu', 'driver', 'power'
+        const value = card.dataset.value;
+        if (!group || !value) return;
+
+        // Deselect siblings in the same group
+        document.querySelectorAll(`.config-option-card[data-group="${group}"]`).forEach(c => {
+          c.classList.remove('selected');
+        });
+        card.classList.add('selected');
+
+        this.config[group] = value;
+
+        // Sync legacy select if present
+        const selectEl = document.getElementById(`planner-${group}`);
+        if (selectEl) selectEl.value = value;
+
+        this.updateCalculations();
+      });
+    });
+
+    // 3. Download BOM (.txt) Action Button
+    const downloadBomBtn = document.getElementById('config-download-bom-btn');
+    if (downloadBomBtn) {
+      downloadBomBtn.addEventListener('click', () => this.exportBOM());
+    }
+
+    // 4. View Circuit Diagram Action Button
+    const viewCircuitBtn = document.getElementById('config-view-circuit-btn');
+    if (viewCircuitBtn) {
+      viewCircuitBtn.addEventListener('click', () => {
+        let circuitId = 'arduino-l298n';
+        if (this.config.mcu === 'esp32') {
+          circuitId = 'esp32-tb6612';
+        } else if (this.config.driver === 'pca9685') {
+          circuitId = 'arduino-pca9685';
+        } else if (this.config.driver === 'tb6612') {
+          circuitId = 'esp32-tb6612';
+        }
+
+        // Switch to circuits tab
+        if (window.roboApp && typeof window.roboApp.switchTab === 'function') {
+          window.roboApp.switchTab('circuits');
+        } else if (window.app && typeof window.app.switchTab === 'function') {
+          window.app.switchTab('circuits');
+        }
+
+        // Load the matching circuit in circuit viewer if available
+        const circuitSelect = document.getElementById('circuit-select');
+        if (circuitSelect) {
+          circuitSelect.value = circuitId;
+          circuitSelect.dispatchEvent(new Event('change'));
+        }
+
+        setTimeout(() => {
+          const circuitsView = document.getElementById('view-circuits');
+          if (circuitsView) {
+            circuitsView.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 150);
+      });
+    }
+  }
+
   applyPreset(preset) {
     this.config.mcu = preset.mcu;
     this.config.motors = preset.motors;
@@ -172,6 +258,13 @@ class RobotBuildPlanner {
     ['mcu', 'motors', 'driver', 'power', 'chassis'].forEach(id => {
       const el = document.getElementById(`planner-${id}`);
       if (el) el.value = this.config[id];
+    });
+
+    // Sync interactive option cards
+    ['mcu', 'driver', 'power'].forEach(group => {
+      document.querySelectorAll(`.config-option-card[data-group="${group}"]`).forEach(c => {
+        c.classList.toggle('selected', c.dataset.value === this.config[group]);
+      });
     });
 
     document.querySelectorAll('.planner-sensor-cb').forEach(cb => {
@@ -187,6 +280,9 @@ class RobotBuildPlanner {
   }
 
   formatCost(val) {
+    if (this.currency === 'USD') {
+      return `$${Math.round(val / 83)}`;
+    }
     return `₹${Math.round(val).toLocaleString('en-IN')}`;
   }
 
@@ -263,6 +359,34 @@ class RobotBuildPlanner {
     if (weightEl) weightEl.textContent = `${totalWeight} g`;
     if (runtimeEl) runtimeEl.textContent = runtimeHours;
     if (countEl) countEl.textContent = items.length;
+
+    // Render Telemetry HUD in Section 4
+    const telCostEl = document.getElementById('config-telemetry-cost');
+    const telRuntimeEl = document.getElementById('config-telemetry-runtime');
+    const telWeightEl = document.getElementById('config-telemetry-weight');
+    if (telCostEl) telCostEl.textContent = this.formatCost(totalCost);
+    if (telRuntimeEl) telRuntimeEl.textContent = runtimeHours;
+    if (telWeightEl) telWeightEl.textContent = `${totalWeight} g`;
+
+    // Render active summary labels
+    const brainSummaryEl = document.getElementById('config-summary-brain');
+    const driverSummaryEl = document.getElementById('config-summary-driver');
+    const batterySummaryEl = document.getElementById('config-summary-battery');
+    if (brainSummaryEl) brainSummaryEl.textContent = (COMPONENT_PRICES[this.config.mcu] || {}).name || this.config.mcu;
+    if (driverSummaryEl) driverSummaryEl.textContent = (COMPONENT_PRICES[this.config.driver] || {}).name || this.config.driver;
+    if (batterySummaryEl) batterySummaryEl.textContent = (COMPONENT_PRICES[this.config.power] || {}).name || this.config.power;
+
+    const alertBox = document.getElementById('config-validation-alert');
+    if (alertBox) {
+      if (warnings.length === 0) {
+        alertBox.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2';
+        alertBox.innerHTML = '<span class="text-emerald-600 font-bold text-sm">✓</span><span><strong>Electrical Verified:</strong> Logic levels, power rails, and motor currents match 100%.</span>';
+      } else {
+        const firstWarn = warnings[0];
+        alertBox.className = `p-3 rounded-xl ${firstWarn.type === 'danger' ? 'bg-red-50 border border-red-200 text-red-800' : 'bg-amber-50 border border-amber-200 text-amber-800'} text-xs flex items-center gap-2`;
+        alertBox.innerHTML = `<span class="font-bold text-sm">${firstWarn.type === 'danger' ? '⚠️' : 'ℹ️'}</span><span><strong>${firstWarn.title}:</strong> ${firstWarn.msg}</span>`;
+      }
+    }
 
     // Render Warnings
     const warningsContainer = document.getElementById('planner-warnings-box');
