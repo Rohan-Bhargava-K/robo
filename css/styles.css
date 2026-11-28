@@ -73,7 +73,23 @@ code, kbd, samp, pre, .font-mono {
   z-index: 0;
 }
 
-/* Glassmorphism Navbar (Pure White Studio) */
+/* Floating Aesthetic Studio Navbar (Zero-G Laboratory) */
+.aesthetic-nav-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 0 12px 32px -6px rgba(37, 99, 235, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aesthetic-nav-card.scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(147, 197, 253, 0.45);
+  box-shadow: 0 16px 36px -8px rgba(37, 99, 235, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  transform: translateY(-1px);
+}
+
 .glass-nav {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(16px);
@@ -325,38 +341,58 @@ code, kbd, samp, pre, .font-mono {
   color: #FFFFFF;
   box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
 }
-/* Navigation Links */
+/* Navigation Links (Aesthetic Segmented Pill System) */
 .nav-tab-link {
   position: relative;
-  padding: 0.45rem 0.85rem;
-  font-size: 0.8125rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.85rem;
+  font-size: 0.775rem;
+  font-weight: 500;
+  color: #64748B;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 9999px;
+  text-decoration: none;
+}
+
+.nav-tab-link .tab-idx {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
   font-weight: 600;
-  color: var(--text-muted);
-  transition: all 0.15s ease;
-  border-radius: 8px;
+  color: #94A3B8;
+  transition: color 0.2s ease;
 }
 
 .nav-tab-link:hover {
-  color: var(--accent-cobalt);
-  background: var(--accent-cobalt-light);
+  color: #0F172A;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.nav-tab-link:hover .tab-idx {
+  color: #2563EB;
 }
 
 .nav-tab-link.active {
-  color: var(--accent-cobalt);
-  background: #EFF6FF;
-  border: 1px solid rgba(37, 99, 235, 0.2);
+  color: #2563EB;
+  background: #FFFFFF;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  font-weight: 700;
+  box-shadow: 0 2px 8px -1px rgba(37, 99, 235, 0.12), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.nav-tab-link.active .tab-idx {
+  color: #2563EB;
   font-weight: 700;
 }
 
-.nav-tab-link.active::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 20%;
-  width: 60%;
-  height: 2px;
-  background: var(--accent-cobalt);
-  border-radius: 1px;
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Filter Pills */
@@ -1146,32 +1182,10 @@ html.light-mode .divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
 
 /* Navigation bar in light mode */
 html.light-mode .glass-nav {
-  background: rgba(255, 255, 255, 0.95) !important;
-  border-bottom: 1px solid #E2E8F0 !important;
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid #E2E8F0;
 }
 
-html.light-mode .glass-nav .nav-tab-link {
-  color: #475569 !important;
-  font-weight: 500;
-}
-
-html.light-mode .glass-nav .nav-tab-link:hover {
-  color: #0F172A !important;
-  background: #F1F5F9 !important;
-}
-
-html.light-mode .glass-nav .nav-tab-link.active {
-  color: #0F172A !important;
-  background: #F1F5F9 !important;
-  border: 1px solid #E2E8F0 !important;
-  font-weight: 600;
-}
-
-html.light-mode header .w-8.h-8 {
-  background: #FF6D1F !important;
-  border-color: #FF6D1F !important;
-  color: #FFFFFF !important;
-}
 
 /* Theme toggle & Currency toggle in light mode */
 html.light-mode #theme-toggle-btn {
