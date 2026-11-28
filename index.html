@@ -956,105 +956,63 @@
   <!-- =================================================================
        NAVIGATION BAR (PURE WHITE & COBALT BLUE STUDIO)
        ================================================================= -->
-  <header id="main-header" class="sticky top-0 z-50 w-full pt-2.5 sm:pt-3.5 pb-2 px-3 sm:px-6 lg:px-8 transition-all duration-300">
-    <div class="max-w-7xl mx-auto aesthetic-nav-card flex items-center justify-between px-3.5 sm:px-5 py-2.5 rounded-2xl bg-white/85 backdrop-blur-xl border border-slate-200/80 shadow-[0_12px_32px_-6px_rgba(37,99,235,0.08),0_2px_6px_-1px_rgba(15,23,42,0.03)] transition-all duration-300">
-      
-      <!-- Brand Logo & Studio Identity -->
-      <div class="flex items-center gap-3">
-        <a href="https://robobuilds.in/" class="flex items-center gap-2.5 group" title="RoboBuilds.in - Open Robotics Engineering Studio">
-          <div class="relative w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 p-[1.5px] shadow-sm shadow-blue-500/20 group-hover:shadow-md group-hover:shadow-blue-500/35 transition-all duration-300 group-hover:scale-105">
-            <div class="w-full h-full bg-slate-900 rounded-[10px] flex items-center justify-center">
-              <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="10" rx="3"></rect>
-                <circle cx="12" cy="5" r="2"></circle>
-                <path d="M12 7v4"></path>
-                <line x1="8" y1="16" x2="8.01" y2="16"></line>
-                <line x1="16" y1="16" x2="16.01" y2="16"></line>
-              </svg>
-            </div>
-            <span class="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 border-2 border-white"></span>
-            </span>
+  <header class="sticky top-0 z-50 sweet-nav bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Sweet Brand Logo & Title -->
+        <a href="https://robobuilds.in/" class="flex items-center gap-2.5 group" title="RoboBuilds.in">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white text-base shadow-sm group-hover:scale-105 transition-transform">
+            🤖
           </div>
-          <div>
-            <div class="flex items-center gap-1.5 leading-none">
-              <span class="text-sm font-extrabold tracking-tight text-slate-900 font-sans">ROBOBUILDS</span>
-              <span class="text-[10px] font-mono font-bold px-1 py-0.2 rounded bg-blue-50 text-blue-600 border border-blue-200/60">.IN</span>
-            </div>
-            <div class="flex items-center gap-1.5 mt-0.5">
-              <span class="text-[9.5px] text-slate-400 font-mono tracking-wider uppercase font-semibold">Zero-G Studio</span>
-              <span class="text-slate-300 text-[10px]">&bull;</span>
-              <span class="text-[9.5px] text-emerald-600 font-mono font-semibold flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>0.0G Lab
-              </span>
-            </div>
+          <span class="text-base font-bold text-slate-900 tracking-tight font-sans">
+            RoboBuilds<span class="text-blue-600">.in</span>
+          </span>
+        </a>
+
+        <!-- Simple, Sweet Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-1 font-sans">
+          <a href="#guides" class="nav-tab-link active" data-tab="guides">Guides</a>
+          <a href="#configurator" class="nav-tab-link" data-tab="planner">Configurator</a>
+          <a href="#circuits" class="nav-tab-link" data-tab="circuits">Circuits</a>
+          <a href="#learn" class="nav-tab-link" data-tab="learn">Learn &amp; FAQ</a>
+          <a href="#troubleshoot" class="nav-tab-link" data-tab="troubleshoot">Diagnostics</a>
+        </nav>
+
+        <!-- Right Side: Search, Currency & Create Button -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Quick Search Button -->
+          <button id="nav-search-trigger" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs text-slate-500 hover:text-slate-800 transition-colors" title="Quick Search (⌘K)">
+            <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span class="hidden sm:inline text-[11px]">Search...</span>
+            <kbd class="hidden sm:inline text-[10px] text-slate-400 font-mono">⌘K</kbd>
+          </button>
+
+          <!-- Currency Toggle -->
+          <div class="currency-pill-toggle" title="Switch Currency (₹ INR / $ USD)">
+            <button class="currency-pill-btn active" data-currency="INR">₹ INR</button>
+            <button class="currency-pill-btn" data-currency="USD">$ USD</button>
           </div>
-        </a>
-      </div>
 
-      <!-- Center Navigation: Segmented Floating Pill Track -->
-      <nav class="hidden lg:flex items-center p-1 rounded-full bg-slate-100/80 border border-slate-200/70 shadow-inner space-x-0.5 font-sans">
-        <a href="#guides" class="nav-tab-link active" data-tab="guides">
-          <span class="tab-idx">01</span>Guides
-        </a>
-        <a href="#configurator" class="nav-tab-link" data-tab="planner">
-          <span class="tab-idx">02</span>Configurator
-        </a>
-        <a href="#circuits" class="nav-tab-link" data-tab="circuits">
-          <span class="tab-idx">03</span>Circuits
-        </a>
-        <a href="#learn" class="nav-tab-link" data-tab="learn">
-          <span class="tab-idx">04</span>Learn &amp; FAQ
-        </a>
-        <a href="#troubleshoot" class="nav-tab-link" data-tab="troubleshoot">
-          <span class="tab-idx">05</span>Diagnostics
-        </a>
-      </nav>
-
-      <!-- Right Side Controls: Search, Currency, Profile & Creator CTA -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- Quick Spotlight Search Pill Trigger -->
-        <button id="nav-search-trigger" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-50 hover:bg-white border border-slate-200/90 hover:border-blue-300 text-xs text-slate-500 hover:text-slate-800 transition-all duration-200 shadow-sm hover:shadow-md hover:shadow-blue-500/5 group" title="Quick Search (⌘K)">
-          <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <span class="text-[11px] font-sans text-slate-400 group-hover:text-slate-600">Search guides...</span>
-          <kbd class="text-[9.5px] font-mono text-slate-500 bg-white border border-slate-200 rounded px-1.5 py-0.5 shadow-2xs group-hover:border-blue-200 group-hover:text-blue-600">⌘K</kbd>
-        </button>
-
-        <!-- ₹ INR / $ USD Currency Toggle -->
-        <div class="currency-pill-toggle" title="Switch Currency (₹ INR / $ USD)">
-          <button class="currency-pill-btn active" data-currency="INR">₹ INR</button>
-          <button class="currency-pill-btn" data-currency="USD">$ USD</button>
+          <!-- Create Guide Button -->
+          <button class="open-studio-btn hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-xs transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>New Guide</span>
+          </button>
         </div>
-
-        <!-- User Profile Chip -->
-        <div class="maker-profile-chip hidden sm:inline-flex" title="Maker Profile: Rohan (Level 3 Engineer)">
-          <div class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </div>
-          <span class="text-slate-700">Rohan</span>
-          <span class="px-1.5 py-0.2 rounded bg-blue-50 text-[10px] font-mono font-bold text-blue-600 border border-blue-200/50">LVL 3</span>
-        </div>
-
-        <!-- Studio Modal Trigger -->
-        <button class="open-studio-btn hidden xl:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-sm shadow-blue-600/30 hover:shadow-md hover:shadow-blue-500/40 hover:-translate-y-0.5 transition-all">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-          <span>New Guide</span>
-        </button>
       </div>
     </div>
 
-    <!-- Mobile Sub-Navigation Pill Strip -->
-    <div class="lg:hidden mt-2 max-w-7xl mx-auto flex items-center overflow-x-auto px-2 py-1.5 rounded-xl bg-white/90 backdrop-blur-md border border-slate-200/70 shadow-sm space-x-1 text-xs no-scrollbar">
-      <a href="#guides" class="nav-tab-link active whitespace-nowrap" data-tab="guides">01 / Guides</a>
-      <a href="#configurator" class="nav-tab-link whitespace-nowrap" data-tab="planner">02 / Configurator</a>
-      <a href="#circuits" class="nav-tab-link whitespace-nowrap" data-tab="circuits">03 / Circuits</a>
-      <a href="#learn" class="nav-tab-link whitespace-nowrap" data-tab="learn">04 / Learn &amp; FAQ</a>
-      <a href="#troubleshoot" class="nav-tab-link whitespace-nowrap" data-tab="troubleshoot">05 / Diagnostics</a>
+    <!-- Mobile Navigation Bar -->
+    <div class="md:hidden flex overflow-x-auto px-4 py-2 border-t border-slate-100 bg-white/95 space-x-1.5 text-xs no-scrollbar">
+      <a href="#guides" class="nav-tab-link active whitespace-nowrap" data-tab="guides">Guides</a>
+      <a href="#configurator" class="nav-tab-link whitespace-nowrap" data-tab="planner">Configurator</a>
+      <a href="#circuits" class="nav-tab-link whitespace-nowrap" data-tab="circuits">Circuits</a>
+      <a href="#learn" class="nav-tab-link whitespace-nowrap" data-tab="learn">Learn &amp; FAQ</a>
+      <a href="#troubleshoot" class="nav-tab-link whitespace-nowrap" data-tab="troubleshoot">Diagnostics</a>
     </div>
   </header>
 

@@ -269,14 +269,14 @@ class RoboForgeApp {
   }
 
   bindEvents() {
-    // Aesthetic Navbar Scroll Elevation
-    const navCard = document.querySelector('.aesthetic-nav-card');
-    if (navCard) {
+    // Sweet Navbar Scroll Elevation
+    const navHeader = document.querySelector('.sweet-nav');
+    if (navHeader) {
       const handleScroll = () => {
         if (window.scrollY > 15) {
-          navCard.classList.add('scrolled');
+          navHeader.classList.add('scrolled');
         } else {
-          navCard.classList.remove('scrolled');
+          navHeader.classList.remove('scrolled');
         }
       };
       window.addEventListener('scroll', handleScroll, { passive: true });
