@@ -975,7 +975,6 @@
           <a href="#guides" class="nav-tab-link active" data-tab="guides">Guides</a>
           <a href="#circuits" class="nav-tab-link" data-tab="circuits">Circuits</a>
           <a href="#learn" class="nav-tab-link" data-tab="learn">Learn &amp; FAQ</a>
-          <a href="#troubleshoot" class="nav-tab-link" data-tab="troubleshoot">Diagnostics</a>
         </nav>
 
         <!-- Right Side: Search, Currency & Create Button -->
@@ -1010,7 +1009,6 @@
       <a href="#guides" class="nav-tab-link active whitespace-nowrap" data-tab="guides">Guides</a>
       <a href="#circuits" class="nav-tab-link whitespace-nowrap" data-tab="circuits">Circuits</a>
       <a href="#learn" class="nav-tab-link whitespace-nowrap" data-tab="learn">Learn &amp; FAQ</a>
-      <a href="#troubleshoot" class="nav-tab-link whitespace-nowrap" data-tab="troubleshoot">Diagnostics</a>
     </div>
   </header>
 
@@ -1276,120 +1274,11 @@
           </div>
 
           <!-- =============================================================
-               QUICK HARDWARE DIAGNOSTICS & COMMUNITY CTA
-               Expandable Troubleshooting Accordion (Brownouts, Direction, I2C)
+               COMMUNITY CREATOR CTA
                ============================================================= -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-4">
-            
-            <!-- Left 7 Cols: Expandable Troubleshooting Accordion -->
-            <div class="lg:col-span-7 space-y-4">
-              <div>
-                <div class="inline-flex items-center gap-1.5 text-xs font-mono text-blue-600 font-semibold tracking-wider uppercase mb-1">
-                  02 / Quick Hardware Diagnostics
-                </div>
-                <h3 class="text-2xl font-bold font-heading text-slate-900 tracking-tight">
-                  Common Maker Pitfalls &amp; Solutions
-                </h3>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                  Expand any symptom below to see the bench-tested root cause and exact hardware fix.
-                </p>
-              </div>
-
-              <!-- Accordion List -->
-              <div class="space-y-3">
-                
-                <!-- Accordion 1: Brownout Resets -->
-                <div class="diag-accordion-item">
-                  <button type="button" class="diag-accordion-header group" data-diag="brownout">
-                    <div class="flex items-center gap-2.5">
-                      <span class="badge badge-danger text-[10px]">Power Sag</span>
-                      <strong class="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
-                        Arduino or ESP32 resets when motors start spinning
-                      </strong>
-                    </div>
-                    <span class="text-slate-400 text-sm font-mono transform transition-transform duration-200 diag-chevron">▾</span>
-                  </button>
-                  <div class="diag-accordion-body">
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2 text-slate-700">
-                      <div>
-                        <strong class="text-amber-700 font-mono">ROOT CAUSE:</strong>
-                        <p class="mt-0.5">DC gearmotors pull a 1A–1.5A inrush surge during startup. If powered by weak 9V PP3 alkaline batteries or thin jumper wires, battery internal resistance collapses the voltage below 4.3V, triggering the microcontroller's Brownout Detector (BOD).</p>
-                      </div>
-                      <div class="pt-2 border-t border-slate-200">
-                        <strong class="text-emerald-700 font-mono">BENCH FIX:</strong>
-                        <ul class="list-disc list-inside mt-1 space-y-1 text-slate-600">
-                          <li>Replace 9V alkaline batteries with 2x 18650 Li-ion cells in series (7.4V nominal).</li>
-                          <li>Add a 470µF to 1000µF electrolytic capacitor across the 5V logic power rail to buffer current spikes.</li>
-                          <li>Establish a Star Common Ground tie connecting motor driver GND and Arduino GND directly.</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Accordion 2: Motor Direction Polarity -->
-                <div class="diag-accordion-item">
-                  <button type="button" class="diag-accordion-header group" data-diag="direction">
-                    <div class="flex items-center gap-2.5">
-                      <span class="badge badge-warning text-[10px]">Polarity</span>
-                      <strong class="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
-                        Robot spins in circles or reverses on forward command
-                      </strong>
-                    </div>
-                    <span class="text-slate-400 text-sm font-mono transform transition-transform duration-200 diag-chevron">▾</span>
-                  </button>
-                  <div class="diag-accordion-body hidden">
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2 text-slate-700">
-                      <div>
-                        <strong class="text-amber-700 font-mono">ROOT CAUSE:</strong>
-                        <p class="mt-0.5">DC gearmotor wires are physically inverted at the H-bridge screw terminals, or IN1/IN2 logic in the Arduino sketch does not match the left/right motor orientation.</p>
-                      </div>
-                      <div class="pt-2 border-t border-slate-200">
-                        <strong class="text-emerald-700 font-mono">BENCH FIX:</strong>
-                        <ul class="list-disc list-inside mt-1 space-y-1 text-slate-600">
-                          <li><strong>Hardware fix:</strong> Unscrew the two leads of the reversing motor from OUT1/OUT2 (or OUT3/OUT4) and swap their physical positions. Motor rotation will immediately reverse.</li>
-                          <li><strong>Firmware fix:</strong> Swap the digital pin logic in code: change <code>digitalWrite(IN1, HIGH); digitalWrite(IN2, LOW);</code> to <code>LOW</code> and <code>HIGH</code>.</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Accordion 3: I2C Timeouts -->
-                <div class="diag-accordion-item">
-                  <button type="button" class="diag-accordion-header group" data-diag="i2c">
-                    <div class="flex items-center gap-2.5">
-                      <span class="badge badge-cyan text-[10px]">I2C Bus</span>
-                      <strong class="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
-                        I2C bus timeout: PCA9685, MPU6050 or OLED freezes code
-                      </strong>
-                    </div>
-                    <span class="text-slate-400 text-sm font-mono transform transition-transform duration-200 diag-chevron">▾</span>
-                  </button>
-                  <div class="diag-accordion-body hidden">
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2 text-slate-700">
-                      <div>
-                        <strong class="text-amber-700 font-mono">ROOT CAUSE:</strong>
-                        <p class="mt-0.5">The I2C bus hangs infinitely inside <code>Wire.endTransmission()</code> when SDA/SCL lines lack sufficient pull-up strength, when 3.3V devices (ESP32 / MPU6050) are exposed to 5V Arduino lines without level shifting, or when two devices share an address conflict.</p>
-                      </div>
-                      <div class="pt-2 border-t border-slate-200">
-                        <strong class="text-emerald-700 font-mono">BENCH FIX:</strong>
-                        <ul class="list-disc list-inside mt-1 space-y-1 text-slate-600">
-                          <li>Add 4.7kΩ pull-up resistors from SDA and SCL to the +3.3V or +5V rail.</li>
-                          <li>Run an I2C scanner sketch to confirm device addresses (e.g. PCA9685 default 0x40, MPU6050 default 0x68).</li>
-                          <li>In Arduino IDE, use <code>Wire.setWireTimeout(3000, true);</code> to automatically recover if an I2C packet drops.</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            <!-- Right 5 Cols: Community Creator CTA -->
-            <div class="lg:col-span-5">
-              <div class="creator-cta-box p-6 sm:p-8 space-y-5">
+          <div class="creator-cta-box p-6 sm:p-8 rounded-3xl space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="space-y-3 max-w-2xl">
                 <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-mono text-xs font-semibold uppercase">
                   <span>🚀</span> Open Creator Studio
                 </div>
@@ -1399,25 +1288,18 @@
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   Share your schematic, verified pinouts, bill of materials, and firmware sketch with thousands of student engineers and makers across the world.
                 </p>
-                <div class="space-y-2 pt-1 font-mono text-xs text-slate-500">
-                  <div class="flex items-center gap-2">
-                    <span class="text-blue-600">✓</span> Instant step-by-step guide generator
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="text-blue-600">✓</span> Interactive circuit CAD integration
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="text-blue-600">✓</span> One-click JSON &amp; Markdown export
-                  </div>
-                </div>
-                <div class="pt-2">
-                  <button class="btn btn-primary w-full text-sm font-bold py-3 open-studio-btn shadow-md">
-                    + Open Guide Studio
-                  </button>
+                <div class="flex flex-wrap items-center gap-4 pt-1 font-mono text-xs text-slate-500">
+                  <span class="flex items-center gap-1.5"><span class="text-blue-600">✓</span> Step-by-step generator</span>
+                  <span class="flex items-center gap-1.5"><span class="text-blue-600">✓</span> Interactive circuit CAD</span>
+                  <span class="flex items-center gap-1.5"><span class="text-blue-600">✓</span> JSON &amp; Markdown export</span>
                 </div>
               </div>
+              <div class="shrink-0">
+                <button class="btn btn-primary text-sm font-bold py-3 px-6 open-studio-btn shadow-md">
+                  + Open Guide Studio
+                </button>
+              </div>
             </div>
-
           </div>
 
           <!-- RoboGuide Learning Teaser Banner -->
@@ -1676,8 +1558,8 @@
               <div class="pt-2 border-t border-zinc-800/80">
                 <button type="button" 
                         class="text-xs font-mono text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5 font-medium"
-                        onclick="window.app && window.app.switchTab('troubleshoot')">
-                  <span>Explore Interactive Diagnostics Tree &rarr;</span>
+                        onclick="window.app && window.app.switchTab('circuits')">
+                  <span>Explore Interactive Circuit Wiring &rarr;</span>
                 </button>
               </div>
             </div>
@@ -1929,27 +1811,6 @@
         </div>
       </div>
 
-    </section>
-
-    <!-- ===============================================================
-         VIEW 5: TROUBLESHOOTING & DIAGNOSTICS WIZARD
-         =============================================================== -->
-    <section id="view-troubleshoot" class="app-view-section hidden space-y-8">
-      <div class="p-6 sm:p-8 rounded-2xl bg-zinc-900/40 border border-zinc-800/80">
-        <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-zinc-800/80 border border-zinc-700/60 text-zinc-300 text-xs font-mono mb-2">
-            Robotics Diagnostics Tree
-          </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">Robotics Debugging &amp; Diagnostics</h2>
-          <p class="text-xs sm:text-sm text-zinc-400">
-            Over 85% of robotics issues stem from wiring polarity, insufficient battery current, or ungrounded circuits. Select any symptom below to see the root cause and immediate fix.
-          </p>
-        </div>
-      </div>
-
-      <div id="troubleshoot-topics-list" class="space-y-4 max-w-4xl mx-auto">
-        <!-- Rendered by troubleshooter.js -->
-      </div>
     </section>
 
       </div>

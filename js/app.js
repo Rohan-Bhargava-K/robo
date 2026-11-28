@@ -132,7 +132,7 @@ class RoboForgeApp {
 
       // Route to hash tab if present
       const initialTab = window.location.hash.replace('#', '');
-      if (['guides', 'circuits', 'learn', 'troubleshoot'].includes(initialTab)) {
+      if (['guides', 'circuits', 'learn'].includes(initialTab)) {
         this.switchTab(initialTab);
       }
     } catch (e) {
@@ -581,7 +581,7 @@ class RoboForgeApp {
 
     window.addEventListener('hashchange', () => {
       const tab = window.location.hash.replace('#', '');
-      if (['guides', 'circuits', 'learn', 'troubleshoot'].includes(tab)) {
+      if (['guides', 'circuits', 'learn'].includes(tab)) {
         this.switchTab(tab, false);
       }
     });
